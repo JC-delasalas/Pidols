@@ -6,14 +6,14 @@
 .pg-clubrewards .disp{font-family:var(--font-display);font-variation-settings:"SOFT" 100;font-weight:900;letter-spacing:-0.03em;line-height:.98;margin:0}
 .pg-clubrewards .serif{font-family:var(--font-display);font-variation-settings:"SOFT" 100;letter-spacing:-0.015em}
 .pg-clubrewards .num{font-variant-numeric:tabular-nums lining-nums}
-.pg-clubrewards .card{background:#fff;border-radius:24px;padding:18px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.pg-clubrewards .card{background:#fff;border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:12px;min-width:0}
 .pg-clubrewards .rw-h2{margin:0;font-size:20px;font-weight:800}
 .pg-clubrewards .rw-sub{margin:-6px 0 0;font-size:14px;color:var(--crust);line-height:1.45}
 .pg-clubrewards .rw-sec{display:flex;flex-direction:column;gap:12px;min-width:0}
 .pg-clubrewards :is(button,summary,a):focus-visible{outline:3px solid #f8b02c;outline-offset:2px}
 
 /* Suki card */
-.pg-clubrewards .rw-suki{background:var(--oven);color:var(--flour);border-radius:28px;padding:22px;display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden;isolation:isolate}
+.pg-clubrewards .rw-suki{background:var(--oven);color:var(--flour);border-radius:28px;padding:20px;display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden;isolation:isolate}
 .pg-clubrewards .rw-suki::after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(240,176,79,.28),transparent 70%);z-index:-1}
 .pg-clubrewards .rw-suki h1{font-size:15px;font-weight:700;color:var(--butter);font-family:var(--font-sans);letter-spacing:0;margin:0}
 .pg-clubrewards .rw-pts{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0}

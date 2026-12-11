@@ -35,7 +35,7 @@ export default function ClubPlans() {
 
   return (
     <ClubShell page="clubplans" active="plan" title="Bread plans" subtitle="Premium Bread Club">
-      <div style={{ position: 'relative', margin: '0 -18px', height: 210, overflow: 'hidden', background: 'var(--butter)' }}>
+      <div style={{ position: 'relative', margin: '0 -20px', height: 210, overflow: 'hidden', background: 'var(--butter)' }}>
         <img src="/img/pandesal-640.webp" alt="Freshly baked pandesal spilling from a paper bag" width={640} height={360} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: '40% 55%', display: 'block' }} />
       </div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>

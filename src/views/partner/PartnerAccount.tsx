@@ -26,7 +26,7 @@ export default function PartnerAccount() {
 
   return (
     <PartnerShell page="partnertoday" active="more" title="Account" subtitle={u.title}>
-      <section aria-labelledby="me-h" style={{ background: 'var(--oven)', color: 'var(--flour)', borderRadius: 28, padding: 22, display: 'flex', gap: 14, alignItems: 'center' }}>
+      <section aria-labelledby="me-h" style={{ background: 'var(--oven)', color: 'var(--flour)', borderRadius: 28, padding: 20, display: 'flex', gap: 14, alignItems: 'center' }}>
         <Avatar name={u.name} size={64} />
         <div>
           <h1 id="me-h" className="disp" style={{ fontSize: 30, color: 'var(--flour)' }}>{u.name}</h1>

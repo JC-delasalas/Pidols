@@ -1,6 +1,7 @@
 // In-browser mock of the Pidol's API. Data lives in localStorage so the demo survives reloads
 // and works offline. Every method is async and goes through `delay()` so loading states are real.
 import { ApiError, type Api } from '../api';
+import { assertWithinLimits } from '../../lib/limits';
 import { can, PERMISSIONS } from '../roles';
 import type { Batch, Order, Oven, Permission, Session, ShelfItem, User } from '../types';
 import { bakeDayClock, DB_VERSION, dayStr, DEMO_OTP, seed, type DB } from './seed';
@@ -119,7 +120,7 @@ function opsFor(branchId: string): BranchOps {
 }
 const branchOfBatch = (batchId: string) => batchId.split('-').slice(2).join('-') || 'STB-01';
 
-export const mockApi: Api = {
+const rawMockApi: Api = {
   mode: 'mock',
   ...franchise,
   subscribe(l) { listeners.add(l); return () => listeners.delete(l); },
@@ -479,3 +480,20 @@ export const mockApi: Api = {
     }),
   },
 };
+
+/**
+ * Every call goes through a length check first, the way the NestJS validation pipe will:
+ * a string longer than its field allows is refused with a field-level message, even if it got past the form.
+ */
+export const mockApi: Api = new Proxy(rawMockApi, {
+  get(target, prop, receiver) {
+    const v = Reflect.get(target, prop, receiver);
+    if (typeof v !== 'function' || prop === 'subscribe') return v;
+    return (...args: unknown[]) => {
+      try {
+        assertWithinLimits(args, (field, max) => { throw new ApiError(400, `Please keep this under ${max} characters.`, field); }, 'arg');
+      } catch (e) { return Promise.reject(e); }
+      return (v as (...a: unknown[]) => unknown).apply(target, args);
+    };
+  },
+});

@@ -80,7 +80,7 @@
 
 @media (max-width:900px){
 .pg-franchise .pkthumb{display:none}.pg-franchise .pkrow .pkbtn[aria-pressed="true"]{background:var(--red)!important}
-.pg-franchise .wrap{padding:0 22px}.pg-franchise .navlinks{display:none!important}
+.pg-franchise .wrap{padding:0 20px}.pg-franchise .navlinks{display:none!important}
 .pg-franchise .hero .shade{background:linear-gradient(180deg,rgba(20,10,6,.9) 0,rgba(20,10,6,.6) 60%,rgba(20,10,6,.4) 100%)}
 .pg-franchise .big{font-size:60px!important}
 .pg-franchise .pkrow{grid-template-columns:1fr}.pg-franchise .pkbtn{border-right:0;border-bottom:1.5px solid rgba(36,18,12,.2)}.pg-franchise .pkbtn .amt{font-size:64px}

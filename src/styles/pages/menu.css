@@ -138,7 +138,7 @@
 }
 
 @media (max-width:900px){
-.pg-menu .wrap{padding:0 22px}
+.pg-menu .wrap{padding:0 20px}
 .pg-menu .navlinks,.pg-menu .signin{display:none!important}
 .pg-menu .mnav{display:block}
 .pg-menu .navend{gap:12px}
@@ -151,7 +151,7 @@
 .pg-menu .cbar .wrap{padding:0;height:72px}
 .pg-menu .cbar nav{overflow-x:auto;width:100%;scrollbar-width:none}
 .pg-menu .cbar nav::-webkit-scrollbar{display:none}
-.pg-menu .cbar ul{padding:0 22px;width:max-content}
+.pg-menu .cbar ul{padding:0 20px;width:max-content}
 .pg-menu .cbar-cta{display:none}
 :root:has(.pg-menu){scroll-padding-top:84px}
 .pg-menu .msec{scroll-margin-top:72px;padding:88px 0}
@@ -163,7 +163,7 @@
 .pg-menu .sizes{grid-template-columns:1fr}
 .pg-menu .cake{grid-template-columns:1fr}.pg-menu .cake-copy{padding:0 24px 32px}
 .pg-menu .cake img{min-height:260px;height:260px}
-.pg-menu .ph-site-footer{padding:72px 22px 40px}
+.pg-menu .ph-site-footer{padding:72px 20px 40px}
 .pg-menu .ph-site-footer__brand{grid-column:1/-1}
 }
 /* reflow down to 320 px with no sideways scrolling (WCAG 1.4.10) */

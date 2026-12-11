@@ -46,7 +46,7 @@
 @keyframes clx-up { from { transform: translateY(20px); opacity: 0; } to { transform: none; opacity: 1; } }
 
 /* Carousel scroller used by Home */
-.clx-scroller { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 18px; margin: 0 -18px; padding: 2px 18px 8px; scrollbar-width: none; }
+.clx-scroller { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 20px; margin: 0 -20px; padding: 2px 20px 8px; scrollbar-width: none; }
 .clx-scroller::-webkit-scrollbar { display: none; }
 .clx-scroller:focus-visible { outline: 3px solid #f8b02c; outline-offset: 2px; }
 

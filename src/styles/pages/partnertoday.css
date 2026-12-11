@@ -6,7 +6,7 @@
 .pg-partnertoday .disp{font-family:var(--font-display);font-variation-settings:"SOFT" 100;font-weight:900;letter-spacing:-0.03em;line-height:.98;margin:0}
 .pg-partnertoday .serif{font-family:var(--font-display);font-variation-settings:"SOFT" 100;letter-spacing:-0.015em}
 .pg-partnertoday .num{font-variant-numeric:tabular-nums lining-nums}
-.pg-partnertoday .card{background:#fff;border-radius:24px;padding:18px;display:flex;flex-direction:column;gap:12px;text-decoration:none;color:var(--oven)}
+.pg-partnertoday .card{background:#fff;border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:12px;text-decoration:none;color:var(--oven)}
 .pg-partnertoday a.card:focus-visible{outline:3px solid #f8b02c;outline-offset:3px}
 .pg-partnertoday .up{color:#9be3b1;font-weight:700}.pg-partnertoday .goodd{color:#9be3b1;font-weight:700}
 /* motion: content cascades in under a tab bar that stays put (view transition) */

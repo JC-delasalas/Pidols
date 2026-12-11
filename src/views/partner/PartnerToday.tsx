@@ -67,14 +67,14 @@ export default function PartnerToday() {
   return (
     <PartnerShell page="partnertoday" active="today" title={town} subtitle={now ? `${shortDay(now)}, morning shift` : 'Morning shift'}>
       {preOpening ? (
-        <section aria-labelledby="open-h" style={{ background: 'var(--oven)', color: 'var(--flour)', borderRadius: 28, padding: 22, display: 'flex', flexDirection: 'column', gap: 12 }}>
+        <section aria-labelledby="open-h" style={{ background: 'var(--oven)', color: 'var(--flour)', borderRadius: 28, padding: 20, display: 'flex', flexDirection: 'column', gap: 12 }}>
           <h1 id="open-h" className="disp" style={{ fontSize: 40, color: 'var(--flour)' }}>{daysToOpen != null ? `${daysToOpen} days to opening` : 'Getting ready to open'}</h1>
           <p style={{ margin: 0, fontSize: 15, color: 'var(--flour-mute)' }}>Pidol’s {today?.branch.name}. {openingLeft.length ? `${plural(openingLeft.length, 'step')} left on your opening checklist.` : 'Every opening step is done.'}</p>
           <BranchSwitcher tone="dark" />
           <Button variant="butter" icon="list-checks" href="/partner/opening">Open the checklist</Button>
         </section>
       ) : finance ? (
-        <section aria-labelledby="sales-h" style={{ background: 'var(--oven)', color: 'var(--flour)', borderRadius: 28, padding: 22, display: 'flex', flexDirection: 'column', gap: 16 }}>
+        <section aria-labelledby="sales-h" style={{ background: 'var(--oven)', color: 'var(--flour)', borderRadius: 28, padding: 20, display: 'flex', flexDirection: 'column', gap: 16 }}>
           <BranchSwitcher tone="dark" />
           <h1 id="sales-h" style={{ margin: 0, fontSize: 14, fontWeight: 700, color: 'var(--butter)' }}>Sales so far today</h1>
           <p className="disp num" style={{ fontSize: 56, color: 'var(--flour)' }}>{today ? <CountUp value={today.sales} format={pesoWhole} /> : '…'}</p>
@@ -84,7 +84,7 @@ export default function PartnerToday() {
           </div>
         </section>
       ) : (
-        <section aria-labelledby="hi-h" style={{ background: 'var(--oven)', color: 'var(--flour)', borderRadius: 28, padding: 22, display: 'flex', flexDirection: 'column', gap: 10 }}>
+        <section aria-labelledby="hi-h" style={{ background: 'var(--oven)', color: 'var(--flour)', borderRadius: 28, padding: 20, display: 'flex', flexDirection: 'column', gap: 10 }}>
           <h1 id="hi-h" className="disp" style={{ fontSize: 40, color: 'var(--flour)' }}>Magandang umaga, {first}.</h1>
           <p style={{ margin: 0, fontSize: 15, color: 'var(--flour-mute)' }}>Wastage logged today: <b className="num" style={{ color: 'var(--flour)' }}>{today ? pesoWhole(today.wastageValue) : '…'}</b>. Sales and royalties are only shown to the franchisee.</p>
         </section>

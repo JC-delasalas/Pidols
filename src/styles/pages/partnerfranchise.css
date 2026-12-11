@@ -1,5 +1,5 @@
 /* Partner app · franchise screens (supplies, stock count, compliance, library). Scoped under .pf */
-.pf-hero { background: var(--oven); color: var(--flour); border-radius: 28px; padding: 22px; display: flex; flex-direction: column; gap: 12px; }
+.pf-hero { background: var(--oven); color: var(--flour); border-radius: 28px; padding: 20px; display: flex; flex-direction: column; gap: 12px; }
 .pf-hero p { margin: 0; color: var(--flour-mute); font-size: 15px; }
 .pf-h2 { margin: 0; font-size: 20px; font-weight: 800; }
 .pf-h3 { margin: 0; font-size: 16px; font-weight: 800; }

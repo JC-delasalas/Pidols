@@ -60,7 +60,7 @@ export default function PartnerMore() {
 
   return (
     <PartnerShell page="partnertoday" active="more" title="More" subtitle={session?.user.title}>
-      <section aria-labelledby="more-h" style={{ background: 'var(--oven)', color: 'var(--flour)', borderRadius: 28, padding: 22, display: 'flex', flexDirection: 'column', gap: 14 }}>
+      <section aria-labelledby="more-h" style={{ background: 'var(--oven)', color: 'var(--flour)', borderRadius: 28, padding: 20, display: 'flex', flexDirection: 'column', gap: 14 }}>
         <h1 id="more-h" className="disp" style={{ fontSize: 40, color: 'var(--flour)' }}>Franchise tools</h1>
         <BranchSwitcher tone="dark" />
       </section>

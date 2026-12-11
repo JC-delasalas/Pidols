@@ -56,7 +56,7 @@ export default function PartnerStock() {
 
   return (
     <PartnerShell page="partnertoday" active="stock" title="Stock" subtitle="Shelf and wastage">
-      <section aria-labelledby="st-h" style={{ background: 'var(--oven)', color: 'var(--flour)', borderRadius: 28, padding: 22, display: 'flex', flexDirection: 'column', gap: 8 }}>
+      <section aria-labelledby="st-h" style={{ background: 'var(--oven)', color: 'var(--flour)', borderRadius: 28, padding: 20, display: 'flex', flexDirection: 'column', gap: 8 }}>
         <h1 id="st-h" className="disp" style={{ fontSize: 40, color: 'var(--flour)' }}>Shelf and wastage</h1>
         <p style={{ margin: 0, color: 'var(--flour-mute)', fontSize: 15 }}>Wastage logged today: <b className="num" style={{ color: 'var(--butter)' }}>{pesoWhole(total)}</b> at cost.</p>
         <p role="status" style={{ margin: 0, color: 'var(--flour-mute)', fontSize: 15 }}>{inv ? (restock.length ? <><b className="num" style={{ color: 'var(--butter)' }}>{restock.length}</b> {restock.length === 1 ? 'item needs' : 'items need'} restocking.</> : 'No supplies need restocking.') : 'Checking supplies…'}</p>

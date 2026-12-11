@@ -65,10 +65,10 @@
 /* ---------- Phones ---------- */
 @media (max-width: 900px) {
   .pg-main { --tray: 32px; --sec-pad: 80px; }
-  .pg-main #club > .two { padding: 0 22px; gap: 32px; }
+  .pg-main #club > .two { padding: 0 20px; gap: 32px; }
   .pg-main #club .club-img { min-height: 320px !important; }
   .pg-main #franchise { grid-template-columns: minmax(0, 1fr); }
-  .pg-main #franchise .fr-img { margin: 8px 22px 0; min-height: 300px; }
+  .pg-main #franchise .fr-img { margin: 8px 20px 0; min-height: 300px; }
   .pg-main main h2.big { font-size: clamp(40px, 11vw, 64px) !important; }
 }
 

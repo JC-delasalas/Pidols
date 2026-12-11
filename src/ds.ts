@@ -4,6 +4,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import * as React from 'react';
 import install from '@/vendor/pidols-ds-factory.js';
+import { limitFor } from '@/lib/limits';
 type C = (props: any) => any;
 declare global { interface Window { Pidols: any; React: any } }
 const target: any = typeof window !== 'undefined' ? window : {};
@@ -14,7 +15,27 @@ export const AppShell = pick('AppShell');
 export const Button = pick('Button');
 export const IconButton = pick('IconButton');
 export const Icon = pick('Icon');
-export const TextField = pick('TextField');
+/**
+ * TextField with a character limit on every field. maxLength comes from the field's own prop, or from its
+ * type and label (src/lib/limits.ts). Notes and messages, and any field once it's 80% full, show a counter
+ * ("120 / 500") under the box; screen readers hear it only as the limit gets close.
+ */
+const RawTextField = pick('TextField');
+export function TextField(props: any) {
+  const max: number | undefined = props.maxLength ?? limitFor(props);
+  const [typed, setTyped] = React.useState(String(props.defaultValue ?? ''));
+  const value = props.value != null ? String(props.value) : typed;
+  const onChange = (e: any) => { if (props.value == null) setTyped(e.target.value); props.onChange?.(e); };
+  const field = React.createElement(RawTextField, { ...props, maxLength: max, onChange });
+  if (!max) return field;
+  // Same element tree whether or not the counter shows, so the input never remounts (and keeps focus).
+  const n = value.length;
+  const show = !!props.multiline || n >= max * 0.8;
+  const full = n >= max;
+  return React.createElement('div', { className: 'tf-limit' }, field,
+    React.createElement('p', { className: 'tf-count' + (full ? ' is-full' : ''), hidden: !show, 'aria-live': n >= max * 0.9 ? 'polite' : 'off' },
+      full ? `${max} / ${max}, limit reached` : `${n} / ${max}`));
+}
 export const Select = pick('Select');
 export const Checkbox = pick('Checkbox');
 export const Switch = pick('Switch');

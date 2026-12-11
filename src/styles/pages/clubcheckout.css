@@ -6,7 +6,7 @@
 .pg-clubcheckout .disp{font-family:var(--font-display);font-variation-settings:"SOFT" 100;font-weight:900;letter-spacing:-0.03em;line-height:.98;margin:0}
 .pg-clubcheckout .serif{font-family:var(--font-display);font-variation-settings:"SOFT" 100;letter-spacing:-0.015em}
 .pg-clubcheckout .num{font-variant-numeric:tabular-nums lining-nums}
-.pg-clubcheckout .card{background:#fff;border-radius:24px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.pg-clubcheckout .card{background:#fff;border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:12px}
 .pg-clubcheckout .li{display:flex;gap:12px;align-items:center}
 .pg-clubcheckout .li img{width:52px;height:52px;flex:none;border-radius:14px;object-fit:cover}
 .pg-clubcheckout .li .n{flex:1;min-width:0;font-weight:700;font-size:15px}

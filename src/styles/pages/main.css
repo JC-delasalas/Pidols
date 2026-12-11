@@ -118,7 +118,7 @@
 .pg-main .foot a{text-decoration:none}.pg-main .foot a:hover{color:var(--flour)}
 
 @media (max-width:900px){
-.pg-main .wrap{padding:0 22px}
+.pg-main .wrap{padding:0 20px}
 .pg-main .hero{min-height:760px}.pg-main .hero-img{object-position:28% 70%}
 .pg-main .hero-shade{background:linear-gradient(180deg,rgba(20,10,6,.85) 0,rgba(20,10,6,.35) 55%,rgba(20,10,6,.2) 100%)}
 .pg-main .hero-copy{margin:0!important;width:auto!important;padding-top:40px!important}
@@ -130,10 +130,10 @@
 .pg-main .navcta{height:42px!important;padding:0 16px!important;font-size:14px!important;white-space:nowrap}
 .pg-main .navlogo .ph-logo{height:84px!important}.pg-main .navlogo-slot{margin:-8px 0 -34px!important}
 .pg-main .feat .ph{min-height:300px}
-.pg-main .club-copy{padding:56px 22px 72px!important}
+.pg-main .club-copy{padding:56px 20px 72px!important}
 .pg-main .club-copy h2{font-size:52px!important}
 .pg-main .club img{min-height:360px!important;-webkit-mask-image:linear-gradient(180deg,#000 75%,transparent 100%)!important;mask-image:linear-gradient(180deg,#000 75%,transparent 100%)!important}
-.pg-main .fr-copy{padding:72px 22px!important}
+.pg-main .fr-copy{padding:72px 20px!important}
 .pg-main .founder p.serif{font-size:22px!important}
 .pg-main .tl,.pg-main .feat-list{grid-template-columns:1fr}
 .pg-main .fr{grid-template-columns:1fr}.pg-main .fr-img{min-height:320px}

@@ -31,7 +31,7 @@
 .pg-clubaccount .me-sec .gh{margin:0 0 0 4px}
 .pg-clubaccount .me-sec__head{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .pg-clubaccount .me-link{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:700;color:var(--oven)}
-.pg-clubaccount .me-empty{padding:16px 18px;font-size:14px;line-height:1.45;color:var(--crust)}
+.pg-clubaccount .me-empty{padding:16px 20px;font-size:14px;line-height:1.45;color:var(--crust)}
 .pg-clubaccount .me-empty a{color:var(--oven);font-weight:700}
 .pg-clubaccount .me-orders{list-style:none;margin:0}
 .pg-clubaccount .me-orders li+li{border-top:1px solid rgba(36,18,12,.1)}

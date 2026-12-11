@@ -300,3 +300,44 @@ html:has(.app-frame) { scroll-padding-top: 88px; scroll-padding-bottom: 200px; }
 /* The Franchise page also hides its section links below 900px, so it gets the Menu button there too. */
 @media (max-width: 900px) { .pg-franchise .mnav { display: block; } }
 .mnav__panel { max-width: calc(100vw - 24px); }
+
+/* ---------- One spacing system for the Bread Club and partner apps (8-point grid) ----------
+   Page margin 20px, card padding 20px (hero cards too), 24px between sections. The app bar uses the same
+   20px so the logo lines up with the content below it. */
+.app-frame .ph-shell--brand .ph-shell__mbar { padding-left: 20px; padding-right: 20px; }
+.app-frame .ph-shell--brand .ph-shell__mmain { padding: 8px 20px 32px; gap: 24px; }
+
+/* ---------- Character limits: the counter under a field ---------- */
+.tf-limit { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.tf-count { margin: 0; align-self: flex-end; font-size: 12px; font-variant-numeric: tabular-nums; color: var(--ink-muted, #6b5a52); }
+.tf-count.is-full { color: var(--red-ink, #a3060a); font-weight: 700; }
+.tf-count[hidden] { display: none; }
+
+/* ---------- Narrow phones (320 px): nothing may push the page sideways ---------- */
+.pg-franchise .faq > :first-child { min-width: 0; overflow-wrap: anywhere; }
+.pg-signin .role { max-width: 100%; min-width: 0; }
+.pg-signin .role > * { min-width: 0; }
+@media (max-width: 900px) { .pg-signin .form { padding: 40px 20px !important; } }
+.ph-field, .ph-input, .ph-select { min-width: 0; max-width: 100%; }
+.ph-select select { min-width: 0; max-width: 100%; text-overflow: ellipsis; }
+.ph-waste__section > *, .ph-waste__row > * { min-width: 0; }
+.ph-waste__submit { flex-wrap: wrap; }
+
+/* ---------- Touch targets: 44 px for links and controls that stand on their own ---------- */
+.ph-site-footer ul { gap: 0; }
+.ph-site-footer li > a { display: inline-flex; align-items: center; min-height: 44px; }
+.app-frame a.edit, .app-frame a.lnk, .app-frame a[style*="align-self"] { display: inline-flex; align-items: center; min-height: 44px; }
+/* The switch track stays 36 x 20 to look right; its hit area grows to 44 x 44 around it. */
+.ph-switch__track { position: relative; }
+.ph-switch__track::before { content: ""; position: absolute; inset: -12px -4px; }
+/* Checkboxes are 24 px on touch screens; the label beside them is part of the target too. */
+@media (pointer: coarse) { .ph-check__box { width: 24px; height: 24px; } }
+/* Sign-in: the two role cards stack on narrow phones; gutters match the rest of the site (20 px). */
+@media (max-width: 900px) { .pg-signin main.form { padding-left: 20px !important; padding-right: 20px !important; } }
+@media (max-width: 480px) { .pg-signin main.form div:has(> button.role) { grid-template-columns: minmax(0, 1fr) !important; } }
+/* The big wastage stepper shrinks its buttons instead of running past the card on 320 px phones. */
+@media (max-width: 360px) { .ph-waste .ph-stepper--lg .ph-btn, .ph-waste .ph-stepper--lg button { min-width: 48px; width: 48px; } .ph-waste .ph-stepper { max-width: 100%; } }
+/* Website footers: each link is a 44 px row. */
+.foot ul { gap: 0 !important; }
+.foot li > a { display: inline-flex; align-items: center; min-height: 44px; }
+.app-frame a.edit, a.lnk { display: inline-flex; align-items: center; min-height: 44px; }
