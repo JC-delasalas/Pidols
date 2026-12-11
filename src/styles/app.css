@@ -297,3 +297,6 @@ html:has(.app-frame) { scroll-padding-top: 88px; scroll-padding-bottom: 200px; }
 .ph-shell__content > *, .hq-pad, .hq-pad > * { min-width: 0; }
 /* Home hides its section links below 900px, so the Menu button must show up to 900px too (tablets had no navigation). */
 @media (max-width: 900px) { .pg-main .mnav { display: block; } }
+/* The Franchise page also hides its section links below 900px, so it gets the Menu button there too. */
+@media (max-width: 900px) { .pg-franchise .mnav { display: block; } }
+.mnav__panel { max-width: calc(100vw - 24px); }

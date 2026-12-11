@@ -8,6 +8,7 @@ import { PoweredByVelxsyra } from '../../components/Velxsyra';
 import { useTitle } from '../../hooks/useTitle';
 import { homeFor } from '../../services';
 import { ApplyForm, emptyForm, type ApplyFormState } from './ApplyForm';
+import { MobileMenu } from './MobileMenu';
 import '../../styles/pages/franchise.css';
 
 type PkgId = 'counter' | 'store' | 'depot';
@@ -51,6 +52,8 @@ export default function Franchise() {
               <a className="navl" href="#faq">Questions</a>
             </div>
             <div style={{display: 'flex', gap: 20, alignItems: 'center'}}>
+              <MobileMenu signedIn={!!session} home={session ? homeFor(session.user.role) : '/signin'} signInLabel="Partner sign in"
+                links={[['/', 'Home'], ['/menu', 'Menu'], ['#packages', 'Packages'], ['#support', 'What you get'], ['#steps', 'How it works'], ['#faq', 'Questions']]} />
               {session ? <a className="navl signin" href={homeFor(session.user.role)}>Open my app</a> : <a className="navl signin" href="/signin">Partner sign in</a>}
               <a className="btn btn-red" href="#apply" style={{height: 48, padding: '0 22px', fontSize: 15}}>Apply now</a>
             </div>
