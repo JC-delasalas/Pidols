@@ -5,9 +5,15 @@ import '@/styles/ds.css';
 import '@/styles/tokens.css';
 import '@/styles/app.css';
 
+const SITE = process.env.NEXT_PUBLIC_SITE_URL || 'https://pidols-alpha.vercel.app';
+const DESC = "Fresh pandesal and Filipino breads from Pidol's Bakeshop. Order ahead with the Premium Bread Club, find a branch, or open a Pidol's franchise.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE),
+  openGraph: { type: 'website', siteName: "Pidol's Bakeshop", locale: 'en_PH', images: [{ url: '/og.jpg', width: 1200, height: 630, alt: "Pidol's pandesal in a paper bag, with the Pidol's mascot" }] },
+  twitter: { card: 'summary_large_image', images: ['/og.jpg'] },
   title: { default: "Pidol's Bakeshop", template: "%s · Pidol's Bakeshop" },
-  description: "Fresh pandesal and Filipino breads from Pidol's Bakeshop. Order ahead with the Premium Bread Club, find a branch, or open a Pidol's franchise.",
+  description: DESC,
   applicationName: "Pidol's",
   appleWebApp: { capable: true, title: "Pidol's", statusBarStyle: 'default' },
   icons: {

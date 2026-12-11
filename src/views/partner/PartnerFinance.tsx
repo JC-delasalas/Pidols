@@ -94,7 +94,7 @@ export default function PartnerFinance() {
               <span className="pb-grow"><b>{current.periodLabel}</b><br /><span className="pb-meta">Net sales {peso(current.netSales)}, {current.salesSource === 'pos' ? 'from your POS' : 'entered by hand'}</span></span>
               <StatementPill s={current} />
             </div>
-            <div className="tbl-wrap">
+            <div className="tbl-wrap" tabIndex={0} role="region" aria-label="Table, scroll sideways to see every column">
               <table className="tbl pb-tbl">
                 <caption>What you owe for {current.periodLabel}</caption>
                 <thead><tr><th scope="col">Fee</th><th scope="col" style={{ textAlign: 'right' }}>Amount</th></tr></thead>

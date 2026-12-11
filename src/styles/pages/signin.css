@@ -29,4 +29,4 @@
 .pg-signin .go:hover{background:#e3141a}
 .pg-signin .go:focus-visible{outline:3px solid #f8b02c;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){.pg-signin .side img.bg,.pg-signin .side-copy,.pg-signin .role .dot::after,.pg-signin .form-swap{animation:none}}
-@media (max-width:900px){.pg-signin .split{grid-template-columns:1fr!important}.pg-signin .side{min-height:340px}.pg-signin .form{padding:40px 22px!important}}
+@media (max-width:900px){.pg-signin .split{grid-template-columns:minmax(0,1fr)!important}.pg-signin .side{min-height:340px}.pg-signin .form{padding:40px 22px!important}}

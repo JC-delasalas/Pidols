@@ -64,12 +64,13 @@ export function ProductTile({ product, onOpen }: { product: Product; onOpen: (p:
   const simple = !product.variants || product.variants.length === 1;
   return (
     <article className={`clx-tile${product.clubOnly ? ' is-club' : ''}`}>
-      <button type="button" className="clx-tile__open" onClick={() => onOpen(product)} aria-label={`${product.name}, ${priceLabel(product)}. See details`}>
+      <button type="button" className="clx-tile__open" onClick={() => onOpen(product)}>
         <Photo base={product.image} className="clx-tile__img" sizes="168px" />
         {product.tags?.[0] && <span className={`clx-tag clx-tag--${product.tags[0]}`}>{TAG[product.tags[0]]}</span>}
         <span className="clx-tile__name">{product.name}</span>
         <span className="clx-tile__unit">{product.unit}</span>
         <span className="clx-tile__price num">{priceLabel(product)}</span>
+        <span className="sr-only">. See details</span>
       </button>
       <button type="button" className="clx-add" aria-label={simple ? `Add ${product.name} to bag` : `Choose a flavour of ${product.name}`}
         onClick={() => { if (simple) { bag.add(cartKey(product.id, product.variants?.[0].id)); toast({ tone: 'success', title: `${product.name} added`, description: 'It’s in your bag.' }); } else onOpen(product); }}>

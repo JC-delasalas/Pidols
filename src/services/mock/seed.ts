@@ -35,12 +35,12 @@ export interface DB extends FranchiseDB {
   pipelineBase: { inquiry: number; discovery: number; site: number; agreement: number; opening: number };
 }
 
-export const DB_VERSION = 6;
+export const DB_VERSION = 7;
 export const DEMO_PASSWORD = 'pidols-demo';
 export const DEMO_OTP = '123456';
 
 const iso = (d: Date) => d.toISOString();
-const dayStr = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+export const dayStr = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 
 /** The partner apps run on a fixed bake-day clock: today at 6:42 AM. */
 export function bakeDayClock(today = new Date()) {
@@ -94,7 +94,7 @@ export function seed(now = new Date()): DB {
     B('MNL-07', 'Manila – Sampaloc', 'NCR', 'QC–Manila', "Pidol's company-owned", 'Inline', 'open', 1097600, .902, .037, .9),
     B('MKT-08', 'Makati – Poblacion', 'NCR', 'Makati–Pasay', 'Metro Crumb Holdings', 'Kiosk', 'pre-opening', 0, null, null, null),
     B('SFP-09', 'San Fernando – Dolores', 'North Luzon', 'Pampanga', 'Kapampangan Ovens Corp.', 'Standalone', 'open', 988100, .896, .041, .88),
-    B('ANG-23', 'Angeles – Balibago', 'North Luzon', 'Pampanga', 'Kapampangan Ovens Corp.', 'Inline', 'open', 742000, .871, .045, .86, '[ADDRESS], Angeles, Pampanga'),
+    B('ANG-23', 'Angeles – Balibago', 'North Luzon', 'Pampanga', 'Kapampangan Ovens Corp.', 'Inline', 'open', 742000, .871, .045, .86),
     B('DAG-10', 'Dagupan – Perez Blvd', 'North Luzon', 'Ilocos–Pangasinan', 'Pangasinan Daily Bread OPC', 'Inline', 'open', 702300, .862, .058, .81),
     B('BAG-11', 'Baguio – Session Rd', 'North Luzon', 'Cordillera', 'Highland Panaderia Inc.', 'Inline', 'open', 834700, .879, .044, .86),
     B('LAO-12', 'Laoag – Rizal St', 'North Luzon', 'Ilocos–Pangasinan', 'Pangasinan Daily Bread OPC', 'Kiosk', 'suspended', 214500, .742, .118, .61),

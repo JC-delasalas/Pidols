@@ -1,13 +1,15 @@
-// The Pidol's HQ design system (copied from the design canvas) is a prebuilt React bundle that
-// registers itself on window.Pidols. main.tsx exposes React globally and loads it before render.
+// The Pidol's HQ design system (copied from the design canvas) is a prebuilt React bundle.
+// It is wrapped in a factory (scripts/wrap-ds.mjs) so it renders on the server as well as in the
+// browser: public pages ship real HTML instead of a loading screen (audit finding 7).
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import * as React from 'react';
+import install from '@/vendor/pidols-ds-factory.js';
 type C = (props: any) => any;
 declare global { interface Window { Pidols: any; React: any } }
-const P = () => window.Pidols;
-const pick = (name: string): C => (props: any) => {
-  const Comp = P()[name];
-  return window.React.createElement(Comp, props);
-};
+const target: any = typeof window !== 'undefined' ? window : {};
+const registry: any = target.Pidols ?? install(React, target);
+const P = () => registry;
+const pick = (name: string): C => (props: any) => React.createElement(registry[name], props);
 export const AppShell = pick('AppShell');
 export const Button = pick('Button');
 export const IconButton = pick('IconButton');

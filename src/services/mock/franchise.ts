@@ -59,15 +59,24 @@ function statementView(db: DB, s: StoredStatement): FeeStatement {
   };
 }
 
+/** The branch's latest issued statement, so Today and Royalties show the same amount and status. */
+export function latestStatement(db: DB, branchId: string): FeeStatement | null {
+  const list = db.statements.filter((s) => s.branchId === branchId).map((s) => statementView(db, s)).filter((s) => s.status !== 'upcoming');
+  return list.sort((a, b) => b.period.localeCompare(a.period))[0] || null;
+}
+
 const SEASON = [1.02, .97, 1.05, 1.0, 1.04, .99, 1.01, 1.03, .98, 1.05, 1.08, 1.0];
 function unitKpi(db: DB, branchId: string): UnitKpi {
   const b = db.branches.find((x) => x.id === branchId)!;
   const r = rng('kpi' + b.id);
   const now = new Date();
   const dayOfMonth = now.getDate(), daysInMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+  // branch.sales is month-to-date everywhere (HQ overview, reports, partner Today), so this month = b.sales
+  // and earlier months are full months scaled from the same run rate.
+  const fullMonth = b.sales * daysInMonth / Math.max(1, dayOfMonth);
   const trend = Array.from({ length: 12 }, (_, k) => {
     const d = new Date(now.getFullYear(), now.getMonth() - 11 + k, 1);
-    return Math.round(b.sales * SEASON[d.getMonth()] * (.92 + r() * .14) * (k === 11 ? dayOfMonth / daysInMonth : 1));
+    return k === 11 ? b.sales : Math.round(fullMonth * SEASON[d.getMonth()] / SEASON[now.getMonth()] * (.92 + r() * .14));
   });
   const cogsPct = +(.37 + r() * .07 + (b.wastage || 0) * .4).toFixed(3);
   const laborPct = +(.15 + r() * .06).toFixed(3);
@@ -90,6 +99,10 @@ function announcementView(a: StoredAnnouncement, u: User, db: DB, hq: boolean): 
     poll: poll ? { question: poll.question, options: poll.options, results: results!, myVote: poll.votes[u.id] } : undefined,
     ...(hq ? { readRate: rate(readBy), ackRate: rate(ackBy) } : {}),
   };
+}
+
+function canSeeDoc(d: StoredLibraryDoc, u: User): boolean {
+  return can(u.role, 'hq:view') || d.audience === 'all' || u.role === 'franchisee';
 }
 
 function libraryView(d: StoredLibraryDoc, u: User, db: DB, hq: boolean): LibraryDoc {
@@ -278,13 +291,14 @@ export function franchiseApis(ctx: MockCtx): Pick<Api, 'supply' | 'compliance' |
     library: {
       docs: () => wrap(() => {
         const u = staff();
-        return db().library.filter((d) => isHq(u) || d.audience === 'all' || u.role === 'franchisee').map((d) => libraryView(d, u, db(), isHq(u)));
+        return db().library.filter((d) => canSeeDoc(d, u)).map((d) => libraryView(d, u, db(), isHq(u)));
       }),
-      doc: (docId) => wrap(() => { const u = staff(); const d = db().library.find((x) => x.id === docId); return d ? libraryView(d, u, db(), isHq(u)) : null; }),
+      // The single-item endpoint applies the same audience rule as the list (audit finding 6).
+      doc: (docId) => wrap(() => { const u = staff(); const d = db().library.find((x) => x.id === docId); return d && canSeeDoc(d, u) ? libraryView(d, u, db(), isHq(u)) : null; }),
       acknowledge: (docId) => wrap(() => {
         const u = staff();
         const d = db().library.find((x) => x.id === docId);
-        if (!d) throw new ApiError(404, 'Document not found.');
+        if (!d || !canSeeDoc(d, u)) throw new ApiError(404, 'Document not found.');
         if (!d.ackBy.includes(u.id)) { d.ackBy.push(u.id); audit(u.name, `Acknowledged ${d.title} v${d.version}`, d.id); commit(); }
         return libraryView(d, u, db(), isHq(u));
       }),
@@ -359,7 +373,8 @@ export function franchiseApis(ctx: MockCtx): Pick<Api, 'supply' | 'compliance' |
       }),
       units: (branchIds) => wrap(() => {
         const ids = branchIds.filter((b) => { needBranch(b, 'branch:finance'); return true; });
-        return ids.map((b) => unitKpi(db(), b));
+        // A branch with no sales yet (pre-opening) has nothing to report; leaving it out avoids NaN charts.
+        return ids.filter((b) => (db().branches.find((x) => x.id === b)?.sales || 0) > 0).map((b) => unitKpi(db(), b));
       }),
       integrations: (branchId) => wrap(() => { needBranch(branchId, 'branch:finance'); return db().integrations[branchId] || []; }),
       setIntegration: (branchId, integrationId, connect) => wrap(() => {

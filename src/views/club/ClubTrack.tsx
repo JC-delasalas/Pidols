@@ -11,7 +11,7 @@ import { STATUS_PILL } from './status';
 import '../../styles/pages/clubtrack.css';
 
 const BRANCH: Record<string, { name: string; address: string; phone: string }> = {
-  'STB-01': { name: "Pidol's Sto. Tomas", address: 'HMB Building, Sto. Tomas, Batangas [CONFIRM street]', phone: '+639171234500' },
+  'STB-01': { name: "Pidol's Sto. Tomas", address: 'HMB Building, Sto. Tomas, Batangas', phone: '+639171234500' },
   'ANG-23': { name: "Pidol's Angeles", address: '[ADDRESS], Angeles, Pampanga', phone: '+639171234501' },
   'DVO-20': { name: "Pidol's Davao", address: '[ADDRESS], Davao City', phone: '+639171234502' },
 };

@@ -315,8 +315,8 @@ export default function Home() {
             <div>
               <a className="brand-row" href="#breads"><h3 className="serif">Pidol's Bakeshop</h3><p>Pandesal, ensaymada and classic breads, baked at every branch.</p><span className="tlink">You're here</span></a>
               <a className="brand-row" href="/club"><h3 className="serif">Premium Bread Club</h3><p>The app for bread plans, pre-orders, exclusives and rewards.</p><span className="tlink">Open the app</span></a>
-              <a className="brand-row" href="https://krispypapi.com" target="_blank" rel="noopener noreferrer"><h3 className="serif">Krispy Papi</h3><p>Crispy, pang-masa favourites, from unli sisig to bagnet. <span className="note">[CONFIRM it belongs to the group]</span></p><span className="tlink">Visit krispypapi.com<span className="sr-only"> (opens in a new tab)</span></span></a>
-              <a className="brand-row" href="#brands"><h3 className="serif">Pidol's Banayad Whisky</h3><p>A smooth whisky inspired by the 1995 film Father en Son. For adults 18 and over.</p><span className="tlink">Learn more</span></a>
+              {/* Krispy Papi row removed until Pidol's confirms it belongs to the group (audit finding 2). */}
+              <div className="brand-row"><h3 className="serif">Pidol's Banayad Whisky</h3><p>A smooth whisky inspired by the 1995 film Father en Son. For adults 18 and over.</p></div>
             </div>
           </div>
         </section>
@@ -350,7 +350,7 @@ export default function Home() {
               <div><h2 className="foot-h">Pidol's</h2><ul><li><a href="#story">Our story</a></li><li><a href="#brands">Our brands</a></li><li><a href="https://www.facebook.com/search/top?q=Pidol%27s%20Bakeshop" target="_blank" rel="noopener noreferrer">Facebook<span className="sr-only"> (opens in a new tab)</span></a></li></ul></div>
             </div>
             <div className="foot-legal">
-              <p style={{margin: 0, fontSize: 13}}>© 2026 Pidol's Bakeshop. Food photos on this page are placeholders until the brand shoot.</p>
+              <p style={{margin: 0, fontSize: 13}}>© 2026 Pidol's Bakeshop. Food photos on this page are placeholders until the brand shoot. <a href="/privacy" style={{color: 'inherit', textDecoration: 'underline'}}>Privacy notice</a></p>
               <div className="foot-legal__end"><InstallButton className="install-btn install-btn--dark" /><PoweredByVelxsyra /></div>
             </div>
           </div>

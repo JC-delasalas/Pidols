@@ -159,3 +159,5 @@
 .pg-main .sc-arrow svg{display:block;width:22px;height:22px;fill:none;stroke:var(--butter);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 @media (max-width:900px){.pg-main .hero-copy{padding-bottom:72px!important}.pg-main .hl{font-size:min(96px,17vw)!important}}
 @media (max-width:420px){.pg-main .sc-arrow{display:none}.pg-main .size-compare{flex-direction:column;align-items:flex-start}}
+/* Audit finding 8: at phone widths the franchise CTA lives in the Menu panel instead of overflowing. */
+@media (max-width:480px){.pg-main .navcta{display:none!important}}

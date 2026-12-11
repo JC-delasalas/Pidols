@@ -72,11 +72,11 @@ export default function HqRoyalties() {
               <div className="span-3"><KpiTile label={`Billed for ${label}`} value={pesoWhole(billed)} footnote={`${rows.length} statements`} /></div>
               <div className="span-3"><KpiTile label="Collected" value={pesoWhole(collected)} footnote={billed ? `${Math.round((collected / billed) * 100)}% of billed` : undefined} /></div>
               <div className="span-3"><KpiTile label="Outstanding" value={pesoWhole(billed - collected)} footnote={`${rows.filter((s) => s.status !== 'paid').length} not paid yet`} /></div>
-              <div className="span-3"><KpiTile label="Overdue" value={String(overdueHere.length)} footnote={overdueHere.length ? 'Past the 15th and not paid' : 'Nothing overdue this month'} /></div>
+              <div className="span-3"><KpiTile label="Overdue, all months" value={String(overdueAll.length)} footnote={overdueAll.length ? `${overdueHere.length ? `${overdueHere.length} from this month. ` : ''}Past the 15th and not paid` : 'Everyone is paid up'} /></div>
 
               <section className="tile span-12" aria-labelledby="st-h" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
                 <h2 id="st-h" className="serif tile-h">Statements for {label}</h2>
-                <div className="tbl-wrap">
+                <div className="tbl-wrap" tabIndex={0} role="region" aria-label="Table, scroll sideways to see every column">
                   <table className="tbl">
                     <caption className="sr-only">Royalty and fee statements for {label}, one row per branch</caption>
                     <thead>

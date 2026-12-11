@@ -30,7 +30,7 @@ export default function HqTeam() {
         <p style={{ margin: 0, fontSize: 15, maxWidth: 720 }}>Change what each demo account can do. Changes take effect the next time that person opens a screen. You can’t change your own role or switch off your own account.</p>
         <div className="tile" style={{ padding: 0 }}>
           {!users ? <div style={{ padding: 20 }}><Skeleton lines={6} /></div> : (
-            <div className="tbl-wrap">
+            <div className="tbl-wrap" tabIndex={0} role="region" aria-label="Table, scroll sideways to see every column">
               <table className="tbl">
                 <caption className="sr-only">Team members and their roles</caption>
                 <thead><tr><th scope="col">Person</th><th scope="col">Role</th><th scope="col">What they can do</th><th scope="col">Account on</th></tr></thead>

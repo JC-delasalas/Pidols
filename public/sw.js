@@ -1,11 +1,15 @@
 /* Pidol's service worker: offline app shell, cached static assets, and an update prompt. */
-const VERSION = 'pidols-v4';
+const VERSION = 'pidols-v5';
 const SHELL = `${VERSION}-shell`;
 const STATIC = `${VERSION}-static`;
 const PAGES = `${VERSION}-pages`;
 const PRECACHE = [
-  '/', '/signin', '/franchise', '/club', '/club/menu', '/club/rewards', '/club/orders', '/club/plans', '/club/account',
-  '/partner', '/partner/orders', '/partner/production', '/partner/stock', '/partner/more', '/partner/supplies', '/partner/compliance', '/partner/library', '/partner/training', '/partner/news', '/menu', '/hq', '/offline.html',
+  '/', '/app', '/signin', '/franchise', '/menu', '/privacy', '/offline.html',
+  '/club', '/club/menu', '/club/order', '/club/checkout', '/club/rewards', '/club/orders', '/club/plans', '/club/account',
+  '/partner', '/partner/orders', '/partner/production', '/partner/stock', '/partner/more', '/partner/supplies', '/partner/compliance',
+  '/partner/library', '/partner/training', '/partner/news', '/partner/finance', '/partner/reports', '/partner/marketing', '/partner/opening', '/partner/account',
+  '/hq', '/hq/branches', '/hq/reports', '/hq/supply', '/hq/compliance', '/hq/library', '/hq/pipeline', '/hq/onboarding', '/hq/royalties',
+  '/hq/training', '/hq/comms', '/hq/marketing', '/hq/audit', '/hq/team',
   '/img/logo/mascot-badge-320.webp', '/img/logo/mascot-icon-128.webp', '/img/velxsyra-64.webp', '/img/velxsyra-128.webp',
   '/icons/icon-192.png', '/manifest.webmanifest',
 ];

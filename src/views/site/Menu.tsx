@@ -312,7 +312,7 @@ export default function Menu() {
               tagline="Mainit pa. Every morning, in every branch."
               columns={FOOTER_COLUMNS}
               legal={<>
-                <span>© 2026 Pidol's Bakeshop. Prices are from Pidol's Manila Depot and can differ by branch. Food photos are placeholders until the brand shoot.</span>
+                <span>© 2026 Pidol's Bakeshop. Prices are from Pidol's Manila Depot and can differ by branch. Food photos are placeholders until the brand shoot. <a href="/privacy">Privacy notice</a></span>
                 <span className="foot-legal__end"><InstallButton className="install-btn install-btn--dark" /><PoweredByVelxsyra /></span>
               </>}
             />

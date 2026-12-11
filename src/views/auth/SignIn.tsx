@@ -2,6 +2,7 @@
 // Sign in, from the SignIn design canvas, plus Login with Velxsyra and the demo account picker.
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useNavigate, useSearchParams } from '@/lib/router';
+import { safeNext } from '@/lib/safeNext';
 import { useAuth } from '../../auth/AuthContext';
 import { DemoAccounts } from '../../components/DemoAccounts';
 import { SkipLink } from '../../components/SkipLink';
@@ -21,9 +22,8 @@ export function useAfterSignIn() {
   const { setSession } = useAuth();
   return (s: Session, nextOverride?: string) => {
     setSession(s);
-    const next = nextOverride || params.get('next');
-    const safe = next && next.startsWith('/') && !next.startsWith('//') ? next : null;
-    nav(safe && safe !== '/signin' ? safe : homeFor(s.user.role), { replace: true });
+    const safe = safeNext(nextOverride || params.get('next'));
+    nav(safe ?? homeFor(s.user.role), { replace: true });
   };
 }
 
@@ -116,6 +116,7 @@ function CustomerForm() {
         hint="We'll text you a 6-digit code. No password needed. Demo: use 917 123 4567." error={err} />
       <button className="go" type="submit" aria-busy={busy || undefined} disabled={busy}>{busy ? 'Sending…' : 'Send my code'}</button>
       <p style={{ margin: 0, fontSize: 15, color: 'var(--crust)' }}>New to the Bread Club? <a href="/club/plans" style={{ color: 'var(--red-ink)', fontWeight: 700 }}>See the plans</a></p>
+      <p style={{ margin: 0, fontSize: 14, color: 'var(--crust)' }}>We use your number to sign you in and to send order updates. <a href="/privacy" style={{ color: 'var(--red-ink)', fontWeight: 700 }}>Privacy notice</a></p>
     </form>
   );
 }
@@ -128,6 +129,7 @@ function PartnerForm() {
   const [err, setErr] = useState<{ field?: string; msg: string }>();
   const [busy, setBusy] = useState(false);
   const [forgot, setForgot] = useState(false);
+  const [remember, setRemember] = useState(true);
   const ph = role === 'branch' ? 'Branch code, e.g. STB-01' : role === 'hq' ? 'name@pidols.ph' : 'owner@yourcompany.ph';
   const cta = role === 'hq' ? 'Sign in to the HQ console' : role === 'branch' ? 'Sign in to my branch' : 'Sign in to my stores';
   const submit = async (e: FormEvent) => {
@@ -135,7 +137,7 @@ function PartnerForm() {
     if (!email.trim()) return setErr({ field: 'email', msg: role === 'branch' ? 'Enter your work email or branch code.' : 'Enter your work email.' });
     if (!pw) return setErr({ field: 'password', msg: 'Enter your password.' });
     setBusy(true);
-    try { after(await api.auth.signInWithPassword(email, pw)); }
+    try { after(await api.auth.signInWithPassword(email, pw, { as: role, remember })); }
     catch (x) { const a = x as ApiError; setErr({ field: a.field || 'password', msg: a.message }); setBusy(false); }
   };
   return (
@@ -148,7 +150,7 @@ function PartnerForm() {
         onChange={(e: React.ChangeEvent<HTMLInputElement>) => setPw(e.target.value)} error={err?.field === 'password' ? err.msg : undefined}
         hint="Demo password: pidols-demo" />
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
-        <Checkbox label="Keep me signed in on this device" defaultChecked />
+        <Checkbox label="Keep me signed in on this device" checked={remember} onChange={(v: boolean) => setRemember(v)} />
         <button type="button" className="linkish" aria-expanded={forgot} onClick={() => setForgot(!forgot)} style={{ fontSize: 15, fontWeight: 700, color: 'var(--red-ink)' }}>Forgot password?</button>
       </div>
       {forgot && <p className="note-box" role="status">Your HQ admin can reset it from Team & access. In this demo every partner password is <b>pidols-demo</b>.</p>}

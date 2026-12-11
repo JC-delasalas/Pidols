@@ -2,9 +2,9 @@
 // and works offline. Every method is async and goes through `delay()` so loading states are real.
 import { ApiError, type Api } from '../api';
 import { can, PERMISSIONS } from '../roles';
-import type { Batch, Order, Permission, Session, User } from '../types';
-import { bakeDayClock, DB_VERSION, DEMO_OTP, seed, type DB } from './seed';
-import { franchiseApis } from './franchise';
+import type { Batch, Order, Oven, Permission, Session, ShelfItem, User } from '../types';
+import { bakeDayClock, DB_VERSION, dayStr, DEMO_OTP, seed, type DB } from './seed';
+import { franchiseApis, latestStatement } from './franchise';
 import { bagLines, TIERS, voucherDiscount } from '../catalog';
 import type { Loyalty, Voucher } from '../types';
 
@@ -44,20 +44,21 @@ const id = (prefix: string) => `${prefix}-${Math.random().toString(36).slice(2, 
 // ---------- session ----------
 function readSession(): Session | null {
   try {
-    const s = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null') as Session | null;
+    const s = JSON.parse(localStorage.getItem(SESSION_KEY) || sessionStorage.getItem(SESSION_KEY) || 'null') as Session | null;
     if (!s || new Date(s.expiresAt) < new Date()) return null;
     const u = db.users.find((x) => x.id === s.user.id);
     if (!u || !u.active) return null;
     return { ...s, user: u };
   } catch { return null; }
 }
-function startSession(user: User, provider: Session['provider']): Session {
+function startSession(user: User, provider: Session['provider'], remember = true): Session {
   if (!user.active) throw new ApiError(403, 'This account is switched off. Ask an HQ admin to turn it back on.');
   const s: Session = {
     token: 'mock.' + btoa(user.id + ':' + Date.now()),
     user, provider, issuedAt: nowIso(), expiresAt: new Date(Date.now() + 8 * 3600e3).toISOString(),
   };
-  localStorage.setItem(SESSION_KEY, JSON.stringify(s));
+  localStorage.removeItem(SESSION_KEY); sessionStorage.removeItem(SESSION_KEY);
+  (remember ? localStorage : sessionStorage).setItem(SESSION_KEY, JSON.stringify(s));
   return s;
 }
 /** Server-side style permission check: the UI hides things, the "server" still refuses. */
@@ -95,23 +96,49 @@ const franchise = franchiseApis({
   me: () => { const s = readSession(); if (!s) throw new ApiError(401, 'Please sign in again.'); return s.user; },
 });
 
+// Bake board, ovens and shelf are kept per branch (audit finding 4). The seed data belongs to
+// STB-01; other open branches get their own scaled copy the first time they are opened, and a
+// branch that is not open yet has an empty board.
+type BranchOps = { ovens: Oven[]; batches: Batch[]; shelf: ShelfItem[] };
+function opsFor(branchId: string): BranchOps {
+  const br = db.branches.find((x) => x.id === branchId);
+  if (!br || br.status !== 'open') return { ovens: [], batches: [], shelf: [] };
+  if (branchId === 'STB-01') return { ovens: db.ovens, batches: db.batches, shelf: db.shelf };
+  const all = ((db as DB & { branchOps?: Record<string, BranchOps> }).branchOps ||= {});
+  if (!all[branchId]) {
+    const f = Math.max(0.4, Math.min(1.2, br.sales / 1184200));
+    const sc = (n: number) => Math.max(4, Math.round(n * f));
+    all[branchId] = {
+      ovens: structuredClone(db.ovens),
+      batches: db.batches.map((b) => ({ ...b, id: `${b.id}-${branchId}`, qty: sc(b.qty), actual: b.actual != null ? sc(b.actual) : undefined })),
+      shelf: db.shelf.map((s) => ({ ...s, onShelf: s.onShelf ? sc(s.onShelf) : 0 })),
+    };
+    commit();
+  }
+  return all[branchId];
+}
+const branchOfBatch = (batchId: string) => batchId.split('-').slice(2).join('-') || 'STB-01';
+
 export const mockApi: Api = {
   mode: 'mock',
   ...franchise,
   subscribe(l) { listeners.add(l); return () => listeners.delete(l); },
   async resetDemo() {
     db = seed(); commit();
-    localStorage.removeItem(SESSION_KEY);
+    localStorage.removeItem(SESSION_KEY); sessionStorage.removeItem(SESSION_KEY);
   },
 
   auth: {
     listDemoAccounts: () => wrap(() => db.users),
-    signInWithPassword: (email, password) => wrap(() => {
+    signInWithPassword: (email, password, opts) => wrap(() => {
       const e = email.trim().toLowerCase();
       const u = db.users.find((x) => x.email === e || (x.role === 'branch_staff' && e === x.branchIds[0]?.toLowerCase()));
       if (!u || db.passwords[u.email] !== password) throw new ApiError(401, 'That email and password don’t match. Check both and try again.', 'password');
       if (u.role === 'customer') throw new ApiError(400, 'Customers sign in with their mobile number. Choose “I’m a customer” above.', 'email');
-      return startSession(u, 'password');
+      const tab = u.role === 'branch_staff' ? 'branch' : u.role === 'franchisee' ? 'franchisee' : 'hq';
+      const tabName = { branch: 'Branch team', franchisee: 'Franchisee', hq: 'Franchisor HQ' }[tab];
+      if (opts?.as && opts.as !== tab) throw new ApiError(400, `This is a ${tabName} account. Choose “${tabName}” above, then sign in again.`, 'email');
+      return startSession(u, 'password', opts?.remember !== false);
     }),
     requestOtp: (phone) => wrap(() => {
       const digits = phone.replace(/\D/g, '');
@@ -121,7 +148,8 @@ export const mockApi: Api = {
     verifyOtp: (phone, code) => wrap(() => {
       if (code.replace(/\D/g, '') !== DEMO_OTP) throw new ApiError(401, 'That code isn’t right. Check the text we sent and try again.', 'code');
       const digits = phone.replace(/\D/g, '').slice(-10);
-      const u = db.users.find((x) => x.role === 'customer' && x.phone?.replace(/\D/g, '').endsWith(digits)) || db.users.find((x) => x.role === 'customer')!;
+      const u = db.users.find((x) => x.role === 'customer' && x.phone?.replace(/\D/g, '').endsWith(digits));
+      if (!u) throw new ApiError(404, 'We couldn’t find a Bread Club member with that number. Check it, or join from the plans page.', 'code');
       return startSession(u, 'otp');
     }),
     signInAsDemo: (userId) => wrap(() => {
@@ -154,7 +182,7 @@ export const mockApi: Api = {
       return wrap(() => startSession(u, 'velxsyra'));
     },
     currentSession: () => delay(readSession(), 0),
-    signOut: async () => { localStorage.removeItem(SESSION_KEY); listeners.forEach((l) => l()); },
+    signOut: async () => { localStorage.removeItem(SESSION_KEY); sessionStorage.removeItem(SESSION_KEY); listeners.forEach((l) => l()); },
   },
 
   catalog: {
@@ -213,6 +241,8 @@ export const mockApi: Api = {
       if (!cart) throw new ApiError(400, 'Your bag is empty.');
       const bag = bagLines(db.products, cart);
       if (!bag.length) throw new ApiError(400, 'Add at least one item to your bag first.');
+      if (cart.mode === 'delivery' && !(cart.address || '').trim()) throw new ApiError(400, 'Add your delivery address first.');
+      if (db.branches.find((b) => b.id === cart.branchId)?.status !== 'open') throw new ApiError(400, 'That branch isn’t taking orders yet. Please pick another branch.');
       const lines = bag.map((l) => ({ productId: l.product.id, name: l.name, qty: l.qty, unitPrice: l.unitPrice }));
       const subtotal = bag.reduce((a, l) => a + l.total, 0);
       const vouchers = db.userVouchers[u.id] || (db.userVouchers[u.id] = []);
@@ -228,9 +258,11 @@ export const mockApi: Api = {
       const weekend = [0, 6].includes(new Date().getDay());
       const mult = tier === 'Ka-Pidol' || (tier === 'Suki' && weekend) ? 2 : 1;
       const order: Order = {
-        id: 'CL-' + String(422 + db.orders.filter((o) => o.userId === u.id).length).padStart(4, '0'),
+        // Order numbers are unique across the whole network, not per customer.
+        id: 'CL-' + String(Math.max(421, ...db.orders.map((o) => Number(o.id.replace(/\D/g, '')) || 0)) + 1).padStart(4, '0'),
         userId: u.id, customerName: u.name, plan, branchId: cart.branchId, mode: cart.mode,
-        slotDate: tomorrow.toISOString().slice(0, 10), slotTime: cart.slotTime, lines, subtotal, pointsUsed, discount, total,
+        slotDate: dayStr(tomorrow), // local date, not UTC (orders before 8 AM Manila were dated today)
+        slotTime: cart.slotTime, address: cart.mode === 'delivery' ? cart.address?.trim() : undefined, lines, subtotal, pointsUsed, discount, total,
         method, status: 'confirmed', createdAt: nowIso(), pointsEarned: Math.floor(total / 10) * mult,
       };
       db.orders.unshift(order);
@@ -291,7 +323,7 @@ export const mockApi: Api = {
       const b = db.branches.find((x) => x.id === branchId) || db.branches[0];
       const now = new Date();
       const nameToId = (n: string) => db.products.find((p) => n.toLowerCase().startsWith(p.name.toLowerCase().split(',')[0].split(' (')[0]))?.id;
-      return db.batches.map((x) => {
+      return opsFor(b.id).batches.map((x) => {
         const end = new Date(x.bakeEnd); const out = new Date(now); out.setHours(end.getHours(), end.getMinutes(), 0, 0);
         if (out < now) out.setDate(out.getDate() + 1);
         return { id: x.id, product: x.product.split(',')[0], productId: nameToId(x.product), outAt: out.toISOString(), branchName: b.name };
@@ -335,8 +367,11 @@ export const mockApi: Api = {
       const due = new Date(now.getFullYear(), now.getMonth(), 15);
       const prev = new Date(now.getFullYear(), now.getMonth() - 1, 1);
       return {
-        branch, sales: finance ? 12480 : 0, salesVsLastWeek: finance ? 0.07 : 0, wastageValue: wasteToday, wastageDelta: -0.12, toPack,
-        royalty: { month: prev.toLocaleString('en-PH', { month: 'long' }), due: due.toISOString(), amount: finance ? Math.round(branch.sales * 0.05) : 0, status: 'due' as const },
+        branch, sales: finance && branch.status === 'open' ? Math.round(branch.sales / Math.max(1, now.getDate())) : 0, salesVsLastWeek: finance && branch.status === 'open' ? 0.07 : 0, wastageValue: wasteToday, wastageDelta: -0.12, toPack,
+        royalty: (() => {
+          const st = finance ? latestStatement(db, branchId) : null;
+          return st ? { month: st.periodLabel.split(' ')[0], due: st.dueAt, amount: st.total, status: st.status === 'overdue' ? 'overdue' as const : st.status === 'paid' ? 'paid' as const : 'due' as const } : null;
+        })(),
       };
     }),
     clubOrders: (branchId) => wrap(() => { needBranch(branchId, 'branch:view'); return db.orders.filter((o) => o.branchId === branchId); }),
@@ -344,24 +379,28 @@ export const mockApi: Api = {
       const o = db.orders.find((x) => x.id === orderId);
       if (!o) throw new ApiError(404, 'Order not found.');
       const u = needBranch(o.branchId, 'branch:operate');
+      // Orders only move forward (or undo "packed"), and finished orders stay finished.
+      const NEXT: Record<string, string[]> = { placed: ['confirmed', 'cancelled'], confirmed: ['baking', 'ready', 'cancelled'], baking: ['ready', 'cancelled'], ready: ['picked_up', 'baking'], picked_up: [], cancelled: [] };
+      if (status !== o.status && !(NEXT[o.status] || []).includes(status)) throw new ApiError(409, `An order that is ${o.status.replace('_', ' ')} can’t be changed to ${status.replace('_', ' ')}.`);
       o.status = status; audit(u.name, status === 'ready' ? 'Marked order packed' : 'Changed order status to ' + status, o.id);
       commit(); return o;
     }),
-    ovens: (branchId) => wrap(() => { needBranch(branchId, 'branch:view'); return db.ovens; }),
-    batches: (branchId) => wrap(() => { needBranch(branchId, 'branch:view'); return db.batches; }),
+    ovens: (branchId) => wrap(() => { needBranch(branchId, 'branch:view'); return opsFor(branchId).ovens; }),
+    batches: (branchId) => wrap(() => { needBranch(branchId, 'branch:view'); return opsFor(branchId).batches; }),
     updateBatch: (batchId, patch) => wrap(() => {
-      const u = needBranch('STB-01', 'branch:operate');
-      const b = db.batches.find((x) => x.id === batchId);
+      const bid = branchOfBatch(batchId);
+      const u = needBranch(bid, 'branch:operate');
+      const b = opsFor(bid).batches.find((x) => x.id === batchId);
       if (!b) throw new ApiError(404, 'Batch not found.');
       Object.assign(b, patch as Partial<Batch>);
       audit(u.name, patch.status === 'done' ? 'Marked batch done' : patch.status === 'baking' ? 'Started baking' : 'Updated batch', batchId);
       commit(); return b;
     }),
-    shelf: (branchId) => wrap(() => { needBranch(branchId, 'branch:view'); return db.shelf; }),
+    shelf: (branchId) => wrap(() => { needBranch(branchId, 'branch:view'); return opsFor(branchId).shelf; }),
     wastage: (branchId) => wrap(() => { needBranch(branchId, 'branch:view'); return db.wastage.filter((w) => w.branchId === branchId); }),
     logWastage: (entry) => wrap(() => {
       const u = needBranch(entry.branchId, 'branch:operate');
-      const item = db.shelf.find((s) => s.id === entry.productId);
+      const item = opsFor(entry.branchId).shelf.find((s) => s.id === entry.productId);
       const w = { ...entry, id: id('W'), at: nowIso(), by: u.name, value: (item?.unitCost || 0) * entry.qty };
       db.wastage.unshift(w);
       if (item) { item.onShelf = Math.max(0, item.onShelf - entry.qty); if (!item.onShelf) item.state = 'sold-out'; }
@@ -406,6 +445,11 @@ export const mockApi: Api = {
       if (userId === me.id) throw new ApiError(400, 'You can’t change your own role. Ask another admin.');
       const u = db.users.find((x) => x.id === userId);
       if (!u || !(role in PERMISSIONS)) throw new ApiError(404, 'User not found.');
+      // Branch roles need at least one branch; customers have none, so they can't be promoted directly.
+      if ((role === 'franchisee' || role === 'branch_staff') && !u.branchIds.filter((b) => b !== '*').length)
+        throw new ApiError(400, `${u.name} has no branches yet. Assign a branch before giving them a branch role.`);
+      if (role === 'customer' && u.role !== 'customer') throw new ApiError(400, 'Staff accounts can’t be turned into customer accounts. Switch the account off instead.');
+      if (role.startsWith('hq_') && !u.branchIds.includes('*')) u.branchIds = ['*'];
       u.role = role; audit(me.name, 'Changed role to ' + role, u.name);
       commit(); return u;
     }),

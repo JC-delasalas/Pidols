@@ -6,8 +6,9 @@ interface BIPEvent extends Event { prompt(): Promise<void>; userChoice: Promise<
 /** Offers "Install the app" where the browser supports it (Chrome, Edge, Android). */
 export function useInstall() {
   const [evt, setEvt] = useState<BIPEvent | null>(null);
-  const [installed, setInstalled] = useState(() => matchMedia('(display-mode: standalone)').matches);
+  const [installed, setInstalled] = useState(false);
   useEffect(() => {
+    if (matchMedia('(display-mode: standalone)').matches) setInstalled(true);
     const h = (e: Event) => { e.preventDefault(); setEvt(e as BIPEvent); };
     const done = () => { setInstalled(true); setEvt(null); };
     addEventListener('beforeinstallprompt', h); addEventListener('appinstalled', done);

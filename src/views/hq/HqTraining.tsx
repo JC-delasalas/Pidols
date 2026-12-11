@@ -30,7 +30,7 @@ function TeamMatrix({ branchId, name }: { branchId: string; name: string }) {
   if (!t) return <Skeleton lines={6} />;
   if (!t.people.length) return <EmptyState kind="first-use" compact icon="users" title="No team members yet" description="People show up here once the branch adds them." />;
   return (
-    <div className="tbl-wrap">
+    <div className="tbl-wrap" tabIndex={0} role="region" aria-label="Team training table, scroll sideways to see every column">
       <table className="tbl matrix">
         <caption className="sr-only">Required course status for each person at {name}</caption>
         <thead><tr><th scope="col">Person</th>{t.courses.map((c) => <th key={c.id} scope="col">{c.title}</th>)}</tr></thead>
@@ -87,7 +87,7 @@ export default function HqTraining() {
 
             <section className="tile span-12" aria-labelledby="br-h" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
               <h2 id="br-h" className="serif tile-h">Branches</h2>
-              <div className="tbl-wrap">
+              <div className="tbl-wrap" tabIndex={0} role="region" aria-label="Branches table, scroll sideways to see every column">
                 <table className="tbl">
                   <caption className="sr-only">Training completion by branch, lowest first</caption>
                   <thead><tr><th scope="col">Branch</th><th scope="col">People</th><th scope="col" style={{ minWidth: 200 }}>Completion</th><th scope="col">Overdue</th><th scope="col"><span className="sr-only">Actions</span></th></tr></thead>
@@ -114,7 +114,7 @@ export default function HqTraining() {
             <section className="tile span-12" aria-labelledby="cat-h" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
               <h2 id="cat-h" className="serif tile-h">Course catalogue</h2>
               {!courses ? <Skeleton lines={6} /> : !courses.length ? <EmptyState compact kind="first-use" icon="chef-hat" title="No courses yet" /> : (
-                <div className="tbl-wrap">
+                <div className="tbl-wrap" tabIndex={0} role="region" aria-label="Course catalogue table, scroll sideways to see every column">
                   <table className="tbl">
                     <caption className="sr-only">Every course, with who it is for and when it is due</caption>
                     <thead><tr><th scope="col">Course</th><th scope="col">Category</th><th scope="col">For</th><th scope="col">Required</th><th scope="col">Length</th><th scope="col">Lessons</th><th scope="col">Due</th></tr></thead>

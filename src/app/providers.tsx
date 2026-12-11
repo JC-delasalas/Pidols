@@ -1,6 +1,5 @@
 'use client';
-import * as React from 'react';
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import { useRouter } from 'next/navigation';
 import { AuthProvider } from '@/auth/AuthContext';
 import { NetworkStatus } from '@/components/NetworkStatus';
@@ -31,25 +30,8 @@ function LinkInterceptor() {
   return null;
 }
 
-/**
- * The Pidol's HQ design system ships as a prebuilt browser bundle that reads a global React and
- * registers window.Pidols. We load it once on the client, then render the app.
- */
+/** App-wide providers. The design system loads synchronously (see src/ds.ts), so pages render on the server. */
 export function Providers({ children }: { children: ReactNode }) {
-  const [ready, setReady] = useState(() => typeof window !== 'undefined' && !!window.Pidols);
-  useEffect(() => {
-    if (ready) return;
-    window.React = React;
-    import('@/vendor/pidols-ds.js').then(() => setReady(true));
-  }, [ready]);
-  if (!ready) {
-    return (
-      <div className="boot" role="status" aria-live="polite">
-        <img src="/img/logo/mascot-badge-320.webp" alt="" width={120} height={150} style={{ height: 150, width: 'auto' }} />
-        <p>Loading Pidol’s…</p>
-      </div>
-    );
-  }
   return (
     <AuthProvider>
       <ToastProvider>
