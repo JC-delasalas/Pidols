@@ -9,6 +9,7 @@ import { Logo, SiteFooter } from '../../ds';
 import { useTitle } from '../../hooks/useTitle';
 import { homeFor } from '../../services';
 import '../../styles/pages/menu.css';
+import { SHOW_FRANCHISE_CTA } from '../../lib/flags';
 
 const BADGE = '/img/logo/mascot-badge-320.webp';
 
@@ -150,7 +151,7 @@ function SiteMenu({ signedIn, home }: { signedIn: boolean; home: string }) {
       {open && (
         <ul id="mnav-panel" className="mnav__panel">
           {NAV.map(([href, label]) => <li key={href}><a href={href} aria-current={href === '/menu' ? 'page' : undefined} onClick={() => setOpen(false)}>{label}</a></li>)}
-          <li><a href="/franchise">Become a franchisee</a></li>
+          {SHOW_FRANCHISE_CTA && <li><a href="/franchise">Become a franchisee</a></li>}
           <li><a href={home}>{signedIn ? 'Open my app' : 'Sign in'}</a></li>
         </ul>
       )}
@@ -177,7 +178,7 @@ export default function Menu() {
             <div className="navend">
               <SiteMenu signedIn={!!session} home={home} />
               <a className="navl dark signin" href={home}>{session ? 'Open my app' : 'Sign in'}</a>
-              <a className="btn btn-red navcta ph-sheen" href="/franchise">Become a franchisee</a>
+              {SHOW_FRANCHISE_CTA && <a className="btn btn-red navcta ph-sheen" href="/franchise">Become a franchisee</a>}
             </div>
           </nav>
           <Photo className="mhero-img" name="bakery-spread" eager sizes="100vw" alt="A spread of Pidol's breads on kraft paper: pandesal, ensaymada, pianono, egg pie, brownies and cinnamon rolls" />

@@ -8,6 +8,7 @@ import { InstallButton } from '../../components/InstallPrompt';
 import { PoweredByVelxsyra } from '../../components/Velxsyra';
 import { SkipLink } from '../../components/SkipLink';
 import { MobileMenu } from './MobileMenu';
+import { SHOW_FRANCHISE_CTA } from '../../lib/flags';
 import { StoreFinderProvider, StoreFinder, StoreResults } from './StoreFinder';
 import { useEffect, useRef, useState } from 'react';
 import '../../styles/pages/main.css';
@@ -113,7 +114,7 @@ export default function Home() {
             <div style={{display: 'flex', gap: 20, alignItems: 'center'}}>
               <MobileMenu signedIn={!!session} home={session ? homeFor(session.user.role) : '/signin'} />
               {session ? <a className="navl signin" href={homeFor(session.user.role)}>Open my app</a> : <a className="navl signin" href="/signin">Sign in</a>}
-              <a className="btn btn-red navcta ph-sheen" href="/franchise" style={{height: 48, padding: '0 22px', fontSize: 15}}>Become a franchisee</a>
+              {SHOW_FRANCHISE_CTA && <a className="btn btn-red navcta ph-sheen" href="/franchise" style={{height: 48, padding: '0 22px', fontSize: 15}}>Become a franchisee</a>}
             </div>
           </nav>
           <div className="wrap" style={{display: 'flex', justifyContent: 'flex-end'}}>

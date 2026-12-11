@@ -1,7 +1,8 @@
 'use client';
+import { SHOW_FRANCHISE_CTA } from '../../lib/flags';
 import { useEffect, useRef, useState } from 'react';
 
-const LINKS = [['/menu', 'Menu'], ['#story', 'Our story'], ['#club', 'Bread Club'], ['#brands', 'Our brands'], ['#stores', 'Find a store'], ['/franchise', 'Become a franchisee']];
+const LINKS = [['/menu', 'Menu'], ['#story', 'Our story'], ['#club', 'Bread Club'], ['#brands', 'Our brands'], ['#stores', 'Find a store'], ...(SHOW_FRANCHISE_CTA ? [['/franchise', 'Become a franchisee']] : [])];
 
 /** The design hides the section links on small screens; this disclosure menu brings them back. */
 export function MobileMenu({ signedIn, home }: { signedIn: boolean; home: string }) {
