@@ -9,6 +9,7 @@ import { pesoWhole } from '@/lib/format';
 import { api, type UnitKpi } from '@/services';
 import '@/styles/pages/partnerportal.css';
 import '@/styles/pages/hqops.css';
+import { LIMITS } from '@/lib/limits';
 
 /** Ingredient cost (COGS) above this share of sales is flagged. */
 const COST_TARGET = 0.42;
@@ -84,7 +85,7 @@ export default function HqReports() {
         <p className="note">How each open branch is doing this month: sales, costs and what is left after royalty and fees. Figures are sample data.</p>
         <div className="toolbar">
           <div className="grow">
-            <TextField label="Search branches" icon="search" type="search" value={q} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setQ(e.target.value)} hint="Name or code" />
+            <TextField label="Search branches" maxLength={LIMITS.search} icon="search" type="search" value={q} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setQ(e.target.value)} hint="Name or code" />
           </div>
           <SegmentedControl tone="brand" label="Region" value={region} onChange={setRegion} options={[{ value: 'all', label: 'All regions' }, ...(o?.regions || []).map((r) => ({ value: r, label: r }))]} />
         </div>

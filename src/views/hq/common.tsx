@@ -5,6 +5,7 @@ import { useToast } from '@/components/Toasts';
 import { ApprovalTimeline, Button, Modal, TextField } from '@/ds';
 import { dayLong } from '@/lib/format';
 import type { FranchiseApplication } from '@/services';
+import { countHint, LIMITS } from '@/lib/limits';
 
 export const PKG: Record<FranchiseApplication['packageId'], string> = { counter: 'Counter', store: 'Store', depot: 'Depot' };
 const ORDER = ['inquiry', 'discovery', 'site', 'agreement', 'opening'] as const;
@@ -54,7 +55,7 @@ export function SiteDecision({ app, onDecide }: { app: FranchiseApplication; onD
       {!allowed && <p id={`why-${app.id}`} className="locked-note">Your role can see the pipeline but can’t approve sites. Ask an HQ manager.</p>}
       <Modal open={open} title="Request changes to the site" description={`${app.name}, ${app.city}`} onClose={() => setOpen(false)}
         footer={<><Button variant="secondary" onClick={() => setOpen(false)}>Cancel</Button><Button loading={busy} onClick={() => run('changes_requested', note.trim() || undefined)}>Send request</Button></>}>
-        <TextField label="What needs to change?" multiline rows={4} value={note} onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) => setNote(e.target.value)} hint="The applicant sees this note." />
+        <TextField label="What needs to change?" maxLength={LIMITS.note} multiline rows={4} value={note} onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) => setNote(e.target.value)} hint={countHint(note, LIMITS.note, "The applicant sees this note.")} />
       </Modal>
     </>
   );

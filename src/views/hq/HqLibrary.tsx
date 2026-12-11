@@ -11,6 +11,7 @@ import { dayLong } from '@/lib/format';
 import { api, type LibraryCategory, type LibraryDoc } from '@/services';
 import '@/styles/pages/partnerportal.css';
 import '@/styles/pages/hqcomply.css';
+import { countHint, LIMITS } from '@/lib/limits';
 
 const CATS: LibraryCategory[] = ['Operations', 'Recipes and specs', 'Food safety', 'Brand', 'Templates', 'Policies'];
 const AUD: Record<LibraryDoc['audience'], string> = { all: 'Everyone', franchisee: 'Franchisees' };
@@ -53,7 +54,7 @@ export default function HqLibrary() {
         )}
 
         <div className="filters">
-          <div className="grow"><TextField label="Search the library" icon="search" type="search" value={q} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setQ(e.target.value)} hint="Title or summary" /></div>
+          <div className="grow"><TextField label="Search the library" maxLength={LIMITS.search} icon="search" type="search" value={q} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setQ(e.target.value)} hint="Title or summary" /></div>
           <div className="sel"><Select label="Category" value={cat} onChange={(v: string) => setCat(v)} options={[{ value: 'all', label: 'All categories' }, ...CATS.map((c) => ({ value: c, label: c }))]} /></div>
         </div>
         <p role="status" aria-live="polite" style={{ margin: 0, fontSize: 14 }}>{docs ? `Showing ${rows.length} of ${docs.length} documents` : ''}</p>
@@ -123,8 +124,8 @@ function Publish({ doc, onClose }: { doc: LibraryDoc; onClose: () => void }) {
     <Modal open title="Publish a new version" description={`${doc.title}, now v${doc.version}`} onClose={onClose}
       footer={<><Button variant="secondary" onClick={onClose}>Cancel</Button><Button loading={busy} icon="upload" onClick={save}>Publish</Button></>}>
       <div className="hq-cx-modal">
-        <TextField label="New version number" value={version} error={err} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setVersion(e.target.value)} />
-        <TextField label="What changed" multiline rows={4} value={change} onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) => setChange(e.target.value)} hint="One or two lines. Branches see this at the top of the document." />
+        <TextField label="New version number" maxLength={LIMITS.version} value={version} error={err} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setVersion(e.target.value)} />
+        <TextField label="What changed" maxLength={LIMITS.note} multiline rows={4} value={change} onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) => setChange(e.target.value)} hint={countHint(change, LIMITS.note, "One or two lines. Branches see this at the top of the document.")} />
         <Switch label="Everyone must acknowledge again" description="Resets the acknowledgement rate to zero for this version." checked={again} onChange={(v: boolean) => setAgain(v)} />
       </div>
     </Modal>

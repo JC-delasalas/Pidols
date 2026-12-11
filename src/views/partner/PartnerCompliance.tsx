@@ -13,6 +13,7 @@ import { BranchSwitcher } from './BranchSwitcher';
 import { useBranchId } from './common';
 import '@/styles/pages/partnertoday.css';
 import '@/styles/pages/partnerfranchise.css';
+import { countHint, LIMITS } from '@/lib/limits';
 
 const DAY = 864e5;
 type Tone = 'success' | 'warning' | 'danger' | 'info' | 'neutral';
@@ -219,7 +220,7 @@ export default function PartnerCompliance() {
             File (PDF or photo)
             <input type="file" accept=".pdf,image/*" aria-describedby={err ? 'up-err' : undefined} onChange={(e) => { setFileName(e.target.files?.[0]?.name || ''); setErr(undefined); }} />
           </label>
-          <TextField label="Document number" optional value={number} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setNumber(e.target.value)} />
+          <TextField label="Document number" maxLength={LIMITS.reference} optional value={number} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setNumber(e.target.value)} />
           <TextField label="Issue date" type="date" value={issued} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setIssued(e.target.value)} />
           <TextField label="Expiry date" type="date" value={expires} hint="Leave blank if it doesn’t expire." onChange={(e: React.ChangeEvent<HTMLInputElement>) => setExpires(e.target.value)} />
           {err && <p id="up-err" className="pf-note" role="alert">{err}</p>}
@@ -228,7 +229,7 @@ export default function PartnerCompliance() {
 
       <Modal open={!!fix} onClose={() => setFix(null)} title="Mark finding as fixed" description={fix?.f.text}
         footer={<><Button variant="secondary" onClick={() => setFix(null)}>Cancel</Button><Button icon="check" loading={fixing} onClick={resolve}>Mark fixed</Button></>}>
-        <TextField label="What did you do to fix it?" multiline rows={4} value={resolution} error={fixErr} hint="HQ QA sees this note."
+        <TextField label="What did you do to fix it?" maxLength={LIMITS.note} multiline rows={4} value={resolution} error={fixErr} hint={countHint(resolution, LIMITS.note, "HQ QA sees this note.")}
           onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) => { setResolution(e.target.value); setFixErr(undefined); }} />
       </Modal>
     </PartnerShell>

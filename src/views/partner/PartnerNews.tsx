@@ -11,6 +11,7 @@ import { api, type Announcement, type Feedback } from '@/services';
 import { useBranchId } from './common';
 import '@/styles/pages/partnertoday.css';
 import '@/styles/pages/partnerbiz.css';
+import { countHint, LIMITS } from '@/lib/limits';
 
 const TOPICS: Feedback['topic'][] = ['Product', 'Supply', 'Systems', 'Marketing', 'Other'];
 
@@ -167,8 +168,8 @@ export default function PartnerNews() {
         <p className="pb-sub">An idea, a problem with supplies or the app, a product customers ask for. HQ reads every message.</p>
         <form className="pb-stack" onSubmit={(e) => { e.preventDefault(); send(); }}>
           <Select label="Topic" options={TOPICS.map((t) => ({ value: t, label: t }))} value={topic} onChange={(v: string) => setTopic(v as Feedback['topic'])} />
-          <TextField label="Message" multiline rows={4} value={message} error={msgError}
-            onChange={(e: React.ChangeEvent<HTMLInputElement>) => { setMessage(e.target.value); setMsgError(undefined); }} />
+          <TextField label="Message" maxLength={LIMITS.message} multiline rows={4} value={message} error={msgError}
+            onChange={(e: React.ChangeEvent<HTMLInputElement>) => { setMessage(e.target.value); setMsgError(undefined); }} hint={countHint(message, LIMITS.message)} />
           <div className="pb-actions"><Button type="submit" variant="primary" icon="arrow-up" loading={sending}>Send to HQ</Button></div>
         </form>
       </section>

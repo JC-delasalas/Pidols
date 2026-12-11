@@ -8,6 +8,7 @@ import { useTitle } from '@/hooks/useTitle';
 import { api } from '@/services';
 import { BRANCH_COLS } from './HqOverview';
 import '@/styles/pages/partnerportal.css';
+import { LIMITS } from '@/lib/limits';
 
 export default function HqBranches() {
   useTitle('Branches');
@@ -22,7 +23,7 @@ export default function HqBranches() {
         <h1 className="disp" style={{ fontSize: 44 }}>Branches</h1>
         <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', alignItems: 'flex-end' }}>
           <div style={{ minWidth: 260, flex: '1 1 260px', maxWidth: 420 }}>
-            <TextField label="Search branches" icon="search" type="search" value={q} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setQ(e.target.value)} hint="Name, code, franchisee or area" />
+            <TextField label="Search branches" maxLength={LIMITS.search} icon="search" type="search" value={q} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setQ(e.target.value)} hint="Name, code, franchisee or area" />
           </div>
           <SegmentedControl tone="brand" label="Region" value={region} onChange={setRegion} options={[{ value: 'all', label: 'All' }, ...(o?.regions || []).map((r) => ({ value: r, label: r }))]} />
         </div>

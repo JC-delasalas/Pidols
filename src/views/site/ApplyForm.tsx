@@ -2,6 +2,7 @@
 import { useRef, useState, type FormEvent } from 'react';
 import { Button, Checkbox, EmptyState, Select, TextField } from '../../ds';
 import { api, ApiError, type FranchiseApplication } from '../../services';
+import { LIMITS } from '@/lib/limits';
 
 export interface ApplyFormState { name: string; mobile: string; email: string; packageId: 'counter' | 'store' | 'depot'; city: string; site: 'own' | 'lease' | 'looking'; consent: boolean }
 export const emptyForm: ApplyFormState = { name: '', mobile: '', email: '', packageId: 'store', city: '', site: 'looking', consent: false };
@@ -59,11 +60,11 @@ export function ApplyForm({ form, setForm }: { form: ApplyFormState; setForm: (f
     <form ref={formRef} onSubmit={submit} noValidate aria-describedby={n ? 'apply-errs' : undefined}>
       {n > 0 && <p id="apply-errs" className="form-errs" role="alert">Please fix {n === 1 ? '1 field' : `${n} fields`} below.</p>}
       <div className="apply-grid">
-        <TextField name="name" label="Full name" required placeholder="Juan dela Cruz" autoComplete="name" value={form.name} onChange={onInput('name')} error={errors.name} />
-        <TextField name="mobile" label="Mobile number" required placeholder="+63 917 123 4567" inputMode="tel" type="tel" autoComplete="tel" value={form.mobile} onChange={onInput('mobile')} error={errors.mobile} />
-        <TextField name="email" label="Email" optional placeholder="you@email.com" type="email" autoComplete="email" value={form.email} onChange={onInput('email')} error={errors.email} />
+        <TextField name="name" label="Full name" maxLength={LIMITS.name} required placeholder="Juan dela Cruz" autoComplete="name" value={form.name} onChange={onInput('name')} error={errors.name} />
+        <TextField name="mobile" label="Mobile number" maxLength={LIMITS.phone} required placeholder="+63 917 123 4567" inputMode="tel" type="tel" autoComplete="tel" value={form.mobile} onChange={onInput('mobile')} error={errors.mobile} />
+        <TextField name="email" label="Email" maxLength={LIMITS.email} optional placeholder="you@email.com" type="email" autoComplete="email" value={form.email} onChange={onInput('email')} error={errors.email} />
         <Select name="packageId" label="Package" value={form.packageId} onChange={(v: string) => set('packageId')(v as ApplyFormState['packageId'])} options={PKG_OPTIONS} />
-        <TextField name="city" label="City or municipality" required placeholder="e.g. Lipa, Batangas" autoComplete="address-level2" value={form.city} onChange={onInput('city')} error={errors.city} />
+        <TextField name="city" label="City or municipality" maxLength={LIMITS.city} required placeholder="e.g. Lipa, Batangas" autoComplete="address-level2" value={form.city} onChange={onInput('city')} error={errors.city} />
         <Select name="site" label="Do you have a location?" value={form.site} onChange={(v: string) => set('site')(v as ApplyFormState['site'])} options={SITE_OPTIONS} />
       </div>
       <div style={{ marginTop: 24, display: 'flex', flexDirection: 'column', gap: 20 }}>

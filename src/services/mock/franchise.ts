@@ -1,6 +1,9 @@
 // Mock implementations of the franchise-management APIs. Same rules a NestJS server would apply:
 // role permissions, branch ownership, and an audit entry for every change.
 import { ApiError, type Api } from '../api';
+import { checkLength, LIMITS as L } from '@/lib/limits';
+
+const len = (fields: Parameters<typeof checkLength>[0]) => checkLength(fields, (msg, field) => { throw new ApiError(400, msg, field); });
 import { can } from '../roles';
 import type {
   Announcement, BranchCompliance, ComplianceDoc, CourseWithProgress, DocStatus, FeeStatement, InventoryLine,
@@ -183,6 +186,7 @@ export function franchiseApis(ctx: MockCtx): Pick<Api, 'supply' | 'compliance' |
       }),
       orders: (branchId) => wrap(() => { needBranch(branchId, 'branch:view'); return db().supplyOrders.filter((o) => o.branchId === branchId); }),
       placeOrder: (branchId, lines, note) => wrap(() => {
+        len([['Note', note, L.note]]);
         const u = needBranch(branchId, 'branch:operate');
         const clean = lines.filter((l) => l.qty > 0);
         if (!clean.length) throw new ApiError(400, 'Add at least one item to the order.');
@@ -212,6 +216,7 @@ export function franchiseApis(ctx: MockCtx): Pick<Api, 'supply' | 'compliance' |
       }),
       allOrders: () => wrap(() => { need('hq:view'); return db().supplyOrders; }),
       advance: (orderId, status, note) => wrap(() => {
+        len([['Reason', note, L.note]]);
         const u = need('hq:approve');
         const o = db().supplyOrders.find((x) => x.id === orderId);
         if (!o) throw new ApiError(404, 'Order not found.');
@@ -238,6 +243,7 @@ export function franchiseApis(ctx: MockCtx): Pick<Api, 'supply' | 'compliance' |
     compliance: {
       documents: (branchId) => wrap(() => { needBranch(branchId, 'branch:view'); return db().docs.filter((d) => d.branchId === branchId).map(docView); }),
       upload: (docId, input) => wrap(() => {
+        len([['Document number', input.number, L.reference]]);
         const d = db().docs.find((x) => x.id === docId);
         if (!d) throw new ApiError(404, 'Document not found.');
         const u = needBranch(d.branchId, 'branch:operate');
@@ -249,6 +255,7 @@ export function franchiseApis(ctx: MockCtx): Pick<Api, 'supply' | 'compliance' |
       }),
       inspections: (branchId) => wrap(() => { needBranch(branchId, 'branch:view'); return db().inspections.filter((i) => i.branchId === branchId).sort((a, b) => +new Date(b.date) - +new Date(a.date)); }),
       resolveFinding: (inspectionId, findingId, resolution) => wrap(() => {
+        len([['Your note', resolution, L.note]]);
         const i = db().inspections.find((x) => x.id === inspectionId);
         if (!i) throw new ApiError(404, 'Inspection not found.');
         const u = needBranch(i.branchId, 'branch:operate');
@@ -262,6 +269,7 @@ export function franchiseApis(ctx: MockCtx): Pick<Api, 'supply' | 'compliance' |
       allDocuments: () => wrap(() => { need('hq:view'); return db().docs.map(docView); }),
       allInspections: () => wrap(() => { need('hq:view'); return [...db().inspections].sort((a, b) => +new Date(b.date) - +new Date(a.date)); }),
       review: (docId, decision, note) => wrap(() => {
+        len([['Note', note, L.note]]);
         const u = need('hq:approve');
         const d = db().docs.find((x) => x.id === docId);
         if (!d) throw new ApiError(404, 'Document not found.');
@@ -272,6 +280,7 @@ export function franchiseApis(ctx: MockCtx): Pick<Api, 'supply' | 'compliance' |
         commit(); return docView(d);
       }),
       logInspection: (input) => wrap(() => {
+        len(input.findings.map((f, k) => [`Finding ${k + 1}`, f.text, L.short] as [string, string, number]));
         const u = need('hq:approve');
         if (!(input.score >= 0 && input.score <= 1)) throw new ApiError(400, 'Enter a score from 0 to 100.', 'score');
         const b = db().branches.find((x) => x.id === input.branchId);
@@ -303,6 +312,7 @@ export function franchiseApis(ctx: MockCtx): Pick<Api, 'supply' | 'compliance' |
         return libraryView(d, u, db(), isHq(u));
       }),
       publish: (docId, input) => wrap(() => {
+        len([['Version number', input.version, L.version], ['What changed', input.changeNote, L.note]]);
         const u = need('hq:approve');
         const d = db().library.find((x) => x.id === docId);
         if (!d) throw new ApiError(404, 'Document not found.');
@@ -362,6 +372,7 @@ export function franchiseApis(ctx: MockCtx): Pick<Api, 'supply' | 'compliance' |
         return db().statements.filter((s) => s.branchId === branchId).map((s) => statementView(db(), s)).sort((a, b) => b.period.localeCompare(a.period));
       }),
       recordPayment: (statementId, input) => wrap(() => {
+        len([['Reference number', input.reference, L.reference]]);
         const s = db().statements.find((x) => x.id === statementId);
         if (!s) throw new ApiError(404, 'Statement not found.');
         const u = needBranch(s.branchId, 'branch:finance');
@@ -441,6 +452,7 @@ export function franchiseApis(ctx: MockCtx): Pick<Api, 'supply' | 'compliance' |
       }),
       myFeedback: () => wrap(() => { const u = staff(); return db().feedback.filter((f) => f.fromName === u.name); }),
       sendFeedback: (input) => wrap(() => {
+        len([['Message', input.message, L.message]]);
         const u = needBranch(input.branchId, 'branch:view');
         if (input.message.trim().length < 5) throw new ApiError(400, 'Write a few words so HQ knows what you mean.', 'message');
         const f = { id: id('FB'), fromName: u.name, branchId: input.branchId, branchName: branchName(db(), input.branchId), topic: input.topic, message: input.message.trim(), at: nowIso(), status: 'new' as const };
@@ -449,6 +461,7 @@ export function franchiseApis(ctx: MockCtx): Pick<Api, 'supply' | 'compliance' |
         commit(); return f;
       }),
       post: (input) => wrap(() => {
+        len([['Title', input.title, L.title, 'title'], ['Message', input.body, L.message, 'body'], ['Poll question', input.poll?.question, L.short], ...(input.poll?.options || []).map((o, k) => [`Option ${k + 1}`, o, L.short] as [string, string, number])]);
         const u = need('hq:approve');
         if (!input.title.trim()) throw new ApiError(400, 'Give the announcement a title.', 'title');
         if (!input.body.trim()) throw new ApiError(400, 'Write the message.', 'body');
@@ -465,6 +478,7 @@ export function franchiseApis(ctx: MockCtx): Pick<Api, 'supply' | 'compliance' |
       }),
       allFeedback: () => wrap(() => { need('hq:view'); return db().feedback; }),
       reply: (fid, reply) => wrap(() => {
+        len([['Reply', reply, L.note]]);
         const u = need('hq:approve');
         const f = db().feedback.find((x) => x.id === fid);
         if (!f) throw new ApiError(404, 'Feedback not found.');
@@ -480,6 +494,7 @@ export function franchiseApis(ctx: MockCtx): Pick<Api, 'supply' | 'compliance' |
       templates: () => wrap(() => { staff(); return db().templates; }),
       promos: (branchId) => wrap(() => { needBranch(branchId, 'branch:view'); return db().promos.filter((p) => p.branchId === branchId); }),
       createPromo: (input) => wrap(() => {
+        len([['Headline', input.headline, L.short], ['Hours', input.hours, L.short]]);
         const u = needBranch(input.branchId, 'branch:finance');
         const t = db().templates.find((x) => x.id === input.templateId);
         if (!t) throw new ApiError(404, 'Template not found.');
@@ -495,6 +510,7 @@ export function franchiseApis(ctx: MockCtx): Pick<Api, 'supply' | 'compliance' |
       }),
       leads: (branchId) => wrap(() => { needBranch(branchId, 'branch:view'); return db().leads.filter((l) => l.branchId === branchId).sort((a, b) => +new Date(b.createdAt) - +new Date(a.createdAt)); }),
       addLead: (input) => wrap(() => {
+        len([['Who', input.name, L.name, 'name'], ['Mobile or email', input.contact, L.short, 'contact'], ['Note', input.note, L.note, 'note']]);
         const u = needBranch(input.branchId, 'branch:operate');
         if (!input.name.trim()) throw new ApiError(400, 'Enter who the lead is.', 'name');
         if (!input.contact.trim()) throw new ApiError(400, 'Enter a mobile number or email.', 'contact');
@@ -523,6 +539,7 @@ export function franchiseApis(ctx: MockCtx): Pick<Api, 'supply' | 'compliance' |
       }),
       allPromos: () => wrap(() => { need('hq:view'); return db().promos; }),
       decidePromo: (pid, decision, note) => wrap(() => {
+        len([['Note', note, L.note]]);
         const u = need('hq:approve');
         const p = db().promos.find((x) => x.id === pid);
         if (!p) throw new ApiError(404, 'Promo not found.');

@@ -13,6 +13,7 @@ import { BranchSwitcher } from './BranchSwitcher';
 import { useBranchId } from './common';
 import '@/styles/pages/partnertoday.css';
 import '@/styles/pages/partnerbiz.css';
+import { countHint, LIMITS } from '@/lib/limits';
 
 const LEAD_STATUS: { value: Lead['status']; label: string }[] = [
   { value: 'new', label: 'New' }, { value: 'contacted', label: 'Contacted' }, { value: 'quoted', label: 'Quoted' }, { value: 'won', label: 'Won' }, { value: 'lost', label: 'Lost' },
@@ -214,8 +215,8 @@ export default function PartnerMarketing() {
         {tpl && (
           <div className="pb-stack">
             <dl className="kv"><dt>Branch</dt><dd>{branchName}</dd><dt>Channel</dt><dd>{tpl.channel}</dd></dl>
-            {tpl.fields.includes('price') && <TextField label="Promo price (₱)" type="number" inputMode="decimal" min={1} value={price} onChange={(e: React.ChangeEvent<HTMLInputElement>) => { setPrice(e.target.value); setPromoErr(undefined); }} />}
-            {tpl.fields.includes('hours') && <TextField label="Hours" hint="For example 5:00 AM to 9:00 AM" value={hours} onChange={(e: React.ChangeEvent<HTMLInputElement>) => { setHours(e.target.value); setPromoErr(undefined); }} />}
+            {tpl.fields.includes('price') && <TextField label="Promo price (₱)" type="number" inputMode="decimal" min={1} max={100000} value={price} onChange={(e: React.ChangeEvent<HTMLInputElement>) => { setPrice(e.target.value); setPromoErr(undefined); }} />}
+            {tpl.fields.includes('hours') && <TextField label="Hours" maxLength={LIMITS.short} hint="For example 5:00 AM to 9:00 AM" value={hours} onChange={(e: React.ChangeEvent<HTMLInputElement>) => { setHours(e.target.value); setPromoErr(undefined); }} />}
             {tpl.fields.includes('dates') ? (
               <div className="pb-row">
                 <label className="pb-date">Starts<input type="date" value={start} onChange={(e) => { setStart(e.target.value); setPromoErr(undefined); }} /></label>
@@ -235,13 +236,13 @@ export default function PartnerMarketing() {
       <Modal open={leadOpen} onClose={() => setLeadOpen(false)} title="Add lead" description={`For ${branchName}.`}
         footer={<><Button variant="ghost" onClick={() => setLeadOpen(false)}>Cancel</Button><Button variant="primary" loading={saving} onClick={addLead}>Add lead</Button></>}>
         <div className="pb-stack">
-          <TextField label="Who" hint="A person, company, school or event" value={lead.name} error={leadErr?.field === 'name' ? leadErr.msg : undefined}
+          <TextField label="Who" maxLength={LIMITS.name} hint="A person, company, school or event" value={lead.name} error={leadErr?.field === 'name' ? leadErr.msg : undefined}
             onChange={(e: React.ChangeEvent<HTMLInputElement>) => { setLead({ ...lead, name: e.target.value }); setLeadErr(undefined); }} />
-          <TextField label="Mobile or email" value={lead.contact} error={leadErr?.field === 'contact' ? leadErr.msg : undefined}
+          <TextField label="Mobile or email" maxLength={LIMITS.short} value={lead.contact} error={leadErr?.field === 'contact' ? leadErr.msg : undefined}
             onChange={(e: React.ChangeEvent<HTMLInputElement>) => { setLead({ ...lead, contact: e.target.value }); setLeadErr(undefined); }} />
           <Select label="Kind" options={LEAD_KINDS.map((k) => ({ value: k, label: k }))} value={lead.kind} onChange={(v: string) => setLead({ ...lead, kind: v as Lead['kind'] })} />
-          <TextField label="Estimated value (₱)" optional type="number" inputMode="decimal" min={0} value={lead.value} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setLead({ ...lead, value: e.target.value })} />
-          <TextField label="Note" optional multiline rows={3} value={lead.note} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setLead({ ...lead, note: e.target.value })} />
+          <TextField label="Estimated value (₱)" optional type="number" inputMode="decimal" min={0} max={100000000} value={lead.value} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setLead({ ...lead, value: e.target.value })} />
+          <TextField label="Note" maxLength={LIMITS.note} optional multiline rows={3} value={lead.note} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setLead({ ...lead, note: e.target.value })} hint={countHint(lead.note, LIMITS.note)} />
           {leadErr && !leadErr.field && <p className="pb-err" role="alert">{leadErr.msg}</p>}
         </div>
       </Modal>

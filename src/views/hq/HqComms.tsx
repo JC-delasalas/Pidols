@@ -11,6 +11,7 @@ import { dayLong, time } from '@/lib/format';
 import { api, type Announcement, type Feedback } from '@/services';
 import '@/styles/pages/partnerportal.css';
 import '@/styles/pages/hqcomply.css';
+import { countHint, LIMITS } from '@/lib/limits';
 
 const CATS: Announcement['category'][] = ['Policy', 'Product', 'Operations', 'Marketing', 'Recognition'];
 const AUD: Record<Announcement['audience'], string> = { all: 'Everyone', franchisee: 'Franchisees', branch_staff: 'Branch teams' };
@@ -139,7 +140,7 @@ function FeedbackCard({ f, allowed }: { f: Feedback; allowed: boolean }) {
       )}
       {f.status !== 'replied' && (allowed ? (
         <div className="form-grid" style={{ marginTop: 'auto' }}>
-          <TextField label={`Reply to ${f.fromName}`} multiline rows={3} value={reply} error={err} onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) => setReply(e.target.value)} />
+          <TextField label={`Reply to ${f.fromName}`} maxLength={LIMITS.note} multiline rows={3} value={reply} error={err} onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) => setReply(e.target.value)} hint={countHint(reply, LIMITS.note)} />
           <div><Button size="sm" icon="check" loading={busy} onClick={send}>Send reply</Button></div>
         </div>
       ) : (
@@ -182,8 +183,8 @@ function Compose({ allowed }: { allowed: boolean }) {
 
   return (
     <form className="form-grid" onSubmit={(e) => { e.preventDefault(); post(); }} noValidate>
-      <TextField label="Title" value={title} error={errs.title} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setTitle(e.target.value)} />
-      <TextField label="Message" multiline rows={5} value={body} error={errs.body} onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) => setBody(e.target.value)} hint="Say what’s changing, from when, and what branches need to do." />
+      <TextField label="Title" maxLength={LIMITS.title} value={title} error={errs.title} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setTitle(e.target.value)} />
+      <TextField label="Message" maxLength={LIMITS.message} multiline rows={5} value={body} error={errs.body} onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) => setBody(e.target.value)} hint={countHint(body, LIMITS.message, "Say what’s changing, from when, and what branches need to do.")} />
       <div className="field-row">
         <Select label="Category" value={category} onChange={(v: string) => setCategory(v as Announcement['category'])} options={CATS.map((c) => ({ value: c, label: c }))} />
         <Select label="Who sees it" value={audience} onChange={(v: string) => setAudience(v as Announcement['audience'])} options={Object.entries(AUD).map(([value, label]) => ({ value, label }))} />
@@ -194,10 +195,10 @@ function Compose({ allowed }: { allowed: boolean }) {
       {withPoll && (
         <fieldset style={{ border: 0, margin: 0, padding: 12, borderRadius: 14, background: '#fbf5ee', display: 'flex', flexDirection: 'column', gap: 10, minWidth: 0 }}>
           <legend className="sr-only">Poll</legend>
-          <TextField label="Poll question" value={question} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setQuestion(e.target.value)} />
+          <TextField label="Poll question" maxLength={LIMITS.short} value={question} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setQuestion(e.target.value)} />
           {options.map((o, k) => (
             <div key={k} className="field-row">
-              <TextField label={`Option ${k + 1}`} value={o} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setOptions((x) => x.map((y, j) => (j === k ? e.target.value : y)))} />
+              <TextField label={`Option ${k + 1}`} maxLength={LIMITS.short} value={o} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setOptions((x) => x.map((y, j) => (j === k ? e.target.value : y)))} />
               {options.length > 2 && <div style={{ flex: '0 0 auto' }}><Button type="button" variant="ghost" icon="trash-2" onClick={() => setOptions((x) => x.filter((_, j) => j !== k))}>Remove option {k + 1}</Button></div>}
             </div>
           ))}

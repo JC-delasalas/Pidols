@@ -10,6 +10,7 @@ import { dayLong } from '@/lib/format';
 import { api, type LibraryCategory, type LibraryDoc } from '@/services';
 import '@/styles/pages/partnertoday.css';
 import '@/styles/pages/partnerfranchise.css';
+import { LIMITS } from '@/lib/limits';
 
 const CATEGORIES: LibraryCategory[] = ['Operations', 'Recipes and specs', 'Food safety', 'Brand', 'Templates', 'Policies'];
 
@@ -71,7 +72,7 @@ export default function PartnerLibrary() {
 
       <section className="card" aria-labelledby="all-h">
         <h2 id="all-h" className="serif pf-h2">All documents</h2>
-        <TextField label="Search documents" type="search" icon="search" value={q} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setQ(e.target.value)} />
+        <TextField label="Search documents" maxLength={LIMITS.search} type="search" icon="search" value={q} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setQ(e.target.value)} />
         <ChipGroup label="Category" value={cat} onChange={setCat} options={[{ value: 'all', label: 'All' }, ...cats.map((c) => ({ value: c, label: c }))]} />
         <p className="pf-sub" role="status">{docs ? `${shown.length} ${shown.length === 1 ? 'document' : 'documents'}` : 'Loading…'}</p>
         {!docs ? <Skeleton lines={6} /> : !shown.length ? (

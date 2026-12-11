@@ -11,6 +11,7 @@ import { dayLong } from '@/lib/format';
 import { api, type BranchCompliance, type ComplianceDoc, type FindingSeverity, type Inspection } from '@/services';
 import '@/styles/pages/partnerportal.css';
 import '@/styles/pages/hqcomply.css';
+import { countHint, LIMITS } from '@/lib/limits';
 
 const DAY = 864e5;
 const FLAG: Record<BranchCompliance['flag'], { label: string; tone: string; icon: string }> = {
@@ -229,7 +230,7 @@ export default function HqCompliance() {
 
       <Modal open={!!reject} title={`Reject ${reject?.name || 'document'}`} description={reject ? `${names[reject.branchId] || reject.branchId}${reject.holder ? `, ${reject.holder}` : ''}` : undefined} onClose={() => setReject(null)}
         footer={<><Button variant="secondary" onClick={() => setReject(null)}>Cancel</Button><Button variant="danger" loading={!!reject && busy === reject.id} onClick={() => reject && decide(reject, 'rejected', note.trim() || undefined)}>Send back to branch</Button></>}>
-        <TextField label="What’s wrong with it?" multiline rows={4} value={note} onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) => setNote(e.target.value)} hint="The branch sees this note. For example: the photo is blurry, or the expiry date doesn’t match." />
+        <TextField label="What’s wrong with it?" maxLength={LIMITS.note} multiline rows={4} value={note} onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) => setNote(e.target.value)} hint={countHint(note, LIMITS.note, "The branch sees this note. For example: the photo is blurry, or the expiry date doesn’t match.")} />
       </Modal>
 
       {logOpen && net && <LogInspection branches={net} onClose={() => setLogOpen(false)} />}
@@ -278,7 +279,7 @@ function LogInspection({ branches, onClose }: { branches: BranchCompliance[]; on
           {!rows.length && <p className="muted" style={{ margin: 0, fontSize: 14 }}>No findings yet. Add one for each thing the branch needs to fix.</p>}
           {rows.map((r, k) => (
             <div key={r.key} className="repeat-row" role="group" aria-label={`Finding ${k + 1}`}>
-              <div className="grow"><TextField label={`Finding ${k + 1}`} value={r.text} onChange={(e: React.ChangeEvent<HTMLInputElement>) => set(r.key, { text: e.target.value })} placeholder="What needs fixing" /></div>
+              <div className="grow"><TextField label={`Finding ${k + 1}`} maxLength={LIMITS.short} value={r.text} onChange={(e: React.ChangeEvent<HTMLInputElement>) => set(r.key, { text: e.target.value })} placeholder="What needs fixing" /></div>
               <div className="fixed"><Select label="Severity" value={r.severity} onChange={(v: string) => set(r.key, { severity: v as FindingSeverity })} options={[{ value: 'minor', label: 'Minor' }, { value: 'major', label: 'Major' }, { value: 'critical', label: 'Critical' }]} /></div>
               <div className="fixed"><TextField label="Fix by" type="date" value={r.dueAt} onChange={(e: React.ChangeEvent<HTMLInputElement>) => set(r.key, { dueAt: e.target.value })} /></div>
               <Button variant="ghost" icon="trash-2" onClick={() => setRows((x) => x.filter((y) => y.key !== r.key))}>Remove finding {k + 1}</Button>

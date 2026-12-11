@@ -14,6 +14,7 @@ import { BranchSwitcher } from './BranchSwitcher';
 import { useBranchId } from './common';
 import '@/styles/pages/partnertoday.css';
 import '@/styles/pages/partnerfranchise.css';
+import { LIMITS } from '@/lib/limits';
 
 export const CATEGORY: Record<SupplyCategory, string> = { dry: 'Dry goods', dairy: 'Dairy and fats', fillings: 'Fillings', packaging: 'Packaging', cleaning: 'Cleaning' };
 const CATS = Object.keys(CATEGORY) as SupplyCategory[];
@@ -138,7 +139,7 @@ export default function PartnerSupplies() {
               </div>
               {chosen.length > 0 && (
                 <>
-                  <TextField label="Note for the commissary" optional hint="For example, a delivery time that works for you." value={note}
+                  <TextField label="Note for the commissary" maxLength={LIMITS.note} optional hint="For example, a delivery time that works for you." value={note}
                     onChange={(e: React.ChangeEvent<HTMLInputElement>) => setNote(e.target.value)} />
                   <div className="pf-row">
                     <Button icon="truck" loading={busy} onClick={send}>Send order to commissary</Button>

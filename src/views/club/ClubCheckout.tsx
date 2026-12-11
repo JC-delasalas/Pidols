@@ -11,6 +11,7 @@ import { dayLabel, peso } from '../../lib/format';
 import { api, voucherDiscount, type Cart, type PaymentMethod, type Product } from '../../services';
 import { flushBag, Photo, ProductSheet, ProductTile, reloadBag, useBag } from './parts';
 import '../../styles/pages/clubcheckout.css';
+import { LIMITS } from '@/lib/limits';
 
 const SLOTS = ['5:30 AM', '6:00 AM', '6:30 AM', '7:00 AM', '7:30 AM', '8:00 AM'];
 const FULL = new Set(['5:30 AM']);
@@ -113,7 +114,7 @@ export default function ClubCheckout() {
         <Select size="touch" label={pick ? 'Pick up at' : 'Deliver from'} value={c.branchId} onChange={(v: string) => update({ branchId: v })} options={BRANCHES.length ? BRANCHES : [{ value: c.branchId, label: branchName }]} />
         {!pick && (
           <>
-            <TextField id="ck-addr" label="Delivery address" autoComplete="street-address" placeholder="House no., street, barangay, city" value={address}
+            <TextField id="ck-addr" label="Delivery address" maxLength={LIMITS.address} autoComplete="street-address" placeholder="House no., street, barangay, city" value={address}
               onChange={(e: React.ChangeEvent<HTMLInputElement>) => { setAddr(e.target.value); setAddrErr(undefined); }}
               onBlur={() => { if (address !== (c.address ?? '')) bag.update({ address }); }}
               hint="We deliver from the branch you picked above." error={addrErr} />

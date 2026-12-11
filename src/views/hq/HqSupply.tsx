@@ -11,6 +11,7 @@ import { dayLong, peso, pesoWhole, time } from '@/lib/format';
 import { api, type SupplyOrder } from '@/services';
 import '@/styles/pages/partnerportal.css';
 import '@/styles/pages/hqops.css';
+import { countHint, LIMITS } from '@/lib/limits';
 
 type Filter = 'submitted' | 'approved' | 'dispatched' | 'delivered' | 'rejected' | 'all';
 const FILTERS: { value: Filter; label: string }[] = [
@@ -82,7 +83,7 @@ function OrderCard({ o, allowed }: { o: SupplyOrder; allowed: boolean }) {
       )}
       <Modal open={open} title={`Reject order ${o.id}?`} description={`${o.branchName}, ${pesoWhole(o.total)}`} onClose={() => setOpen(false)}
         footer={<><Button variant="secondary" onClick={() => setOpen(false)}>Keep order</Button><Button variant="danger" loading={busy} onClick={reject}>Reject order</Button></>}>
-        <TextField label="Reason" multiline rows={3} value={reason} error={err} onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) => setReason(e.target.value)} hint="The branch sees this. For example: flour is on allocation this week, order 10 sacks or fewer." />
+        <TextField label="Reason" maxLength={LIMITS.note} multiline rows={3} value={reason} error={err} onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) => setReason(e.target.value)} hint={countHint(reason, LIMITS.note, "The branch sees this. For example: flour is on allocation this week, order 10 sacks or fewer.")} />
       </Modal>
     </li>
   );

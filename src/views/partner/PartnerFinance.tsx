@@ -12,6 +12,7 @@ import { BranchSwitcher } from './BranchSwitcher';
 import { useBranchId } from './common';
 import '@/styles/pages/partnertoday.css';
 import '@/styles/pages/partnerbiz.css';
+import { LIMITS } from '@/lib/limits';
 
 const METHODS = ['Bank transfer', 'GCash for Business', 'Maya Business', 'Check deposit'].map((m) => ({ value: m, label: m }));
 
@@ -170,7 +171,7 @@ export default function PartnerFinance() {
         footer={<><Button variant="ghost" onClick={() => setPaying(null)}>Cancel</Button><Button variant="primary" loading={saving} onClick={savePayment}>Save payment</Button></>}>
         <div className="pb-stack">
           <Select label="How you paid" options={METHODS} value={method} onChange={(v: string) => setMethod(v)} />
-          <TextField label="Reference number" hint="From your bank or e-wallet receipt" value={reference} error={refError}
+          <TextField label="Reference number" maxLength={LIMITS.reference} hint="From your bank or e-wallet receipt" value={reference} error={refError}
             onChange={(e: React.ChangeEvent<HTMLInputElement>) => { setReference(e.target.value); setRefError(undefined); }} />
         </div>
       </Modal>

@@ -1,6 +1,9 @@
 // In-browser mock of the Pidol's API. Data lives in localStorage so the demo survives reloads
 // and works offline. Every method is async and goes through `delay()` so loading states are real.
 import { ApiError, type Api } from '../api';
+import { checkLength, LIMITS as L } from '@/lib/limits';
+
+const len = (fields: Parameters<typeof checkLength>[0]) => checkLength(fields, (msg, field) => { throw new ApiError(400, msg, field); });
 import { can, PERMISSIONS } from '../roles';
 import type { Batch, Order, Oven, Permission, Session, ShelfItem, User } from '../types';
 import { bakeDayClock, DB_VERSION, dayStr, DEMO_OTP, seed, type DB } from './seed';
@@ -231,6 +234,7 @@ export const mockApi: Api = {
       return db.carts[u.id] || { mode: 'pickup', branchId: u.homeBranchId || 'STB-01', slotTime: '7:00 AM', qty: {} };
     }),
     saveCart: (cart) => wrap(() => {
+      len([['Delivery address', cart.address, L.address, 'address']]);
       const u = need('club:use');
       db.carts[u.id] = cart; commit(); return cart;
     }, ),
@@ -429,6 +433,7 @@ export const mockApi: Api = {
     }),
     applications: () => wrap(() => { need('hq:view'); return db.applications; }),
     decideSite: (appId, decision, note) => wrap(() => {
+      len([['Note', note, L.note]]);
       const u = need('hq:approve');
       const a = db.applications.find((x) => x.id === appId);
       if (!a) throw new ApiError(404, 'Application not found.');
@@ -465,6 +470,7 @@ export const mockApi: Api = {
 
   franchise: {
     apply: (input) => wrap(() => {
+      len([['Full name', input.name, L.name, 'name'], ['Mobile number', input.mobile, L.phone, 'mobile'], ['Email', input.email, L.email, 'email'], ['City or municipality', input.city, L.city, 'city']]);
       if (!input.name.trim()) throw new ApiError(400, 'Enter your full name.', 'name');
       if (input.mobile.replace(/\D/g, '').length < 10) throw new ApiError(400, 'Enter a mobile number with at least 10 digits.', 'mobile');
       if (!input.city.trim()) throw new ApiError(400, 'Enter the city or municipality you have in mind.', 'city');

@@ -215,3 +215,23 @@ Products now carry `section` (pack, piece, share, boxes, jars, coffee), `variant
 | POST | `/me/orders/:id/reorder` | | `Cart` |
 
 `POST /me/orders` applies `cart.voucherId` with the same rules as `voucherDiscount()` in `src/services/catalog.ts` and refuses the order if the voucher can't be used. Tiers: Kapitbahay from 0, Suki from 1,500 and Ka-Pidol from 5,000 lifetime points; Suki earns double points on weekends, Ka-Pidol every day.
+
+## Text length limits
+
+Every text field has a maximum length, defined once in `src/lib/limits.ts` and enforced in both the browser (`maxLength`) and the API. The NestJS DTOs should use the same numbers with `@MaxLength()`, and return `400` with `{ statusCode, message, error }` when a value is too long.
+
+| Field kind | Max characters |
+|---|---|
+| Person or company name | 80 |
+| Mobile number | 20 |
+| Email | 254 |
+| Password | 128 |
+| City | 80 |
+| Delivery address | 200 |
+| Search | 80 |
+| Short text (poll option, finding, hours, contact, headline) | 120 |
+| Announcement title | 100 |
+| Payment reference, document number | 40 |
+| Version number | 20 |
+| Note, reason, reply, "what changed" | 500 |
+| Announcement body, message to HQ | 2,000 |

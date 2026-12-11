@@ -11,6 +11,7 @@ import { Checkbox, SegmentedControl, TextField , Logo } from '../../ds';
 import { useTitle } from '../../hooks/useTitle';
 import { api, ApiError, homeFor, type Session } from '../../services';
 import '../../styles/pages/signin.css';
+import { LIMITS } from '@/lib/limits';
 
 type Kind = 'customer' | 'partner';
 type PRole = 'franchisee' | 'branch' | 'hq';
@@ -111,7 +112,7 @@ function CustomerForm() {
   );
   return (
     <form className="form-swap" onSubmit={send} style={{ display: 'flex', flexDirection: 'column', gap: 20 }} noValidate>
-      <TextField label="Mobile number" prefix="+63" placeholder="917 123 4567" inputMode="tel" type="tel" autoComplete="tel-national" value={phone}
+      <TextField label="Mobile number" maxLength={LIMITS.phone} prefix="+63" placeholder="917 123 4567" inputMode="tel" type="tel" autoComplete="tel-national" value={phone}
         onChange={(e: React.ChangeEvent<HTMLInputElement>) => setPhone(e.target.value)}
         hint="We'll text you a 6-digit code. No password needed. Demo: use 917 123 4567." error={err} />
       <button className="go" type="submit" aria-busy={busy || undefined} disabled={busy}>{busy ? 'Sending…' : 'Send my code'}</button>
@@ -143,10 +144,10 @@ function PartnerForm() {
   return (
     <form className="form-swap" onSubmit={submit} style={{ display: 'flex', flexDirection: 'column', gap: 20 }} noValidate>
       <SegmentedControl tone="brand" label="Your role" value={role} onChange={(v: PRole) => setRole(v)} options={ROLE_OPTIONS} />
-      <TextField label="Work email or branch code" placeholder={ph} autoComplete="username" value={email}
+      <TextField label="Work email or branch code" maxLength={LIMITS.email} placeholder={ph} autoComplete="username" value={email}
         onChange={(e: React.ChangeEvent<HTMLInputElement>) => setEmail(e.target.value)} error={err?.field === 'email' ? err.msg : undefined}
         hint="Demo: ramon@demo.pidols.ph, rico@demo.pidols.ph or jun@demo.pidols.ph" />
-      <TextField label="Password" type="password" placeholder="Your password" autoComplete="current-password" value={pw}
+      <TextField label="Password" maxLength={LIMITS.password} type="password" placeholder="Your password" autoComplete="current-password" value={pw}
         onChange={(e: React.ChangeEvent<HTMLInputElement>) => setPw(e.target.value)} error={err?.field === 'password' ? err.msg : undefined}
         hint="Demo password: pidols-demo" />
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>

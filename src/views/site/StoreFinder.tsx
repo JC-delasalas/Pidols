@@ -2,6 +2,7 @@
 import { createContext, useContext, useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import { Button, TextField } from '../../ds';
 import { api, type Branch } from '../../services';
+import { LIMITS } from '@/lib/limits';
 
 interface S { query: string; results?: Branch[]; searched: boolean; busy: boolean; search(q: string): void }
 const Ctx = createContext<S | null>(null);
@@ -26,7 +27,7 @@ export function StoreFinder() {
   return (
     <form role="search" aria-label="Find a branch" onSubmit={submit} style={{ display: 'flex', gap: 12, alignItems: 'flex-end' }}>
       <div style={{ flex: 1 }}>
-        <TextField label="Town or barangay" placeholder="e.g. Lipa, Batangas" value={q} autoComplete="address-level2"
+        <TextField label="Town or barangay" maxLength={LIMITS.search} placeholder="e.g. Lipa, Batangas" value={q} autoComplete="address-level2"
           onChange={(e: React.ChangeEvent<HTMLInputElement>) => setQ(e.target.value)} />
       </div>
       <Button type="submit" size="lg" icon="search" loading={s.busy}>Search</Button>

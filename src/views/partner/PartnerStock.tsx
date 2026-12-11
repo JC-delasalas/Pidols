@@ -106,7 +106,7 @@ export default function PartnerStock() {
       <Modal open={!!editing} onClose={() => setEditing(null)} title={editing ? `Count ${editing.name}` : 'Count'}
         description={editing ? `Enter how many ${editing.unit} you have now.` : undefined}
         footer={<><Button variant="secondary" onClick={() => setEditing(null)}>Cancel</Button><Button loading={saving} onClick={saveCount}>Save count</Button></>}>
-        <TextField label="Counted quantity" type="number" inputMode="decimal" min={0} step="any" value={count} error={countErr}
+        <TextField label="Counted quantity" type="number" inputMode="decimal" min={0} max={100000} step="any" value={count} error={countErr}
           hint={editing ? `Par is ${editing.par}. Reorder at ${editing.reorderPoint}.` : undefined}
           onChange={(e: React.ChangeEvent<HTMLInputElement>) => { setCount(e.target.value); setCountErr(undefined); }} />
       </Modal>

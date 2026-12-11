@@ -9,6 +9,7 @@ import { peso } from '../../lib/format';
 import { api, SECTIONS, type Product } from '../../services';
 import { BagBar, Photo, ProductRow, ProductSheet, useBag } from './parts';
 import '../../styles/pages/clubmenu.css';
+import { LIMITS } from '@/lib/limits';
 
 const BRANCH_SHORT: Record<string, string> = { 'STB-01': 'Pidol’s Sto. Tomas', 'ANG-23': 'Pidol’s Angeles', 'DVO-20': 'Pidol’s Davao' };
 type Group = { id: string; label: string; short: string; items: Product[] };
@@ -111,7 +112,7 @@ export default function ClubMenu() {
 
   return shell(<>
     <div className="cm-search" role="search">
-      <TextField label="Search the menu" size="touch" type="search" icon="search" placeholder="Pandesal, ensaymada, kape…" value={q} autoComplete="off"
+      <TextField label="Search the menu" maxLength={LIMITS.search} size="touch" type="search" icon="search" placeholder="Pandesal, ensaymada, kape…" value={q} autoComplete="off"
         onChange={(e: React.ChangeEvent<HTMLInputElement>) => setQ(e.target.value)}
         suffix={q ? <button type="button" className="cm-clear" onClick={() => setQ('')} aria-label="Clear search"><Icon name="x" size={18} /></button> : undefined} />
       <p role="status" className={query ? 'cm-count' : 'sr-only'}>{query ? (found ? `${found} ${found === 1 ? 'item matches' : 'items match'} “${q.trim()}”` : `Nothing matches “${q.trim()}”`) : ''}</p>

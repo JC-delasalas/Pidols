@@ -11,6 +11,7 @@ import { dayLong, peso } from '@/lib/format';
 import { api, type CampaignTemplate, type LocalPromo } from '@/services';
 import '@/styles/pages/partnerportal.css';
 import '@/styles/pages/hqcomply.css';
+import { countHint, LIMITS } from '@/lib/limits';
 
 const FIELD: Record<CampaignTemplate['fields'][number], string> = { price: 'Price', dates: 'Dates', hours: 'Hours', branch: 'Branch name' };
 const range = (a: string, b: string) => `${dayLong(a)} to ${dayLong(b)}`;
@@ -136,7 +137,7 @@ export default function HqMarketing() {
 
       <Modal open={!!changes} title="Request changes to this promo" description={changes ? `${changes.branchName}: “${changes.headline}”` : undefined} onClose={() => setChanges(null)}
         footer={<><Button variant="secondary" onClick={() => setChanges(null)}>Cancel</Button><Button loading={!!changes && busy === changes.id} onClick={() => changes && decide(changes, 'changes_requested', note.trim() || undefined)}>Send request</Button></>}>
-        <TextField label="What needs to change?" multiline rows={4} value={note} onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) => setNote(e.target.value)} hint="The branch sees this note. For example: the price is more than 15% below suggested, please add a reason." />
+        <TextField label="What needs to change?" maxLength={LIMITS.note} multiline rows={4} value={note} onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) => setNote(e.target.value)} hint={countHint(note, LIMITS.note, "The branch sees this note. For example: the price is more than 15% below suggested, please add a reason.")} />
       </Modal>
     </HqShell>
   );
