@@ -1,0 +1,100 @@
+/* Pidol's home page: one section system and real transitions.
+   Every section after the hero is a "tray": rounded top corners, laid over the one before it with a soft
+   shadow, so the page reads as one continuous stack instead of separate colour blocks. Every section opens
+   the same way (numbered label, one headline size, lede), and photos on non-butter grounds are rounded cards
+   (design-system rule). Motion is progressive enhancement and switches off with reduce motion. */
+
+.pg-main { --tray: 56px; --sec-pad: 128px; --sec-h: clamp(48px, 6.2vw, 92px); }
+
+/* ---------- Trays ---------- */
+.pg-main main > section,
+.pg-main .foot {
+  position: relative;
+  margin-top: calc(var(--tray) * -1);
+  border-radius: var(--tray) var(--tray) 0 0;
+  box-shadow: 0 -18px 40px -22px rgba(20, 10, 6, .55);
+  overflow: clip;
+}
+.pg-main main > section { padding-top: calc(var(--sec-pad) + var(--tray)) !important; padding-bottom: var(--sec-pad) !important; }
+.pg-main .foot { padding-top: calc(96px + var(--tray)) !important; }
+/* sections whose layout carries its own padding */
+.pg-main main > #club, .pg-main main > #franchise { padding-bottom: calc(var(--sec-pad) - 24px) !important; }
+/* the hero stays put; the first tray slides over it */
+.pg-main .hero-track { position: relative; z-index: 0; }
+.pg-main main { position: relative; z-index: 1; display: block; }
+.pg-main .foot { z-index: 2; }
+.pg-main .hero { padding-bottom: var(--tray); }
+
+/* ---------- One headline size, one label style ---------- */
+.pg-main main h2.big { font-size: var(--sec-h) !important; }
+.pg-main .sec-eyebrow { margin: 0; display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; font-size: 14px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--eyebrow, var(--crust)); }
+.pg-main .sec-eyebrow .sec-num { font-family: var(--font-display); font-variation-settings: "SOFT" 100; font-size: 15px; letter-spacing: 0; padding: 3px 10px; border-radius: 999px; border: 1.5px solid currentColor; line-height: 1.2; }
+.pg-main .sec-eyebrow .sec-en { font-weight: 600; letter-spacing: .02em; text-transform: none; opacity: 1; color: var(--eyebrow-2, inherit); }
+.pg-main .sec-eyebrow .sec-en::before { content: "·"; margin-right: 12px; }
+.pg-main #breads { --eyebrow: var(--crust); }
+.pg-main #story { --eyebrow: var(--butter); --eyebrow-2: var(--flour-mute); }
+.pg-main #club { --eyebrow: #f7c873; --eyebrow-2: #ece3fa; }
+.pg-main #franchise { --eyebrow: #fff; }
+.pg-main #brands, .pg-main #stores { --eyebrow: var(--red-ink); --eyebrow-2: var(--crust); }
+
+/* ---------- One photo treatment: rounded cards off butter ---------- */
+.pg-main .story-photo { border-radius: 32px !important; }
+.pg-main #club > .two { padding: 0 max(48px, calc((100vw - 1320px) / 2 + 48px)); gap: 56px; min-height: 0 !important; }
+.pg-main #club .club-img { border-radius: 36px; -webkit-mask-image: none !important; mask-image: none !important; min-height: 560px !important; box-shadow: 0 30px 60px -30px rgba(20, 10, 6, .6); }
+.pg-main #club .club-copy { padding: 24px 0 !important; }
+.pg-main #franchise { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: 0 !important; }
+.pg-main #franchise .fr-copy { padding-top: 0 !important; padding-bottom: 24px !important; }
+.pg-main #franchise .fr-img { margin: 0 max(48px, calc((100vw - 1320px) / 2 + 48px)) 24px 0; border-radius: 36px; overflow: hidden; min-height: 560px; box-shadow: 0 30px 60px -30px rgba(20, 10, 6, .6); }
+.pg-main #brands > .wrap > .two { align-items: end; }
+
+/* ---------- Chapter rail (wide screens): numbers only, the label shows on hover or keyboard focus ---------- */
+.pg-main .chapter-rail { position: fixed; right: 18px; top: 50%; translate: 0 -50%; z-index: 20; visibility: hidden; opacity: 0; transition: opacity 300ms, visibility 0s 300ms; }
+.pg-main .chapter-rail.is-shown { visibility: visible; opacity: 1; transition: opacity 300ms; }
+.pg-main .chapter-rail ol { list-style: none; margin: 0; padding: 6px; display: flex; flex-direction: column; gap: 4px; border-radius: 999px; background: rgba(20, 10, 6, .82); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: 0 12px 30px -12px rgba(0, 0, 0, .5); }
+.pg-main .chapter-rail li { position: relative; }
+.pg-main .chapter-rail a { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; color: #fbf5ee; text-decoration: none; }
+.pg-main .chapter-rail .cr-num { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; font-size: 11px; font-weight: 800; border: 1.5px solid rgba(251, 245, 238, .4); transition: background-color 200ms, border-color 200ms, color 200ms, scale 200ms; }
+.pg-main .chapter-rail a[aria-current] .cr-num { background: #f0b04f; border-color: #f0b04f; color: #24120c; scale: 1.12; }
+.pg-main .chapter-rail .cr-label { position: absolute; right: calc(100% + 12px); top: 50%; translate: 0 -50%; white-space: nowrap; padding: 6px 12px; border-radius: 999px; background: #24120c; color: #fbf5ee; font-size: 13px; font-weight: 700; box-shadow: 0 8px 20px -8px rgba(0,0,0,.5);
+  clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+.pg-main .chapter-rail a:hover .cr-label, .pg-main .chapter-rail a:focus-visible .cr-label { clip-path: none; width: auto; height: auto; overflow: visible; }
+.pg-main .chapter-rail a:hover .cr-num { border-color: #f0b04f; }
+.pg-main .chapter-rail a:focus-visible { outline: 3px solid #f8b02c; outline-offset: 2px; }
+@media (max-width: 1359px) { .pg-main .chapter-rail { display: none; } }
+
+/* ---------- Phones ---------- */
+@media (max-width: 900px) {
+  .pg-main { --tray: 32px; --sec-pad: 80px; }
+  .pg-main #club > .two { padding: 0 22px; gap: 32px; }
+  .pg-main #club .club-img { min-height: 320px !important; }
+  .pg-main #franchise { grid-template-columns: minmax(0, 1fr); }
+  .pg-main #franchise .fr-img { margin: 8px 22px 0; min-height: 300px; }
+  .pg-main main h2.big { font-size: clamp(40px, 11vw, 64px) !important; }
+}
+
+/* ---------- Transitions you can feel ---------- */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* Each tray rises into place as it arrives, and the one underneath settles back as it leaves. */
+    .pg-main main > section, .pg-main .foot {
+      animation: tray-rise linear both, tray-settle linear both;
+      animation-timeline: view(), view();
+      animation-range: entry 0% entry 45%, exit 35% exit 100%;
+      transform-origin: 50% 100%;
+    }
+    .pg-main main > section::after {
+      content: ""; position: absolute; inset: 0; z-index: 5; pointer-events: none; border-radius: inherit; background: #140a06;
+      opacity: 0; animation: tray-dim linear both; animation-timeline: view(); animation-range: exit 40% exit 100%;
+    }
+    /* The rounded top flattens a little as the tray lands, like dough settling. */
+    @keyframes tray-rise { from { translate: 0 64px; border-top-left-radius: calc(var(--tray) * 2.2); border-top-right-radius: calc(var(--tray) * 2.2); } to { translate: 0 0; border-top-left-radius: var(--tray); border-top-right-radius: var(--tray); } }
+    @keyframes tray-settle { from { scale: 1; } to { scale: .955; } }
+    @keyframes tray-dim { from { opacity: 0; } to { opacity: .42; } }
+    /* Section labels draw in, the same way in every section */
+    .pg-main .sec-eyebrow { animation: eyebrow-in linear both; animation-timeline: view(); animation-range: entry 10% entry 70%; }
+    @keyframes eyebrow-in { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+    /* Photo cards lift as they come in, the same in every section */
+    .pg-main #club .club-img, .pg-main #franchise .fr-img { animation: card-in linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
+    @keyframes card-in { from { translate: 0 80px; scale: .94; } to { translate: 0 0; scale: 1; } }
+  }
+}

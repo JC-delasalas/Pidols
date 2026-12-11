@@ -1,0 +1,96 @@
+/* Bread Club · Rewards (views/club/ClubRewards.tsx). Text contrast ≥ 4.5:1 on every ground. */
+
+.pg-clubrewards{margin:0;background:#fbf5ee}
+.pg-clubrewards .app{--oven:#24120c;--butter:#f0b04f;--crust:#46281e;--flour:#fbf5ee;--flour-mute:#dccbbd;--red-ink:#a9090b;--ube:#5e33a2;--green-ink:#1f6b3a;--bg:#fbf5ee;font-family:var(--font-sans);color:var(--oven);-webkit-font-smoothing:antialiased}
+.pg-clubrewards .app *{box-sizing:border-box}
+.pg-clubrewards .disp{font-family:var(--font-display);font-variation-settings:"SOFT" 100;font-weight:900;letter-spacing:-0.03em;line-height:.98;margin:0}
+.pg-clubrewards .serif{font-family:var(--font-display);font-variation-settings:"SOFT" 100;letter-spacing:-0.015em}
+.pg-clubrewards .num{font-variant-numeric:tabular-nums lining-nums}
+.pg-clubrewards .card{background:#fff;border-radius:24px;padding:18px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.pg-clubrewards .rw-h2{margin:0;font-size:20px;font-weight:800}
+.pg-clubrewards .rw-sub{margin:-6px 0 0;font-size:14px;color:var(--crust);line-height:1.45}
+.pg-clubrewards .rw-sec{display:flex;flex-direction:column;gap:12px;min-width:0}
+.pg-clubrewards :is(button,summary,a):focus-visible{outline:3px solid #f8b02c;outline-offset:2px}
+
+/* Suki card */
+.pg-clubrewards .rw-suki{background:var(--oven);color:var(--flour);border-radius:28px;padding:22px;display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden;isolation:isolate}
+.pg-clubrewards .rw-suki::after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(240,176,79,.28),transparent 70%);z-index:-1}
+.pg-clubrewards .rw-suki h1{font-size:15px;font-weight:700;color:var(--butter);font-family:var(--font-sans);letter-spacing:0;margin:0}
+.pg-clubrewards .rw-pts{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0}
+.pg-clubrewards .rw-pts .disp{font-size:56px;color:var(--flour)}
+.pg-clubrewards .rw-pts span:last-child{font-size:15px;color:var(--flour-mute)}
+.pg-clubrewards .rw-tier{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;min-height:34px;padding:0 14px 0 6px;border-radius:999px;background:var(--butter);color:var(--oven);font-weight:800;font-size:14px}
+.pg-clubrewards .rw-tier i{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--oven);color:var(--butter);font-style:normal}
+.pg-clubrewards .rw-next{display:flex;flex-direction:column;gap:8px}
+.pg-clubrewards .rw-next p{margin:0;font-size:14px;color:var(--flour)}
+.pg-clubrewards .rw-suki .ph-progress__track{background:rgba(251,245,238,.2);box-shadow:none;height:10px}
+.pg-clubrewards .rw-suki .ph-progress__fill{background:var(--butter)}
+.pg-clubrewards .rw-perks{list-style:none;margin:0;padding:14px 0 0;border-top:1px solid rgba(251,245,238,.18);display:flex;flex-direction:column;gap:8px;font-size:14px;line-height:1.4}
+.pg-clubrewards .rw-perks li{display:flex;gap:10px;align-items:flex-start}
+.pg-clubrewards .rw-perks li::before{content:"";flex:none;width:8px;height:8px;margin-top:6px;border-radius:50%;background:var(--butter)}
+.pg-clubrewards .rw-how{border-top:1px solid rgba(251,245,238,.18);padding-top:4px}
+.pg-clubrewards .rw-how summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;min-height:44px;font-weight:700;font-size:14px;color:var(--butter);border-radius:10px}
+.pg-clubrewards .rw-how summary::-webkit-details-marker{display:none}
+.pg-clubrewards .rw-how summary::after{content:"›";font-size:20px;transition:transform 200ms}
+.pg-clubrewards .rw-how[open] summary::after{transform:rotate(90deg)}
+.pg-clubrewards .rw-tiers{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.pg-clubrewards .rw-tiers>li{border-radius:18px;padding:12px 14px;background:rgba(251,245,238,.08)}
+.pg-clubrewards .rw-tiers>li[aria-current]{background:rgba(240,176,79,.16);box-shadow:inset 0 0 0 1.5px var(--butter)}
+.pg-clubrewards .rw-tiers b{display:block;font-size:15px;color:var(--flour)}
+.pg-clubrewards .rw-tiers .from{display:block;font-size:13px;color:var(--flour-mute);margin:2px 0 6px}
+.pg-clubrewards .rw-tiers ul{margin:0;padding-left:18px;font-size:13px;line-height:1.45;color:var(--flour)}
+
+/* Rewards grid */
+.pg-clubrewards .rw-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pg-clubrewards .rw-item{background:#fff;border-radius:22px;padding:8px 8px 12px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.pg-clubrewards .rw-item img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:16px;display:block;background:#f3e6d8}
+.pg-clubrewards .rw-item h3{margin:4px 4px 0;font-size:15px;line-height:1.25;font-weight:800;overflow-wrap:anywhere}
+.pg-clubrewards .rw-item .pts{margin:0 4px;font-size:14px;font-weight:800;color:var(--ube)}
+.pg-clubrewards .rw-item .need{margin:0 4px;font-size:13px;color:var(--crust)}
+.pg-clubrewards .rw-item .ph-btn,.pg-clubrewards .rw-item button{margin-top:auto;width:100%;min-height:44px}
+
+/* Vouchers (ticket style) */
+.pg-clubrewards .rw-tickets{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.pg-clubrewards .rw-ticket{position:relative;display:flex;background:#fff;border-radius:20px;min-width:0}
+.pg-clubrewards .rw-ticket__stub{flex:none;width:68px;display:grid;place-items:center;border-radius:20px 0 0 20px;background:var(--butter);color:var(--oven);border-right:2px dashed rgba(36,18,12,.35);position:relative}
+.pg-clubrewards .rw-ticket.is-reward .rw-ticket__stub{background:var(--ube);color:#fff}
+.pg-clubrewards .rw-ticket__stub::before,.pg-clubrewards .rw-ticket__stub::after{content:"";position:absolute;right:-9px;width:16px;height:16px;border-radius:50%;background:var(--bg)}
+.pg-clubrewards .rw-ticket__stub::before{top:-8px}.pg-clubrewards .rw-ticket__stub::after{bottom:-8px}
+.pg-clubrewards .rw-ticket__body{flex:1;min-width:0;padding:14px 14px 14px 16px;display:flex;flex-direction:column;gap:4px}
+.pg-clubrewards .rw-ticket__src{font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--crust)}
+.pg-clubrewards .rw-ticket h3{margin:0;font-size:17px;font-weight:800;line-height:1.25;overflow-wrap:anywhere}
+.pg-clubrewards .rw-ticket p{margin:0;font-size:13px;line-height:1.4;color:var(--crust)}
+.pg-clubrewards .rw-ticket__act{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:6px}
+.pg-clubrewards .rw-ticket.is-past{opacity:1}
+.pg-clubrewards .rw-ticket.is-past .rw-ticket__stub{background:#ece1d4;color:var(--crust)}
+.pg-clubrewards .rw-past{background:#fff;border-radius:20px;padding:0 16px}
+.pg-clubrewards .rw-past summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;min-height:52px;font-weight:700;font-size:15px;border-radius:10px}
+.pg-clubrewards .rw-past summary::-webkit-details-marker{display:none}
+.pg-clubrewards .rw-past summary::after{content:"›";font-size:20px;color:#8a7466;transition:transform 200ms}
+.pg-clubrewards .rw-past[open] summary::after{transform:rotate(90deg)}
+.pg-clubrewards .rw-past .rw-tickets{padding-bottom:16px}
+.pg-clubrewards .rw-past .rw-ticket{background:#fbf5ee}
+.pg-clubrewards .rw-past .rw-ticket__stub::before,.pg-clubrewards .rw-past .rw-ticket__stub::after{background:#fff}
+
+/* How to earn + history */
+.pg-clubrewards .rw-earn{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.pg-clubrewards .rw-earn li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid rgba(36,18,12,.1);font-size:14px;line-height:1.45}
+.pg-clubrewards .rw-earn li:first-child{border-top:0;padding-top:0}
+.pg-clubrewards .rw-earn li>span:first-child{flex:none;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:#fbf0dc;color:var(--oven)}
+.pg-clubrewards .rw-earn b{display:block;font-size:15px}
+.pg-clubrewards .rw-hist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.pg-clubrewards .rw-hist li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid rgba(36,18,12,.1)}
+.pg-clubrewards .rw-hist li:first-child{border-top:0;padding-top:0}
+.pg-clubrewards .rw-hist .l{min-width:0}
+.pg-clubrewards .rw-hist .l b{display:block;font-size:15px;font-weight:700;overflow-wrap:anywhere}
+.pg-clubrewards .rw-hist .l span{font-size:13px;color:var(--crust)}
+.pg-clubrewards .rw-hist .p{flex:none;font-weight:800;font-size:15px;text-align:right}
+.pg-clubrewards .rw-hist .p.plus{color:var(--green-ink)}
+.pg-clubrewards .rw-hist .p.minus{color:var(--red-ink)}
+.pg-clubrewards .rw-hist .p small{display:block;font-size:12px;font-weight:600}
+
+/* motion */
+.pg-clubrewards .app .ph-shell__mmain>*{animation:ph-fade-up 620ms cubic-bezier(.2,.7,.1,1) both}
+.pg-clubrewards .app .ph-shell__mmain>:nth-child(2){animation-delay:60ms}.pg-clubrewards .app .ph-shell__mmain>:nth-child(3){animation-delay:120ms}.pg-clubrewards .app .ph-shell__mmain>:nth-child(n+4){animation-delay:180ms}
+@media (prefers-reduced-motion:reduce){.pg-clubrewards .app .ph-shell__mmain>*{animation:none}.pg-clubrewards .rw-how summary::after,.pg-clubrewards .rw-past summary::after{transition:none}}
+.pg-clubrewards .rw-ticket__act .ph-btn{min-height:44px}

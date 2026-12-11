@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Premium Bread Club · Account</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/pidols/assets/Developer/pidols-hq.tokens.css">
+<link rel="stylesheet" href="ds/pidols/components/bundle.css">
+<script src="ds/pidols/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:#fbf5ee}
+.app{--oven:#24120c;--butter:#f0b04f;--crust:#46281e;--flour:#fbf5ee;--flour-mute:#dccbbd;--red:#cd080d;--red-ink:#a9090b;--ube:#5e33a2;--bg:#fbf5ee;font-family:var(--font-sans);color:var(--oven);-webkit-font-smoothing:antialiased}
+.app *{box-sizing:border-box}
+.disp{font-family:var(--font-display);font-variation-settings:"SOFT" 100;font-weight:900;letter-spacing:-0.03em;line-height:.98;margin:0}
+.serif{font-family:var(--font-display);font-variation-settings:"SOFT" 100;letter-spacing:-0.015em}
+.num{font-variant-numeric:tabular-nums lining-nums}
+.group{background:#fff;border-radius:24px;padding:4px 18px}
+.row{display:flex;align-items:center;gap:14px;padding:15px 0;border-top:1px solid rgba(36,18,12,.1);text-decoration:none;color:var(--oven)}
+.row:first-child{border-top:0}
+.row:focus-visible{outline:3px solid #f8b02c;outline-offset:2px;border-radius:10px}
+.row svg{width:22px;height:22px;flex:none;stroke:var(--oven);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.row .t{flex:1;min-width:0}.row .t b{display:block;font-size:15px}.row .t span{font-size:13px;color:var(--crust)}
+.row .ch{color:#8a7466;font-size:20px}
+.gh{margin:0 0 -8px 4px;font-size:14px;font-weight:700;color:var(--crust)}
+.sw{padding:12px 0;border-top:1px solid rgba(36,18,12,.1)}.sw:first-child{border-top:0}
+/* motion: content cascades in under a tab bar that stays put (view transition) */
+.app .ph-shell__mmain>*{animation:ph-fade-up 620ms cubic-bezier(.2,.7,.1,1) both}
+.app .ph-shell__mmain>:nth-child(2){animation-delay:60ms}.app .ph-shell__mmain>:nth-child(3){animation-delay:120ms}.app .ph-shell__mmain>:nth-child(4){animation-delay:180ms}.app .ph-shell__mmain>:nth-child(5){animation-delay:240ms}.app .ph-shell__mmain>:nth-child(n+6){animation-delay:300ms}
+.lift{transition:transform 320ms cubic-bezier(.2,.7,.1,1),box-shadow 320ms cubic-bezier(.2,.7,.1,1)}
+.lift:hover{transform:translateY(-3px)}.lift:active{transform:scale(.985)}
+.lift img{transition:transform 900ms cubic-bezier(.2,.7,.1,1)}.lift:hover img{transform:scale(1.04)}
+@media (prefers-reduced-motion:reduce){.app .ph-shell__mmain>*{animation:none}.lift,.lift img{transition:none}.lift:hover,.lift:hover img{transform:none}}
+</style>
+</helmet>
+<div class="app" style="width: 390px; height: 844px; overflow-y: auto; background: var(--flour);">
+<x-import component-from-global-scope="Pidols.AppShell" tone="brand" variant="mobile" logo-src="/_blob/79134c81b99ee234e8067c93321a5882" title="Account" subtitle="Premium Bread Club" nav="{{nav}}" active="me">
+
+<section aria-labelledby="me-h" style="background: var(--oven); color: var(--flour); border-radius: 28px; padding: 22px; display: flex; flex-direction: column; gap: 16px;">
+<div style="display: flex; align-items: center; gap: 14px;">
+<span style="width: 64px; height: 64px; border-radius: 50%; background: var(--butter); color: var(--oven); display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-weight: 900; font-size: 26px;" aria-hidden="true">MS</span>
+<div><h1 id="me-h" class="disp" style="font-size: 30px; color: var(--flour);">Maria Santos</h1><p style="margin: 4px 0 0; font-size: 13px; color: var(--flour-mute);">Ka-Pidol since March 2025</p></div>
+</div>
+<div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; border-top: 1px solid rgba(251,245,238,.18); padding-top: 14px;">
+<div><p class="disp num" style="font-size: 26px; color: var(--butter);">1,240</p><p style="margin: 4px 0 0; font-size: 12px; color: var(--flour-mute);">points</p></div>
+<div><p class="disp" style="font-size: 26px; color: var(--butter);">Gold</p><p style="margin: 4px 0 0; font-size: 12px; color: var(--flour-mute);">bread plan</p></div>
+<div><p class="disp num" style="font-size: 26px; color: var(--butter);">38</p><p style="margin: 4px 0 0; font-size: 12px; color: var(--flour-mute);">orders</p></div>
+</div>
+</section>
+
+<p class="gh">Orders and plan</p>
+<div class="group">
+<a class="row" href="ClubTrack.dc.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"></path><path d="M9 8h6M9 12h6"></path></svg><span class="t"><b>Order history</b><span>1 order on the way</span></span><span class="ch" aria-hidden="true">›</span></a>
+<a class="row" href="ClubPlans.dc.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h18v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="M3 9l2.5-5h13L21 9"></path></svg><span class="t"><b>Bread plan</b><span>Gold, next box Sat 19 Dec</span></span><span class="ch" aria-hidden="true">›</span></a>
+<a class="row" href="ClubHome.dc.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v10M9.5 9.5h3.75a1.75 1.75 0 0 1 0 3.5h-2.5a1.75 1.75 0 0 0 0 3.5H14.5"></path></svg><span class="t"><b>Rewards</b><span>260 points to a free box</span></span><span class="ch" aria-hidden="true">›</span></a>
+</div>
+
+<p class="gh">Your details</p>
+<div class="group">
+<a class="row" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg><span class="t"><b>Name and mobile</b><span>+63 917 ••• 4567</span></span><span class="ch" aria-hidden="true">›</span></a>
+<a class="row" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg><span class="t"><b>Delivery addresses</b><span>Home, Poblacion, Sto. Tomas</span></span><span class="ch" aria-hidden="true">›</span></a>
+<a class="row" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"></path><path d="M4 9v11h16V9"></path><path d="M10 20v-5h4v5"></path></svg><span class="t"><b>My branch</b><span>Pidol's Sto. Tomas</span></span><span class="ch" aria-hidden="true">›</span></a>
+<a class="row" href="ClubCheckout.dc.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"></rect><path d="M3 10h18"></path></svg><span class="t"><b>Payment methods</b><span>GCash, linked</span></span><span class="ch" aria-hidden="true">›</span></a>
+</div>
+
+<p class="gh">Notify me when</p>
+<div class="group" style="padding: 6px 18px;">
+<div class="sw"><x-import component-from-global-scope="Pidols.Switch" label="A fresh batch is out at my branch" default-checked="{{yes}}"></x-import></div>
+<div class="sw"><x-import component-from-global-scope="Pidols.Switch" label="The monthly Club exclusive drops" default-checked="{{yes}}"></x-import></div>
+<div class="sw"><x-import component-from-global-scope="Pidols.Switch" label="There are promos and new breads"></x-import></div>
+</div>
+
+<div class="group">
+<a class="row" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"></path><path d="M12 17.5h.01"></path></svg><span class="t"><b>Help and contact</b></span><span class="ch" aria-hidden="true">›</span></a>
+<a class="row" href="SignIn.dc.html" style="color: var(--red-ink);"><svg viewBox="0 0 24 24" aria-hidden="true" style="stroke: var(--red-ink);"><path d="M15 4h4v16h-4"></path><path d="M10 8l-4 4 4 4M6 12h10"></path></svg><span class="t"><b>Sign out</b></span></a>
+</div>
+<p style="margin: 0; text-align: center; font-size: 12px; color: var(--crust);">Pidol's Bakeshop app, version 1.0</p>
+</x-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      nav: [{ id: 'home', label: 'Home', icon: 'layout-dashboard' }, { id: 'shop', label: 'Order', icon: 'croissant' }, { id: 'orders', label: 'Orders', icon: 'receipt', badge: 1 }, { id: 'plan', label: 'Plan', icon: 'package' }, { id: 'me', label: 'Account', icon: 'user' }],
+      yes: true
+    };
+  }
+}
+</script>
+</body>
+</html>

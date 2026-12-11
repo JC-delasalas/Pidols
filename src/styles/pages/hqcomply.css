@@ -1,0 +1,49 @@
+/* HQ portal · Compliance, SOPs and brand, Announcements, Marketing (scoped under .hq-cx) */
+.hq-cx .tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.hq-cx .tiles > li { background: #fff; border-radius: 26px; padding: 18px 20px; min-width: 0; }
+.hq-cx .tiles .t-label { margin: 0; font-size: 14px; font-weight: 700; }
+.hq-cx .tiles .t-num { margin: 6px 0 0; font-family: var(--font-display); font-weight: 900; font-size: 38px; line-height: 1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.hq-cx .tiles .t-sub { margin: 6px 0 0; font-size: 13px; color: #6b5446; }
+.hq-cx .tile { display: flex; flex-direction: column; gap: 14px; }
+.hq-cx .sec-head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: flex-end; }
+.hq-cx .sec-head h2 { margin: 0; font-size: 24px; font-weight: 800; }
+.hq-cx .sec-head p { margin: 4px 0 0; font-size: 14px; }
+.hq-cx .cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 16px; }
+.hq-cx .cards > li { border: 1px solid rgba(36, 18, 12, .12); border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.hq-cx .cards h3 { margin: 0; font-size: 18px; font-weight: 800; }
+.hq-cx .cards p { margin: 0; font-size: 14px; line-height: 1.45; }
+.hq-cx .actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.hq-cx .filters { display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-end; }
+.hq-cx .filters > .grow { flex: 1 1 240px; min-width: 0; max-width: 420px; }
+.hq-cx .filters > .sel { flex: 0 1 240px; min-width: 0; }
+.hq-cx .tbl td { overflow-wrap: anywhere; }
+.hq-cx .tbl-wrap:focus-visible { outline: 3px solid #f8b02c; outline-offset: 2px; }
+.hq-cx .small { font-size: 13px; }
+.hq-cx .find-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.hq-cx .find-list > li { display: flex; gap: 10px; align-items: flex-start; flex-wrap: wrap; font-size: 14px; }
+.hq-cx .find-list .grow { flex: 1 1 200px; min-width: 0; }
+.hq-cx details { border-top: 1px solid rgba(36, 18, 12, .1); padding-top: 4px; }
+.hq-cx details > summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; align-items: center; gap: 8px; color: #8a1d0f; }
+.hq-cx details > summary:focus-visible { outline: 3px solid #f8b02c; outline-offset: 2px; border-radius: 8px; }
+.hq-cx details h4 { margin: 12px 0 4px; font-size: 15px; }
+.hq-cx details p { margin: 0; font-size: 14px; line-height: 1.5; }
+.hq-cx .tmpl-img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 14px; display: block; background: #f3ece4; }
+.hq-cx .bars { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.hq-cx .hint { padding: 10px 12px; border-radius: 12px; background: #fbf0dc; color: #5c3404; font-size: 14px; margin: 0; display: flex; gap: 8px; align-items: flex-start; }
+.hq-cx .repeat-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end; padding: 12px; border-radius: 14px; background: #fbf5ee; }
+.hq-cx .repeat-row > .grow { flex: 2 1 220px; min-width: 0; }
+.hq-cx .repeat-row > .fixed { flex: 1 1 140px; min-width: 0; }
+.hq-cx .meta { margin: 0; font-size: 13px; color: #6b5446; }
+.hq-cx .form-grid { display: flex; flex-direction: column; gap: 14px; }
+@media (max-width: 1100px) { .hq-cx .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) {
+  .hq-cx .tiles { grid-template-columns: 1fr; }
+  .hq-cx h1.disp { font-size: 36px !important; }
+  .hq-cx .tile { padding: 16px; }
+}
+/* Modal content sits outside the page scope */
+.hq-cx-modal { display: flex; flex-direction: column; gap: 14px; }
+.hq-cx-modal .repeat-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end; padding: 12px; border-radius: 14px; background: #fbf5ee; }
+.hq-cx-modal .repeat-row > .grow { flex: 2 1 220px; min-width: 0; }
+.hq-cx-modal .repeat-row > .fixed { flex: 1 1 140px; min-width: 0; }
+.hq-cx-modal .kv { font-size: 14px; }

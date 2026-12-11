@@ -1,0 +1,18 @@
+/* Scoped from the Pidols design canvas: PartnerToday */
+
+.pg-partnertoday{margin:0;background:#fbf5ee}
+.pg-partnertoday .app{--oven:#24120c;--butter:#f0b04f;--crust:#46281e;--flour:#fbf5ee;--flour-mute:#dccbbd;--red:#cd080d;--red-ink:#a9090b;--ube:#5e33a2;--bg:#fbf5ee;font-family:var(--font-sans);color:var(--oven);-webkit-font-smoothing:antialiased}
+.pg-partnertoday .app *{box-sizing:border-box}
+.pg-partnertoday .disp{font-family:var(--font-display);font-variation-settings:"SOFT" 100;font-weight:900;letter-spacing:-0.03em;line-height:.98;margin:0}
+.pg-partnertoday .serif{font-family:var(--font-display);font-variation-settings:"SOFT" 100;letter-spacing:-0.015em}
+.pg-partnertoday .num{font-variant-numeric:tabular-nums lining-nums}
+.pg-partnertoday .card{background:#fff;border-radius:24px;padding:18px;display:flex;flex-direction:column;gap:12px;text-decoration:none;color:var(--oven)}
+.pg-partnertoday a.card:focus-visible{outline:3px solid #f8b02c;outline-offset:3px}
+.pg-partnertoday .up{color:#9be3b1;font-weight:700}.pg-partnertoday .goodd{color:#9be3b1;font-weight:700}
+/* motion: content cascades in under a tab bar that stays put (view transition) */
+.pg-partnertoday .app .ph-shell__mmain>*{animation:ph-fade-up 620ms cubic-bezier(.2,.7,.1,1) both}
+.pg-partnertoday .app .ph-shell__mmain>:nth-child(2){animation-delay:60ms}.pg-partnertoday .app .ph-shell__mmain>:nth-child(3){animation-delay:120ms}.pg-partnertoday .app .ph-shell__mmain>:nth-child(4){animation-delay:180ms}.pg-partnertoday .app .ph-shell__mmain>:nth-child(5){animation-delay:240ms}.pg-partnertoday .app .ph-shell__mmain>:nth-child(n+6){animation-delay:300ms}
+.pg-partnertoday .lift{transition:transform 320ms cubic-bezier(.2,.7,.1,1),box-shadow 320ms cubic-bezier(.2,.7,.1,1)}
+.pg-partnertoday .lift:hover{transform:translateY(-3px)}.pg-partnertoday .lift:active{transform:scale(.985)}
+.pg-partnertoday .lift img{transition:transform 900ms cubic-bezier(.2,.7,.1,1)}.pg-partnertoday .lift:hover img{transform:scale(1.04)}
+@media (prefers-reduced-motion:reduce){.pg-partnertoday .app .ph-shell__mmain>*{animation:none}.pg-partnertoday .lift,.pg-partnertoday .lift img{transition:none}.pg-partnertoday .lift:hover,.pg-partnertoday .lift:hover img{transform:none}}

@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pidol's Bakeshop · Menu</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/pidols/assets/Developer/pidols-hq.tokens.css">
+<link rel="stylesheet" href="ds/pidols/components/bundle.css">
+<script src="ds/pidols/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:#24120c}
+a{color:inherit}
+.pw{--oven:#24120c;--oven-2:#341c14;--butter:#f0b04f;--butter-deep:#e19a35;--crust:#46281e;--flour:#fbf5ee;--flour-mute:#dccbbd;--red:#cd080d;--red-ink:#a9090b;--ube:#5e33a2;--ube-ink:#2a1a3b;font-family:var(--font-sans);color:var(--oven);-webkit-font-smoothing:antialiased}
+.pw *{box-sizing:border-box}
+.wrap{max-width:1320px;margin:0 auto;padding:0 48px}
+.disp{font-family:var(--font-display);font-variation-settings:"SOFT" 100,"WONK" 0;font-weight:900;letter-spacing:-0.035em;line-height:.92;margin:0}
+.serif{font-family:var(--font-display);font-variation-settings:"SOFT" 100;letter-spacing:-0.015em}
+.lede{font-size:20px;line-height:1.55;margin:0;max-width:34em}
+.num{font-variant-numeric:tabular-nums lining-nums}
+.btn{display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 28px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;transition:transform 160ms cubic-bezier(.2,.7,.1,1),background-color 160ms,box-shadow 160ms}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,.navl:focus-visible,.chip:focus-visible,.tlink:focus-visible{outline:3px solid #f8b02c;outline-offset:3px}
+.btn-red{background:var(--red);color:#fff;box-shadow:0 10px 30px -12px rgba(205,8,13,.8)}
+.btn-red:hover{background:#e3141a}
+.btn-ghost{color:var(--flour);box-shadow:inset 0 0 0 1.5px rgba(251,245,238,.55)}
+.btn-ghost:hover{box-shadow:inset 0 0 0 1.5px var(--flour)}
+.btn-butter{background:var(--butter);color:var(--oven)}
+.btn-ink{background:var(--oven);color:var(--flour)}
+.navl{color:var(--flour);text-decoration:none;font-weight:600;font-size:15px;padding:10px 2px;border-bottom:2px solid transparent;transition:border-color 160ms}
+.navl:hover{border-color:var(--butter)}
+.note{font-size:13px;color:var(--crust)}
+
+.foot{background:var(--oven);color:var(--flour-mute);padding:96px 0 48px}
+.foot h4{margin:0 0 14px;font-size:14px;color:var(--flour);font-weight:700}
+.foot ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;font-size:15px}
+.foot a{text-decoration:none}.foot a:hover{color:var(--flour)}
+.note{font-size:13px;color:var(--crust)}
+.navl.dark{color:var(--oven)}.navl.dark:hover{border-color:var(--oven)}
+/* hero: the spread fills the right, the headline sits in the empty butter on the left */
+.mhero{position:relative;background:var(--butter);min-height:760px;overflow:hidden;isolation:isolate}
+.mhero-img{position:absolute;left:0;right:0;top:132px;bottom:0;width:100%;height:calc(100% - 132px);-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 120px);mask-image:linear-gradient(180deg,transparent 0,#000 120px);object-fit:cover;object-position:70% 50%;z-index:-1;animation:ph-drift 14s cubic-bezier(.4,0,.2,1) both}
+.mhero-copy{display:flex;flex-direction:column;gap:24px;max-width:460px;padding:72px 0 96px}
+.mhero h1 span{display:block;animation:up 1s cubic-bezier(.2,.7,.1,1) both}
+.mhero h1 span:nth-child(2){animation-delay:.12s}
+.mhero-copy>*:not(h1){animation:fade .9s .45s cubic-bezier(.2,.7,.1,1) both}
+@keyframes up{from{transform:translateY(40%);opacity:0}to{transform:none;opacity:1}}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+/* category bar */
+.cbar{position:sticky;top:0;z-index:5;background:var(--oven);color:var(--flour)}
+.cbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;height:84px}
+.cbar nav{display:flex;gap:8px}
+.cl{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;color:var(--flour);transition:background-color 200ms,color 200ms}
+.cl b{font-weight:700;font-size:13px;color:var(--butter)}
+.cl:hover{background:rgba(251,245,238,.1)}
+.cl:focus-visible{outline:3px solid #f8b02c;outline-offset:2px}
+/* sections */
+.msec{padding:120px 0 120px}
+.msec.butter{background:var(--butter);--rule:rgba(36,18,12,.85);--sub:var(--crust)}
+.msec.flour{background:var(--flour);--rule:rgba(36,18,12,.85);--sub:#6b4a3c}
+.msec.oven{background:var(--oven);color:var(--flour);--rule:rgba(251,245,238,.3);--sub:var(--flour-mute)}
+.msec.oven .note{color:var(--flour-mute)}
+.mgrid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:64px;align-items:start}
+.mside{position:sticky;top:120px;display:flex;flex-direction:column;gap:20px}
+.kick{margin:0;font-weight:700;font-size:15px;color:var(--sub)}
+.mside .lede{font-size:18px;color:var(--sub)}
+.mfeat{margin-top:12px}
+.mfeat img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:64% 50%;display:block;border-radius:28px}
+.butter .mfeat img{border-radius:0;-webkit-mask-image:radial-gradient(closest-side at 50% 50%,#000 66%,transparent 100%);mask-image:radial-gradient(closest-side at 50% 50%,#000 66%,transparent 100%)}
+.mmain{display:flex;flex-direction:column;gap:48px}
+.jarimg{overflow:hidden;border-radius:28px}
+.jarimg img{width:100%;aspect-ratio:16/8;object-fit:cover;object-position:55% 60%;display:block;transition:transform 900ms cubic-bezier(.2,.7,.1,1)}
+.jarimg:hover img{transform:scale(1.03)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:28px;row-gap:44px}
+.mcard{display:flex;flex-direction:column;gap:12px;min-width:0}
+.mframe{overflow:hidden;border-radius:24px}
+.mframe img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:62% 55%;display:block;transition:transform 700ms cubic-bezier(.2,.7,.1,1)}
+.mcard:hover .mframe img{transform:scale(1.05)}
+.butter .mcard:not(.ube) .mframe{border-radius:0;overflow:visible}
+.butter .mcard:not(.ube) .mframe img{-webkit-mask-image:radial-gradient(closest-side at 50% 50%,#000 62%,transparent 100%);mask-image:radial-gradient(closest-side at 50% 50%,#000 62%,transparent 100%)}
+.butter .mcard:not(.ube):hover .mframe img{transform:scale(1.04) rotate(-.6deg)}
+.mrow{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:1.5px solid var(--rule);padding-top:12px}
+.mcard h3{margin:0;font-size:22px;line-height:1.15;font-weight:700}
+.mcard p{margin:0;font-size:15px;line-height:1.45;color:var(--sub)}
+.price{font-weight:700;font-size:18px;white-space:nowrap}
+.list-h{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.list-h h3{margin:0;font-size:15px;font-weight:700}
+.plist{list-style:none;margin:-32px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}
+.plist li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 0;border-bottom:1px solid var(--rule)}
+.pl-name{display:flex;flex-direction:column;gap:2px;min-width:0}
+.pl-name .serif{font-size:19px;font-weight:700;line-height:1.25}
+.pl-detail{font-size:14px;color:var(--sub)}
+.pl-var{font-size:14px;color:var(--sub);font-variant-numeric:tabular-nums}
+.price.ask{font-weight:600;font-size:15px}
+/* coffee */
+.flavors{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.flavors li{height:36px;display:inline-flex;align-items:center;padding:0 14px;border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--rule);font-size:14px;font-weight:600}
+.sizes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.size{border-radius:24px;background:var(--oven);color:var(--flour);padding:24px;display:flex;flex-direction:column;gap:6px}
+.size b{font-family:var(--font-display);font-variation-settings:"SOFT" 100;font-weight:900;font-size:44px;letter-spacing:-.03em;line-height:1;color:var(--butter)}
+.size span{font-size:15px;color:var(--flour-mute)}
+.cake{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px;align-items:center;background:var(--butter);border-radius:28px;overflow:hidden}
+.cake img{width:100%;height:100%;min-height:360px;object-fit:cover;object-position:60% 50%;display:block}
+.cake div{padding:40px 40px 40px 0;display:flex;flex-direction:column;gap:16px}
+@supports (animation-timeline: view()) {
+  .mcard{animation:ph-fade-up linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
+  .mfeat img{animation:ph-scale-in linear both;animation-timeline:view();animation-range:entry 0% cover 35%}
+}
+@media (prefers-reduced-motion:reduce){.mhero-img,.mhero h1 span,.mhero-copy>*,.mcard,.mfeat img{animation:none!important}.mcard:hover .mframe img{transform:none}}
+@media (max-width:900px){
+.wrap{padding:0 22px}
+.navlinks,.signin{display:none!important}
+.navcta{height:42px!important;padding:0 16px!important;font-size:14px!important;white-space:nowrap}
+.navlogo .ph-logo{height:84px!important}.navlogo-slot{margin:-8px 0 -34px!important}
+.mhero{min-height:auto}.mhero-img{position:relative;height:300px;object-position:80% 50%}
+.mhero-copy{padding:24px 0 48px}
+.mhero h1{font-size:88px!important}
+.cbar nav{overflow-x:auto}.cbar .btn{display:none}
+.mgrid{grid-template-columns:minmax(0,1fr);gap:40px}.mside{position:static}
+.mfeat{display:none}
+.cards{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;row-gap:28px}
+.plist{grid-template-columns:minmax(0,1fr)}
+.msec h2{font-size:60px!important}
+.sizes{grid-template-columns:1fr}
+.cake{grid-template-columns:1fr}.cake div{padding:0 24px 32px}
+}
+
+.navlogo .ph-logo{filter:drop-shadow(0 6px 18px rgba(0,0,0,.45));transition:transform 200ms cubic-bezier(.2,.8,.2,1)}.navlogo:hover .ph-logo{transform:rotate(-3deg) scale(1.03)}
+</style>
+</helmet>
+
+<div class="pw" style="width: 100%;">
+<header class="mhero">
+<img class="mhero-img" src="/_blob/ae94cf2e5179f9128e94a8b2f3f884b3" alt="A spread of Pidol's breads on kraft paper: pandesal, ensaymada, pianono, egg pie, brownies and cinnamon rolls">
+<nav class="wrap" aria-label="Main" style="display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 28px; padding-bottom: 28px;">
+<div class="navlogo-slot" style="display: inline-flex; align-items: center; margin: -12px 0 -60px;"><x-import component-from-global-scope="Pidols.Logo" variant="badge" size="header" src="/_blob/7038de57d2dc51d2de8031b881f4c1b1" href="Main.dc.html" alt="Pidol's Bakeshop home" class-name="navlogo"></x-import></div>
+<div class="navlinks" style="display: flex; gap: 32px; align-items: center;">
+<a class="navl dark" href="Menu.dc.html" aria-current="page" style="border-color: var(--oven);">Menu</a>
+<a class="navl dark" href="Main.dc.html#story">Our story</a>
+<a class="navl dark" href="ClubHome.dc.html">Bread Club</a>
+<a class="navl dark" href="Main.dc.html#brands">Our brands</a>
+<a class="navl dark" href="Main.dc.html#stores">Find a store</a>
+</div>
+<div style="display: flex; gap: 20px; align-items: center;">
+<a class="navl dark signin" href="SignIn.dc.html">Sign in</a>
+<a class="btn btn-red navcta ph-sheen" href="Franchise.dc.html" style="height: 48px; padding: 0 22px; font-size: 15px;">Become a franchisee</a>
+</div>
+</nav>
+<div class="wrap">
+<div class="mhero-copy">
+<h1 class="disp" style="font-size: 120px; color: var(--oven);"><span>The full</span><span>menu.</span></h1>
+<p class="lede" style="color: var(--crust);">Every bread, cake, box and coffee we bake and brew, with today's prices.</p>
+<div style="display: flex; gap: 14px; flex-wrap: wrap;">
+<a class="btn btn-ink ph-sheen" href="ClubShop.dc.html">Reserve in the app</a>
+<a class="btn" href="Main.dc.html#stores" style="box-shadow: inset 0 0 0 1.5px var(--oven); color: var(--oven);">Find a store</a>
+</div>
+</div>
+</div>
+</header>
+
+<div class="cbar">
+<div class="wrap">
+<nav aria-label="Menu sections">
+<a class="cl" href="#piece">Per piece <b class="num">13</b></a>
+<a class="cl" href="#pack">Per pack <b class="num">18</b></a>
+<a class="cl" href="#share">Sharing and gifts <b class="num">14</b></a>
+<a class="cl" href="#jars">Jars <b class="num">5</b></a>
+<a class="cl" href="#coffee">Coffee and cakes</a>
+</nav>
+<a class="btn btn-butter" href="ClubShop.dc.html" style="height: 44px; padding: 0 20px; font-size: 15px;">Reserve a batch</a>
+</div>
+</div>
+
+<section id="piece" class="msec butter" aria-labelledby="piece-h">
+<div class="wrap mgrid">
+<div class="mside">
+<p class="kick">13 items, from ₱30.00</p>
+<h2 id="piece-h" class="disp ph-in-view ph-in-view--clip" style="font-size: 88px;">Per piece.</h2>
+<p class="lede">Pick one of each. Ensaymada, mamon and the merienda breads, sold by the piece at the counter.</p>
+<div class="mfeat"><img src="/_blob/59887eccaca162bfc901a7060bfd6ce0" alt="Cheese ensaymada torn open to show the cream filling" loading="lazy"></div>
+</div>
+<div class="mmain">
+<div class="cards">
+<article class="mcard">
+<div class="mframe"><img src="/_blob/84a1d4591b3d85cb7bea5bfa1bf6dec0" alt="Salted egg ensaymada, one cut in half" loading="lazy"></div>
+<div class="mrow"><h3 class="serif">Salted Egg Ensaymada</h3><span class="price num">₱45.00</span></div>
+<p>Buttercream, salted egg yolk and cheese.</p>
+</article>
+<article class="mcard ube">
+<div class="mframe"><img src="/_blob/4ed8f023867760429a47e00f45751ed2" alt="Ube ensaymadas on purple, one torn open" loading="lazy"></div>
+<div class="mrow"><h3 class="serif">Ube Ensaymada</h3><span class="price num">₱40.00</span></div>
+<p>Ube brioche, ube buttercream. ₱45.00 with cream filling.</p>
+</article>
+<article class="mcard">
+<div class="mframe"><img src="/_blob/84f79ae3d4e0016d2b32df266ad969eb" alt="Mamon with grated cheese, one torn open" loading="lazy"></div>
+<div class="mrow"><h3 class="serif">Mamon with Cheese</h3><span class="price num">₱35.00</span></div>
+<p>Chiffon sponge, butter, sugar and cheese.</p>
+</article>
+<article class="mcard">
+<div class="mframe"><img src="/_blob/fb8f9b75648e2080f5dd166dcf9ea76b" alt="Glazed cinnamon rolls with raisins" loading="lazy"></div>
+<div class="mrow"><h3 class="serif">Cinnamon Roll</h3><span class="price num">₱35.00</span></div>
+<p>Raisins, cinnamon and a white glaze.</p>
+</article>
+<article class="mcard">
+<div class="mframe"><img src="/_blob/026e42035ffbd9d06d7be0b0788a6534" alt="Pan de coco, ube and monggo buns torn open" loading="lazy"></div>
+<div class="mrow"><h3 class="serif">Pan de Coco, Ube, Monggo</h3><span class="price num">₱35.00</span></div>
+<p>Three filled buns. Pick your filling.</p>
+</article>
+<article class="mcard">
+<div class="mframe"><img src="/_blob/2d7b3ae62041ccd8978fb97d5550ae5e" alt="Egg pie with a dark top, one slice cut out" loading="lazy"></div>
+<div class="mrow"><h3 class="serif">Egg Pie</h3><span class="price num">₱45.00</span></div>
+<p>A slice, or ₱65.00 for a whole small pie.</p>
+</article>
+</div>
+<div class="list-h"><h3>The full list</h3><span class="note">Prices at Pidol's Manila Depot</span></div>
+<ul class="plist">
+<sc-for list="{{piece}}" as="it" hint-placeholder-count="8">
+<li><div class="pl-name"><span class="serif">{{it.name}}</span><span class="pl-detail">{{it.detail}}</span><sc-if value="{{it.hasV}}" hint-placeholder-val="{{ false }}"><span class="pl-var">{{it.v}}</span></sc-if></div><span class="price num">{{it.price}}</span></li>
+</sc-for>
+</ul>
+
+</div>
+</div>
+</section>
+
+<section id="pack" class="msec flour" aria-labelledby="pack-h">
+<div class="wrap mgrid">
+<div class="mside">
+<p class="kick">18 items, from ₱25.00</p>
+<h2 id="pack-h" class="disp ph-in-view ph-in-view--clip" style="font-size: 88px;">Per pack.</h2>
+<p class="lede">Bags and packs for the whole table: pandesal by the bagful, loaves, rolls, cookies and pianono.</p>
+<div class="mfeat"><img src="/_blob/7f5a12b22cf8e066754156969740ae8c" alt="Five pianono rolls: classic, ube, pandan, strawberry and chocolate" loading="lazy"></div>
+</div>
+<div class="mmain">
+<div class="cards">
+<article class="mcard ube">
+<div class="mframe"><img src="/_blob/973504f4556d0ff6eaf81d7f4caf550e" alt="Ube cheese pandesal pulled apart with melted cheese" loading="lazy"></div>
+<div class="mrow"><h3 class="serif">Ube Cheese Pandesal</h3><span class="price num">₱85.00</span></div>
+<p>8 pieces with a cheese and ube centre.</p>
+</article>
+<article class="mcard">
+<div class="mframe"><img src="/_blob/462fd3ea4be1f017fca9bb717e54a8aa" alt="Sugar-coated cheese rolls, one cut to show the cheese" loading="lazy"></div>
+<div class="mrow"><h3 class="serif">Cheese Roll</h3><span class="price num">₱40.00</span></div>
+<p>Sugar-coated rolls around a cheese stick. 4 pieces.</p>
+</article>
+<article class="mcard">
+<div class="mframe"><img src="/_blob/d0bcdc0ca2998179d5ddee7da616c4dd" alt="Plain, ube, pandan and chocolate marble loaves" loading="lazy"></div>
+<div class="mrow"><h3 class="serif">Loaf Bread</h3><span class="price num">₱35.00</span></div>
+<p>About 12 slices, plain. Ube or pandan ₱38.00, choco ₱40.00.</p>
+</article>
+<article class="mcard">
+<div class="mframe"><img src="/_blob/fc23c13fe1d4b317a739c0ed2730a638" alt="Kalihim in red, pandan and ube" loading="lazy"></div>
+<div class="mrow"><h3 class="serif">Kalihim</h3><span class="price num">₱45.00</span></div>
+<p>12 pieces. Classic, ube or pandan.</p>
+</article>
+<article class="mcard">
+<div class="mframe"><img src="/_blob/e4e26487f6f2c6b251b39a37dbfe4885" alt="Kababayan muffins, one broken open" loading="lazy"></div>
+<div class="mrow"><h3 class="serif">Kababayan</h3><span class="price num">₱40.00</span></div>
+<p>6 pieces of the little gem-shaped muffins.</p>
+</article>
+<article class="mcard">
+<div class="mframe"><img src="/_blob/18a8d693862c87e8b9689aa18eaefdcb" alt="Whole wheat loaf and wheat pandesal" loading="lazy"></div>
+<div class="mrow"><h3 class="serif">Wheat Bread and Pandesal</h3><span class="price num">₱85.00</span></div>
+<p>About 10 slices, or about 8 wheat pandesal.</p>
+</article>
+<article class="mcard">
+<div class="mframe"><img src="/_blob/b1a982e1f871d5db11e5b6c0844a4be9" alt="Garlic bread toasts and sugared tostados" loading="lazy"></div>
+<div class="mrow"><h3 class="serif">Garlic Bread and Tostados</h3><span class="price num">₱35.00</span></div>
+<p>Crisp toasts for coffee. About 40 garlic slices.</p>
+</article>
+<article class="mcard">
+<div class="mframe"><img src="/_blob/88aaaffe44ab7b1b0dac02bebd75e98b" alt="Yellow and ube cookie rusks" loading="lazy"></div>
+<div class="mrow"><h3 class="serif">Yellow and Ube Cookies</h3><span class="price num">₱35.00</span></div>
+<p>Crunchy twice-baked cookies. 4 pieces.</p>
+</article>
+<article class="mcard">
+<div class="mframe"><img src="/_blob/a7cb67c75da6e4cde180d7e002f5aca4" alt="Squares of bread pudding with raisins" loading="lazy"></div>
+<div class="mrow"><h3 class="serif">Pudding</h3><span class="price num">₱35.00</span></div>
+<p>Baked bread pudding with raisins. 6 slices.</p>
+</article>
+</div>
+<div class="list-h"><h3>The full list</h3><span class="note">Prices at Pidol's Manila Depot</span></div>
+<ul class="plist">
+<sc-for list="{{pack}}" as="it" hint-placeholder-count="8">
+<li><div class="pl-name"><span class="serif">{{it.name}}</span><span class="pl-detail">{{it.detail}}</span><sc-if value="{{it.hasV}}" hint-placeholder-val="{{ false }}"><span class="pl-var">{{it.v}}</span></sc-if></div><span class="price num">{{it.price}}</span></li>
+</sc-for>
+</ul>
+
+</div>
+</div>
+</section>
+
+<section id="share" class="msec oven" aria-labelledby="share-h">
+<div class="wrap mgrid">
+<div class="mside">
+<p class="kick">14 items, from ₱110.00</p>
+<h2 id="share-h" class="disp ph-in-view ph-in-view--clip" style="font-size: 88px;">Sharing and gifts.</h2>
+<p class="lede">Sharing packs for the office and Happy Boxes for birthdays, reunions and pasalubong.</p>
+<div class="mfeat"><img src="/_blob/70329ed580739db95184cc7f3080f384" alt="A Happy Box of fifteen assorted ensaymada" loading="lazy"></div>
+</div>
+<div class="mmain">
+<div class="cards">
+<article class="mcard">
+<div class="mframe"><img src="/_blob/28c370c4ad6f75ac445582dbfe7ac966" alt="A box of eight classic and ube cheesy ensaymada" loading="lazy"></div>
+<div class="mrow"><h3 class="serif">Special Cheesy Ensaymada</h3><span class="price num">₱120.00</span></div>
+<p>8 pieces. ₱125.00 for the ube and cheese box.</p>
+</article>
+<article class="mcard">
+<div class="mframe"><img src="/_blob/d839f9a70658ca5b836c339c1119e32b" alt="A box of rainbow pianono slices" loading="lazy"></div>
+<div class="mrow"><h3 class="serif">Happy Box Pianono</h3><span class="price num">₱440.00</span></div>
+<p>32 slices, all classic. Rainbow ₱460.00, all choco ₱490.00.</p>
+</article>
+<article class="mcard">
+<div class="mframe"><img src="/_blob/89be80edbcd4d26a9254f36b29bfcdf5" alt="Pull-apart double cheese bread" loading="lazy"></div>
+<div class="mrow"><h3 class="serif">Double Cheese Bread</h3><span class="price num">₱120.00</span></div>
+<p>13 pull-apart buns crowned with cheese.</p>
+</article>
+<article class="mcard">
+<div class="mframe"><img src="/_blob/9f0cc797e0644bdcb7dc40b486b00e2d" alt="A stack of fudgy brownies with nuts" loading="lazy"></div>
+<div class="mrow"><h3 class="serif">Brownies</h3><span class="price num">₱130.00</span></div>
+<p>4 fudgy bars with nuts.</p>
+</article>
+<article class="mcard">
+<div class="mframe"><img src="/_blob/59887eccaca162bfc901a7060bfd6ce0" alt="Cheese ensaymada with cream filling" loading="lazy"></div>
+<div class="mrow"><h3 class="serif">Big Ensaymada Box</h3><span class="price num">₱300.00</span></div>
+<p>6 big ensaymada in a Happy Box.</p>
+</article>
+<article class="mcard">
+<div class="mframe"><img src="/_blob/7f5a12b22cf8e066754156969740ae8c" alt="Five pianono rolls in five flavours" loading="lazy"></div>
+<div class="mrow"><h3 class="serif">Pianono Large</h3><span class="price num">₱110.00</span></div>
+<p>8 slices, classic. Ube, pandan, strawberry or choco up to ₱120.00.</p>
+</article>
+</div>
+<div class="list-h"><h3>Sharing packs</h3><span class="note">Prices at Pidol's Manila Depot</span></div>
+<ul class="plist">
+<sc-for list="{{share}}" as="it" hint-placeholder-count="8">
+<li><div class="pl-name"><span class="serif">{{it.name}}</span><span class="pl-detail">{{it.detail}}</span><sc-if value="{{it.hasV}}" hint-placeholder-val="{{ false }}"><span class="pl-var">{{it.v}}</span></sc-if></div><span class="price num">{{it.price}}</span></li>
+</sc-for>
+</ul>
+<div class="list-h" style="margin-top: 8px;"><h3>Happy Boxes</h3><span class="note">Order a day ahead for parties</span></div>
+<ul class="plist">
+<sc-for list="{{boxes}}" as="it" hint-placeholder-count="8">
+<li><div class="pl-name"><span class="serif">{{it.name}}</span><span class="pl-detail">{{it.detail}}</span><sc-if value="{{it.hasV}}" hint-placeholder-val="{{ false }}"><span class="pl-var">{{it.v}}</span></sc-if></div><span class="price num">{{it.price}}</span></li>
+</sc-for>
+</ul>
+</div>
+</div>
+</section>
+
+<section id="jars" class="msec butter" aria-labelledby="jars-h">
+<div class="wrap mgrid">
+<div class="mside">
+<p class="kick">5 jars, from ₱65.00</p>
+<h2 id="jars-h" class="disp ph-in-view ph-in-view--clip" style="font-size: 88px;">Jars.</h2>
+<p class="lede">Cookie jars for the pantry and the merienda table. Every jar is ₱65.00 except biscotti.</p>
+</div>
+<div class="mmain">
+<div class="jarimg"><img src="/_blob/04c7c51f35c8f9c544c827bbed5c0186" alt="Five glass jars of broas, chocolate cookies, oatmeal cookies, crinkles and biscotti" loading="lazy"></div>
+<div class="list-h"><h3>All jars</h3><span class="note">Prices at Pidol's Manila Depot</span></div>
+<ul class="plist">
+<sc-for list="{{jars}}" as="it" hint-placeholder-count="8">
+<li><div class="pl-name"><span class="serif">{{it.name}}</span><span class="pl-detail">{{it.detail}}</span><sc-if value="{{it.hasV}}" hint-placeholder-val="{{ false }}"><span class="pl-var">{{it.v}}</span></sc-if></div><span class="price num">{{it.price}}</span></li>
+</sc-for>
+</ul>
+
+</div>
+</div>
+</section>
+
+<section id="coffee" class="msec flour" aria-labelledby="coffee-h">
+<div class="wrap mgrid">
+<div class="mside">
+<p class="kick">Hot or iced, 7 flavours</p>
+<h2 id="coffee-h" class="disp ph-in-view ph-in-view--clip" style="font-size: 88px;">Coffee.</h2>
+<p class="lede">Made at the counter to go with your pandesal. Same price hot or iced.</p>
+<div class="mfeat"><img src="/_blob/84b02dba0e0c7a3697f042525abd619f" alt="An iced Spanish latte, a hot black coffee and a bag of pandesal" loading="lazy"></div>
+</div>
+<div class="mmain">
+<div class="sizes">
+<div class="size"><b class="num">₱40</b><span>16 oz</span></div>
+<div class="size"><b class="num">₱55</b><span>22 oz</span></div>
+<div class="size"><b class="num">₱75</b><span>32 oz</span></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 16px;">
+<h3 style="margin: 0; font-size: 15px; font-weight: 700;">Flavours</h3>
+<ul class="flavors"><li>Black</li><li>Vanilla Latte</li><li>Cappuccino</li><li>Hazelnut Latte</li><li>Vietnamese Coffee</li><li>Spanish Coffee</li><li>Caramel Macchiato</li></ul>
+</div>
+<div class="cake">
+<img src="/_blob/2c2259cfc95630e993f69e16f1c00b3a" alt="A heart-shaped custard cake with a caramel top, sprinkles and a little bear" loading="lazy">
+<div>
+<h3 class="disp" style="font-size: 44px; color: var(--oven);">Cakes for the day itself.</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.5; color: var(--crust);">Heart-shaped custard cakes and celebration cakes, baked to order. Ask your branch for sizes and prices, and order two days ahead.</p>
+<a class="btn btn-ink" href="#stores" style="align-self: flex-start; height: 48px; padding: 0 22px; font-size: 15px;">Ask your branch</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<div class="foot-org" style="background: var(--oven);"><div style="max-width: 1320px; margin: 0 auto;">
+<x-import component-from-global-scope="Pidols.SiteFooter" logo-src="/_blob/7038de57d2dc51d2de8031b881f4c1b1" logo-alt="Pidol's Bakeshop home" home-href="Main.dc.html" tagline="Mainit pa. Every morning, in every branch." columns="{{footerColumns}}" legal="© 2026 Pidol's Bakeshop. Prices are from Pidol's Manila Depot and can differ by branch. Food photos are placeholders until the brand shoot."></x-import>
+</div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":8661}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = (n) => '₱' + n.toFixed(2);
+    const it = (name, detail, price, v) => ({ name, detail, price: typeof price === 'number' ? p(price) : price, hasV: !!v, v: v || '' });
+    return {
+      footerColumns: [{ title: 'Visit', links: [{ label: 'Find a store', href: 'Main.dc.html#stores' }, { label: 'Full menu', href: 'Menu.dc.html' }, { label: 'Bread Club app', href: 'ClubHome.dc.html' }] },
+      { title: 'Franchise', links: [{ label: 'Packages', href: 'Franchise.dc.html' }, { label: 'Apply', href: 'Franchise.dc.html' }, { label: 'Partner sign in', href: 'SignIn.dc.html' }] },
+      { title: "Pidol's", links: [{ label: 'Our story', href: 'Main.dc.html#story' }, { label: 'Our brands', href: 'Main.dc.html#brands' }, { label: 'Facebook', href: 'Main.dc.html#stores' }] }],
+      piece: [
+        it('Mamon', '1 piece', 30), it('Mamon with Cheese', '1 piece', 35),
+        it('Cheese Ensaymada', '1 piece', 40), it('Cheese Ensaymada with cream filling', '1 piece', 45),
+        it('Salted Egg Ensaymada', '1 piece', 45), it('Ube Ensaymada', '1 piece', 40),
+        it('Ube Ensaymada with cream filling', '1 piece', 45), it('Cinnamon Roll', '1 piece', 35),
+        it('Pan de Coco, Ube or Monggo', '1 piece', 35), it('Banana Bread', '1 piece', 38),
+        it('Egg Pie', '1 slice', 45), it('Egg Pie', '1 whole small pie', 65),
+        it('Brownies', '1 bar', 30)
+      ],
+      pack: [
+        it('Pandesal', 'About 20 pieces', 35), it('Ube Cheese Pandesal', '8 pieces', 85),
+        it('Wheat Pandesal', 'About 8 pieces', 85), it('Wheat Bread', 'About 10 slices', 85),
+        it('Buns', '6 pieces', 38), it('Kalihim', '12 pieces', 45, 'Classic, ube or pandan'),
+        it('Kababayan', '6 pieces', 40), it('Cheese Bread', '10 pieces', 50),
+        it('Loaf Bread', 'About 12 slices', 'from ' + p(35), 'Plain ₱35 · Ube or pandan ₱38 · Choco ₱40'),
+        it('Spanish Bread', '4 pieces', 40), it('Cheese Roll', '4 pieces', 40),
+        it('Pudding', '6 slices', 35), it('Yellow Cookies', '4 pieces', 35), it('Ube Cookies', '4 pieces', 35),
+        it('Tostados, plain', '8 slices', 35), it('Tostados, mamon or pianono', '8 slices', 25),
+        it('Garlic Bread', 'About 40 slices', 35),
+        it('Pianono, small', '5 slices', 'from ' + p(70), 'Classic ₱70 · Ube or pandan ₱75 · Strawberry ₱78 · Choco ₱80')
+      ],
+      share: [
+        it('Pianono, large', '8 slices', 'from ' + p(110), 'Classic ₱110 · Ube or pandan ₱115 · Strawberry ₱118 · Choco ₱120'),
+        it('Brownies', '4 bars', 130), it('Cheese Roll', '6 pieces', 115),
+        it('Special Cheesy Ensaymada', '8 pieces', 120), it('Special Cheesy Ube Ensaymada', '8 pieces', 125),
+        it('Double Cheese Bread', '13 pieces', 120)
+      ],
+      boxes: [
+        it('Cheese Roll', '12 pieces', 350), it('Big Ensaymada', '6 pieces', 300),
+        it('Ensaymada Assorted', '15 pieces', 350), it('Ensaymada de Leche', '15 pieces', 350),
+        it('Yema Ensaymada', '15 pieces', 350), it('Ube Ensaymada', '15 pieces', 350),
+        it('Ensaymada Fruit Festival', '15 pieces', 350),
+        it('Pianono', '32 slices', 'from ' + p(440), 'All classic ₱440 · Rainbow ₱460 · All choco ₱490')
+      ],
+      jars: [
+        it('Broas', 'About 18 pieces', 65), it('Chocolate Cookies', 'About 18 pieces', 65),
+        it('Oatmeal Raisin Cookies', 'About 20 pieces', 65), it('Krinkles', 'About 22 pieces', 65),
+        it('Biscotti', 'About 15 pieces', 150)
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

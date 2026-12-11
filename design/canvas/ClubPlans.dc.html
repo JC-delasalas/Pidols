@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Premium Bread Club · Plans</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/pidols/assets/Developer/pidols-hq.tokens.css">
+<link rel="stylesheet" href="ds/pidols/components/bundle.css">
+<script src="ds/pidols/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:#fbf5ee}
+.app{--oven:#24120c;--butter:#f0b04f;--crust:#46281e;--flour:#fbf5ee;--flour-mute:#dccbbd;--red:#cd080d;--red-ink:#a9090b;--ube:#5e33a2;--bg:#fbf5ee;font-family:var(--font-sans);color:var(--oven);-webkit-font-smoothing:antialiased}
+.app *{box-sizing:border-box}
+.disp{font-family:var(--font-display);font-variation-settings:"SOFT" 100;font-weight:900;letter-spacing:-0.03em;line-height:.98;margin:0}
+.serif{font-family:var(--font-display);font-variation-settings:"SOFT" 100;letter-spacing:-0.015em}
+.num{font-variant-numeric:tabular-nums lining-nums}
+.plan{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;flex-direction:column;gap:6px;padding:20px 22px;border-radius:24px;background:#fff;border:2px solid transparent;transition:border-color 160ms,transform 160ms cubic-bezier(.2,.7,.1,1)}
+.plan:active{transform:scale(.985)}
+.plan[aria-pressed="true"]{border-color:var(--oven)}
+.plan:focus-visible,.cta:focus-visible,.row:focus-visible{outline:3px solid #f8b02c;outline-offset:3px}
+.plan .nm{font-family:var(--font-display);font-variation-settings:"SOFT" 100;font-size:28px;font-weight:900;letter-spacing:-.02em}
+.plan .tag{font-size:12px;font-weight:800;padding:5px 10px;border-radius:999px;background:rgba(36,18,12,.08)}
+.cta{display:flex;align-items:center;justify-content:center;height:54px;border-radius:999px;background:var(--red);color:#fff;font-weight:700;text-decoration:none}
+.row{display:flex;justify-content:space-between;align-items:center;padding:16px 4px;border-top:1.5px solid rgba(36,18,12,.14);text-decoration:none;color:var(--oven);font-weight:700;font-size:15px}
+/* motion: content cascades in under a tab bar that stays put (view transition) */
+.app .ph-shell__mmain>*{animation:ph-fade-up 620ms cubic-bezier(.2,.7,.1,1) both}
+.app .ph-shell__mmain>:nth-child(2){animation-delay:60ms}.app .ph-shell__mmain>:nth-child(3){animation-delay:120ms}.app .ph-shell__mmain>:nth-child(4){animation-delay:180ms}.app .ph-shell__mmain>:nth-child(5){animation-delay:240ms}.app .ph-shell__mmain>:nth-child(n+6){animation-delay:300ms}
+.lift{transition:transform 320ms cubic-bezier(.2,.7,.1,1),box-shadow 320ms cubic-bezier(.2,.7,.1,1)}
+.lift:hover{transform:translateY(-3px)}.lift:active{transform:scale(.985)}
+.lift img{transition:transform 900ms cubic-bezier(.2,.7,.1,1)}.lift:hover img{transform:scale(1.04)}
+@media (prefers-reduced-motion:reduce){.app .ph-shell__mmain>*{animation:none}.lift,.lift img{transition:none}.lift:hover,.lift:hover img{transform:none}}
+</style>
+</helmet>
+<div class="app" style="width: 390px; height: 844px; overflow-y: auto; background: var(--flour);">
+<x-import component-from-global-scope="Pidols.AppShell" tone="brand" variant="mobile" logo-src="/_blob/79134c81b99ee234e8067c93321a5882" title="Bread plans" subtitle="Premium Bread Club" nav="{{nav}}" active="plan">
+
+<div style="position: relative; margin: 0 -18px; height: 210px; overflow: hidden; background: var(--butter);">
+<img src="/_blob/facc13056c8c96f112f85fc3232367c0" alt="Freshly baked pandesal spilling from a paper bag" style="width: 100%; height: 100%; object-fit: cover; object-position: 40% 55%; display: block;">
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px;">
+<h1 class="disp" style="font-size: 40px;">Warm bread, on your schedule.</h1>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: var(--crust);">Each Premium Bread Box holds [N] pieces picked by your branch's head baker. Skip or pause any week.</p>
+</div>
+<x-import component-from-global-scope="Pidols.SegmentedControl" tone="brand" size="touch" label="Billing" value="{{bill}}" on-change="{{setBill}}" options="{{billOptions}}"></x-import>
+
+<div role="group" aria-label="Plans" style="display: flex; flex-direction: column; gap: 10px;">
+<sc-for list="{{plans}}" as="p" hint-placeholder-count="3">
+<button type="button" class="plan" aria-pressed="{{p.on}}" onClick="{{p.pick}}" style="background: {{p.bg}};">
+<span style="display: flex; justify-content: space-between; align-items: center; width: 100%;"><span class="nm">{{p.name}}</span><span class="tag">{{p.chip}}</span></span>
+<span style="font-size: 15px; font-weight: 600;">{{p.boxes}}</span>
+<span style="font-size: 14px; color: var(--crust); line-height: 1.4;">{{p.perks}}</span>
+<span style="display: flex; align-items: baseline; gap: 6px; padding-top: 6px;"><span class="num" style="font-size: 22px; font-weight: 800;">[PRICE]</span><span style="font-size: 13px; color: var(--crust);">{{p.per}}</span></span>
+</button>
+</sc-for>
+</div>
+<a class="cta" href="ClubHome.dc.html">{{cta}}</a>
+
+<section aria-labelledby="mg-h" style="display: flex; flex-direction: column;">
+<h2 id="mg-h" class="serif" style="margin: 0 0 6px; font-size: 22px; font-weight: 800;">Manage your plan</h2>
+<a class="row" href="ClubHome.dc.html">Skip next box, Sat 19 Dec<span aria-hidden="true">›</span></a>
+<a class="row" href="ClubShop.dc.html">Change branch or pickup time<span aria-hidden="true">›</span></a>
+<a class="row" href="ClubHome.dc.html">Pause plan<span aria-hidden="true">›</span></a>
+<a class="row" href="ClubHome.dc.html" style="color: var(--red-ink); border-bottom: 1.5px solid rgba(36,18,12,.14);">Cancel plan<span aria-hidden="true">›</span></a>
+</section>
+<p style="margin: 0; font-size: 12px; color: var(--crust);">Plan names, box contents and prices are placeholders for Pidol's to set.</p>
+</x-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { plan: 'gold', bill: 'month' }; }
+  renderVals() {
+    const m = this.state.bill === 'month';
+    const defs = [
+      { id: 'classic', name: 'Classic', boxes: '2 bread boxes a month', perks: 'Pre-order any time, member prices', chip: 'Starter', bg: '#ffffff' },
+      { id: 'gold', name: 'Gold', boxes: '4 boxes a month, one every Saturday', perks: 'Plus the monthly exclusive and double points', chip: 'Your plan', bg: '#f0b04f' },
+      { id: 'family', name: 'Family', boxes: '8 boxes a month, two every week', perks: 'Plus free delivery within 5 km and triple points', chip: 'Best value', bg: '#ffffff' }
+    ];
+    const plans = defs.map((d) => ({ ...d, on: this.state.plan === d.id, pick: () => this.setState({ plan: d.id }), per: m ? 'a month' : 'every 3 months' }));
+    return {
+      nav: [{ id: 'home', label: 'Home', icon: 'layout-dashboard' }, { id: 'shop', label: 'Order', icon: 'croissant' }, { id: 'orders', label: 'Orders', icon: 'receipt', badge: 1 }, { id: 'plan', label: 'Plan', icon: 'package' }, { id: 'me', label: 'Account', icon: 'user' }],
+      plans, bill: this.state.bill, setBill: (v) => this.setState({ bill: v }),
+      billOptions: [{ value: 'month', label: 'Monthly' }, { value: 'quarter', label: 'Every 3 months' }],
+      cta: this.state.plan === 'gold' ? 'Keep my Gold plan' : 'Switch to ' + defs.find((d) => d.id === this.state.plan).name
+    };
+  }
+}
+</script>
+</body>
+</html>

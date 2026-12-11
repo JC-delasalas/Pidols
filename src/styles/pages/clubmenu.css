@@ -1,0 +1,56 @@
+/* Bread Club · Menu (views/club/ClubMenu.tsx). Text contrast ≥ 4.5:1 on every ground. */
+
+.pg-clubmenu{margin:0;background:#fbf5ee}
+.pg-clubmenu .app{--oven:#24120c;--butter:#f0b04f;--crust:#46281e;--flour:#fbf5ee;--flour-mute:#dccbbd;--red:#cd080d;--red-ink:#a9090b;--ube:#5e33a2;--bg:#fbf5ee;font-family:var(--font-sans);color:var(--oven);-webkit-font-smoothing:antialiased}
+.pg-clubmenu .app *{box-sizing:border-box}
+.pg-clubmenu .disp{font-family:var(--font-display);font-variation-settings:"SOFT" 100;font-weight:900;letter-spacing:-0.03em;line-height:.98;margin:0}
+.pg-clubmenu .serif{font-family:var(--font-display);font-variation-settings:"SOFT" 100;letter-spacing:-0.015em}
+.pg-clubmenu .num{font-variant-numeric:tabular-nums lining-nums}
+.pg-clubmenu .ph-stepper__input{color:#24120c}
+
+.pg-clubmenu .cm-h1{font-size:34px;padding-top:6px}
+
+/* Search */
+.pg-clubmenu .cm-search{display:flex;flex-direction:column;gap:6px}
+.pg-clubmenu .cm-search .ph-input{background:#fff}
+.pg-clubmenu .cm-search input[type="search"]::-webkit-search-cancel-button{display:none}
+.pg-clubmenu .cm-clear{flex:none;width:44px;height:44px;margin-right:-10px;border:0;border-radius:50%;background:none;color:var(--oven);display:grid;place-items:center;cursor:pointer}
+.pg-clubmenu .cm-clear:focus-visible{outline:3px solid #f8b02c;outline-offset:-3px}
+.pg-clubmenu .cm-count{margin:0;font-size:14px;color:var(--crust)}
+
+/* Sticky section bar: sits under the app bar (top is set from its measured height) */
+.pg-clubmenu .cm-nav{position:sticky;z-index:3;margin:0 -18px;padding:8px 0;background:color-mix(in srgb,#fbf5ee 96%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid rgba(36,18,12,.08)}
+.pg-clubmenu .cm-chips{list-style:none;margin:0;padding:2px 18px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;scroll-padding:0 18px}
+.pg-clubmenu .cm-chips::-webkit-scrollbar{display:none}
+.pg-clubmenu .cm-chips li{flex:none}
+.pg-clubmenu .cm-chip{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid rgba(36,18,12,.28);background:#fff;color:var(--oven);font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap;transition:background-color 160ms,color 160ms,border-color 160ms}
+.pg-clubmenu .cm-chip[aria-current]{background:var(--oven);border-color:var(--oven);color:var(--butter)}
+.pg-clubmenu .cm-chip:focus-visible{outline:3px solid #f8b02c;outline-offset:2px}
+
+/* Sections */
+.pg-clubmenu .cm-body{display:flex;flex-direction:column;gap:26px}
+.pg-clubmenu .cm-sec{display:flex;flex-direction:column;gap:12px;scroll-margin-top:var(--cm-jump,132px)}
+.pg-clubmenu .cm-sec__h{margin:0;font-size:22px;font-weight:800;line-height:1.15;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.pg-clubmenu .cm-sec__n{font-family:var(--font-sans);font-size:13px;font-weight:600;letter-spacing:0;color:#6b5446}
+.pg-clubmenu [data-jump]:focus{outline:none}
+.pg-clubmenu [data-jump]:focus-visible{outline:3px solid #f8b02c;outline-offset:4px;border-radius:6px}
+
+/* Club exclusive banner (whole card opens the sheet through the button's stretched hit area) */
+.pg-clubmenu .cm-promo{position:relative;display:flex;flex-direction:column;border-radius:28px;overflow:hidden;background:var(--ube);color:#fff;box-shadow:0 22px 40px -24px rgba(94,51,162,.9)}
+.pg-clubmenu .cm-promo__img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#4a2884}
+.pg-clubmenu .cm-promo__text{display:flex;flex-direction:column;gap:6px;padding:16px 18px 18px}
+.pg-clubmenu .cm-promo__label{margin:0;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#f7c873}
+.pg-clubmenu .cm-promo__title{margin:0;font-size:26px;font-weight:800;line-height:1.1;color:#fff}
+.pg-clubmenu .cm-promo__body{margin:0;font-size:15px;color:#fff}
+.pg-clubmenu .cm-promo__cta{align-self:flex-start;margin-top:6px;display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--butter);color:var(--oven);font:inherit;font-weight:800;font-size:15px;cursor:pointer}
+.pg-clubmenu .cm-promo__cta::after{content:"";position:absolute;inset:0;border-radius:28px}
+.pg-clubmenu .cm-promo__cta:focus-visible{outline:3px solid #f8b02c;outline-offset:3px}
+.pg-clubmenu .cm-promo:has(.cm-promo__cta:focus-visible){outline:3px solid #f8b02c;outline-offset:3px}
+
+/* motion: content cascades in under a tab bar that stays put */
+.pg-clubmenu .app .ph-shell__mmain>.cm-h1,.pg-clubmenu .app .ph-shell__mmain>.cm-search,.pg-clubmenu .app .ph-shell__mmain>.cm-body{animation:ph-fade-up 620ms cubic-bezier(.2,.7,.1,1) both}
+.pg-clubmenu .app .ph-shell__mmain>.cm-search{animation-delay:60ms}
+.pg-clubmenu .app .ph-shell__mmain>.cm-body{animation-delay:120ms}
+.pg-clubmenu .cm-promo{transition:transform 320ms cubic-bezier(.2,.7,.1,1)}
+.pg-clubmenu .cm-promo:hover{transform:translateY(-3px)}
+@media (prefers-reduced-motion:reduce){.pg-clubmenu .app .ph-shell__mmain>*{animation:none}.pg-clubmenu .cm-promo,.pg-clubmenu .cm-chip{transition:none}.pg-clubmenu .cm-promo:hover{transform:none}}

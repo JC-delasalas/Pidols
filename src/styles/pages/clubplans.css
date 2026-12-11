@@ -1,0 +1,23 @@
+/* Scoped from the Pidols design canvas: ClubPlans */
+
+.pg-clubplans{margin:0;background:#fbf5ee}
+.pg-clubplans .app{--oven:#24120c;--butter:#f0b04f;--crust:#46281e;--flour:#fbf5ee;--flour-mute:#dccbbd;--red:#cd080d;--red-ink:#a9090b;--ube:#5e33a2;--bg:#fbf5ee;font-family:var(--font-sans);color:var(--oven);-webkit-font-smoothing:antialiased}
+.pg-clubplans .app *{box-sizing:border-box}
+.pg-clubplans .disp{font-family:var(--font-display);font-variation-settings:"SOFT" 100;font-weight:900;letter-spacing:-0.03em;line-height:.98;margin:0}
+.pg-clubplans .serif{font-family:var(--font-display);font-variation-settings:"SOFT" 100;letter-spacing:-0.015em}
+.pg-clubplans .num{font-variant-numeric:tabular-nums lining-nums}
+.pg-clubplans .plan{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;flex-direction:column;gap:6px;padding:20px 22px;border-radius:24px;background:#fff;border:2px solid transparent;transition:border-color 160ms,transform 160ms cubic-bezier(.2,.7,.1,1)}
+.pg-clubplans .plan:active{transform:scale(.985)}
+.pg-clubplans .plan[aria-pressed="true"]{border-color:var(--oven)}
+.pg-clubplans .plan:focus-visible,.pg-clubplans .cta:focus-visible,.pg-clubplans .row:focus-visible{outline:3px solid #f8b02c;outline-offset:3px}
+.pg-clubplans .plan .nm{font-family:var(--font-display);font-variation-settings:"SOFT" 100;font-size:28px;font-weight:900;letter-spacing:-.02em}
+.pg-clubplans .plan .tag{font-size:12px;font-weight:800;padding:5px 10px;border-radius:999px;background:rgba(36,18,12,.08)}
+.pg-clubplans .cta{display:flex;align-items:center;justify-content:center;height:54px;border-radius:999px;background:var(--red);color:#fff;font-weight:700;text-decoration:none}
+.pg-clubplans .row{display:flex;justify-content:space-between;align-items:center;padding:16px 4px;border-top:1.5px solid rgba(36,18,12,.14);text-decoration:none;color:var(--oven);font-weight:700;font-size:15px}
+/* motion: content cascades in under a tab bar that stays put (view transition) */
+.pg-clubplans .app .ph-shell__mmain>*{animation:ph-fade-up 620ms cubic-bezier(.2,.7,.1,1) both}
+.pg-clubplans .app .ph-shell__mmain>:nth-child(2){animation-delay:60ms}.pg-clubplans .app .ph-shell__mmain>:nth-child(3){animation-delay:120ms}.pg-clubplans .app .ph-shell__mmain>:nth-child(4){animation-delay:180ms}.pg-clubplans .app .ph-shell__mmain>:nth-child(5){animation-delay:240ms}.pg-clubplans .app .ph-shell__mmain>:nth-child(n+6){animation-delay:300ms}
+.pg-clubplans .lift{transition:transform 320ms cubic-bezier(.2,.7,.1,1),box-shadow 320ms cubic-bezier(.2,.7,.1,1)}
+.pg-clubplans .lift:hover{transform:translateY(-3px)}.pg-clubplans .lift:active{transform:scale(.985)}
+.pg-clubplans .lift img{transition:transform 900ms cubic-bezier(.2,.7,.1,1)}.pg-clubplans .lift:hover img{transform:scale(1.04)}
+@media (prefers-reduced-motion:reduce){.pg-clubplans .app .ph-shell__mmain>*{animation:none}.pg-clubplans .lift,.pg-clubplans .lift img{transition:none}.pg-clubplans .lift:hover,.pg-clubplans .lift:hover img{transform:none}}

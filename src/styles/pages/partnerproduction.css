@@ -1,0 +1,22 @@
+/* Scoped from the Pidols design canvas: PartnerProduction */
+
+.pg-partnerproduction{margin:0;background:#fbf5ee}
+.pg-partnerproduction .tab{--oven:#24120c;--butter:#f0b04f;--crust:#46281e;--flour:#fbf5ee;--flour-mute:#dccbbd;--red:#cd080d;--red-ink:#a9090b;--ube:#5e33a2;--bg:#fbf5ee;font-family:var(--font-sans);color:var(--oven);-webkit-font-smoothing:antialiased}
+.pg-partnerproduction .tab *{box-sizing:border-box}
+.pg-partnerproduction .tab .ph-shell__tmain{padding:20px 22px 28px;gap:18px}
+.pg-partnerproduction .tab .ph-board__track{background:var(--flour);border-color:rgba(36,18,12,.1)}
+.pg-partnerproduction .tab .ph-board__now{background:var(--red)}
+.pg-partnerproduction .tab .ph-board__now span{background:var(--red)}
+.pg-partnerproduction .disp{font-family:var(--font-display);font-variation-settings:"SOFT" 100;font-weight:900;letter-spacing:-0.03em;line-height:.98;margin:0}
+.pg-partnerproduction .serif{font-family:var(--font-display);font-variation-settings:"SOFT" 100;letter-spacing:-0.015em}
+.pg-partnerproduction .num{font-variant-numeric:tabular-nums lining-nums}
+.pg-partnerproduction .bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px}
+.pg-partnerproduction .tile{background:#fff;border-radius:26px;padding:22px;min-width:0}
+.pg-partnerproduction .stat{display:flex;justify-content:space-between;align-items:baseline;padding:12px 0;border-top:1px solid rgba(36,18,12,.12)}
+.pg-partnerproduction .stat:first-of-type{border-top:0}
+.pg-partnerproduction .stat span{font-size:15px;color:var(--crust)}
+.pg-partnerproduction .kv{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin:0;font-size:15px}
+.pg-partnerproduction .kv dt{color:var(--crust)}.pg-partnerproduction .kv dd{margin:0;font-weight:700}
+.pg-partnerproduction .tab .ph-shell__tmain>*{animation:ph-fade-up 620ms cubic-bezier(.2,.7,.1,1) both}
+.pg-partnerproduction .tab .ph-shell__tmain>:nth-child(2){animation-delay:80ms}.pg-partnerproduction .tab .ph-shell__tmain>:nth-child(3){animation-delay:160ms}.pg-partnerproduction .tab .ph-shell__tmain>:nth-child(n+4){animation-delay:240ms}
+@media (prefers-reduced-motion:reduce){.pg-partnerproduction .tab .ph-shell__tmain>*{animation:none}}

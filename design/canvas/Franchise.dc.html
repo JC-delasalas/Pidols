@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Become a Pidol's franchisee</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/pidols/assets/Developer/pidols-hq.tokens.css">
+<link rel="stylesheet" href="ds/pidols/components/bundle.css">
+<script src="ds/pidols/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:#24120c}
+a{color:inherit}
+.pw{--oven:#24120c;--butter:#f0b04f;--crust:#46281e;--flour:#fbf5ee;--flour-mute:#dccbbd;--red:#cd080d;--red-ink:#a9090b;font-family:var(--font-sans);color:var(--oven);-webkit-font-smoothing:antialiased}
+.pw *{box-sizing:border-box}
+.wrap{max-width:1320px;margin:0 auto;padding:0 48px}
+.disp{font-family:var(--font-display);font-variation-settings:"SOFT" 100;font-weight:900;letter-spacing:-0.035em;line-height:.94;margin:0}
+.serif{font-family:var(--font-display);font-variation-settings:"SOFT" 100;letter-spacing:-0.015em}
+.lede{font-size:20px;line-height:1.55;margin:0;max-width:34em}
+.num{font-variant-numeric:tabular-nums lining-nums}
+.btn{display:inline-flex;align-items:center;height:56px;padding:0 28px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;transition:transform 160ms cubic-bezier(.2,.7,.1,1),background-color 160ms,box-shadow 160ms}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,.navl:focus-visible,.pkbtn:focus-visible,.faq:focus-visible{outline:3px solid #f8b02c;outline-offset:3px}
+.btn-red{background:var(--red);color:#fff;box-shadow:0 10px 30px -12px rgba(205,8,13,.8)}
+.btn-red:hover{background:#e3141a}
+.btn-ghost{color:var(--flour);box-shadow:inset 0 0 0 1.5px rgba(251,245,238,.6)}
+.btn-ghost:hover{box-shadow:inset 0 0 0 1.5px var(--flour)}
+.btn-butter{background:var(--butter);color:var(--oven)}
+.navl{color:var(--flour);text-decoration:none;font-weight:600;font-size:15px;padding:10px 2px;border-bottom:2px solid transparent;transition:border-color 160ms}
+.navl:hover{border-color:var(--butter)}
+
+.hero{position:relative;min-height:820px;color:var(--flour);overflow:hidden;isolation:isolate;background:var(--oven)}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%;z-index:-2}
+.hero .shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(20,10,6,.92) 0,rgba(20,10,6,.75) 38%,rgba(20,10,6,.1) 70%),linear-gradient(180deg,rgba(20,10,6,.6) 0,rgba(20,10,6,0) 22%)}
+.hl span{display:block;animation:up 1s cubic-bezier(.2,.7,.1,1) both}
+.hl span:nth-child(2){animation-delay:.1s}.hl span:nth-child(3){animation-delay:.2s}
+@keyframes up{from{transform:translateY(40%);opacity:0}to{transform:none;opacity:1}}
+/* motion */
+.hero img.bg{animation:ph-drift 14s cubic-bezier(.4,0,.2,1) both}
+.navlogo .ph-logo{view-transition-name:pidols-logo}
+.pkrow{position:relative;isolation:isolate}
+.pkthumb{position:absolute;left:0;top:0;bottom:0;width:calc(100% / 3);background:var(--red);z-index:-1;transition:transform 420ms cubic-bezier(.65,0,.35,1);box-shadow:0 24px 40px -24px rgba(205,8,13,.7)}
+.pkthumb.at-1{transform:translateX(100%)}.pkthumb.at-2{transform:translateX(200%)}
+.pkbtn[aria-pressed="true"]{background:transparent!important}
+.pkbtn{transition:color 420ms cubic-bezier(.65,0,.35,1),background-color 200ms}
+.pkdetail{animation:ph-fade-up 560ms cubic-bezier(.2,.7,.1,1) both}
+.pkdetail .inc li{animation:ph-fade-up 520ms cubic-bezier(.2,.7,.1,1) both}
+.pkdetail .inc li:nth-child(2){animation-delay:40ms}.pkdetail .inc li:nth-child(3){animation-delay:80ms}.pkdetail .inc li:nth-child(4){animation-delay:120ms}.pkdetail .inc li:nth-child(5){animation-delay:160ms}.pkdetail .inc li:nth-child(6){animation-delay:200ms}.pkdetail .inc li:nth-child(n+7){animation-delay:240ms}
+.faq-a{animation:ph-fade-up 380ms cubic-bezier(.2,.7,.1,1) both}
+.faq{transition:color 200ms}.faq:hover{color:var(--red-ink)}
+@supports (animation-timeline: view()) {
+  .steps li{animation:ph-fade-up linear both;animation-timeline:view();animation-range:entry 10% entry 90%}
+  .steps li:nth-child(2){animation-range:entry 20% entry 100%}.steps li:nth-child(3){animation-range:entry 30% cover 20%}.steps li:nth-child(4){animation-range:entry 40% cover 25%}.steps li:nth-child(5){animation-range:entry 50% cover 30%}.steps li:nth-child(6){animation-range:entry 60% cover 35%}
+}
+@media (prefers-reduced-motion:reduce){.hl span,.hero img.bg,.pkdetail,.pkdetail .inc li,.faq-a,.steps li{animation:none!important}.btn:hover{transform:none}.pkthumb,.pkbtn{transition:none}}
+
+.pkrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1.5px solid var(--oven)}
+.pkbtn{all:unset;box-sizing:border-box;cursor:pointer;padding:28px 28px 30px;display:flex;flex-direction:column;gap:10px;border-right:1.5px solid rgba(36,18,12,.2);transition:background-color 200ms,color 200ms}
+.pkbtn:last-child{border-right:0}
+.pkbtn:hover{background:rgba(36,18,12,.05)}
+.pkbtn[aria-pressed="true"]{background:var(--red);color:#fff}
+.pkbtn .amt{font-family:var(--font-display);font-variation-settings:"SOFT" 100;font-weight:900;font-size:88px;line-height:.95;letter-spacing:-0.04em}
+.pkbtn .nm{font-size:20px;font-weight:800}
+.pkbtn .sub{font-size:15px;opacity:.85}
+.inc{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:40px}
+.inc li{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-bottom:1px solid rgba(36,18,12,.15);font-size:16px;line-height:1.45}
+.inc svg{flex:none;width:20px;height:20px;margin-top:2px;stroke:var(--red);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.cmp{width:100%;border-collapse:collapse;font-size:16px}
+.cmp th,.cmp td{padding:16px 18px 16px 0;text-align:left;vertical-align:top;border-top:1px solid rgba(36,18,12,.18)}
+.cmp thead th{font-size:14px;font-weight:700;color:var(--crust);border-top:0}
+.cmp tbody th{font-weight:700;width:24%}
+.tbc{color:var(--crust);font-size:14px}
+
+.sup{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px}
+.sup div{display:flex;flex-direction:column;gap:12px;border-top:1.5px solid var(--oven);padding-top:22px}
+.sup svg{width:34px;height:34px;stroke:var(--oven);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.sup h3{margin:0;font-size:26px;font-weight:800}
+.sup p{margin:0;font-size:16px;line-height:1.5;color:var(--crust)}
+
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:24px;counter-reset:s}
+.steps li{counter-increment:s;display:flex;flex-direction:column;gap:10px;border-top:1.5px solid rgba(251,245,238,.3);padding-top:20px}
+.steps li::before{content:counter(s);font-family:var(--font-display);font-variation-settings:"SOFT" 100;font-weight:900;font-size:64px;line-height:1;color:var(--butter)}
+.steps b{font-size:19px;color:var(--flour)}
+.steps span{font-size:15px;line-height:1.5;color:var(--flour-mute)}
+
+.faq{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:26px 0;border-top:1.5px solid rgba(36,18,12,.2);font-family:var(--font-display);font-variation-settings:"SOFT" 100;font-size:30px;font-weight:700;letter-spacing:-0.015em;color:var(--oven)}
+.faq .pm{flex:none;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--oven);display:flex;align-items:center;justify-content:center;font-family:var(--font-sans);font-size:22px;font-weight:500;transition:transform 200ms,background-color 200ms,color 200ms}
+.faq[aria-expanded="true"] .pm{background:var(--oven);color:var(--flour);transform:rotate(45deg)}
+
+@media (max-width:900px){
+.pkthumb{display:none}.pkrow .pkbtn[aria-pressed="true"]{background:var(--red)!important}
+.wrap{padding:0 22px}.navlinks{display:none!important}
+.hero .shade{background:linear-gradient(180deg,rgba(20,10,6,.9) 0,rgba(20,10,6,.6) 60%,rgba(20,10,6,.4) 100%)}
+.big{font-size:60px!important}
+.pkrow{grid-template-columns:1fr}.pkbtn{border-right:0;border-bottom:1.5px solid rgba(36,18,12,.2)}.pkbtn .amt{font-size:64px}
+.two{grid-template-columns:1fr!important}.inc{grid-template-columns:1fr}
+.sup{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}
+.cmpbox{overflow-x:auto}.cmp{min-width:680px}
+}
+.navlogo .ph-logo{filter:drop-shadow(0 6px 18px rgba(0,0,0,.45));transition:transform 200ms cubic-bezier(.2,.8,.2,1)}.navlogo:hover .ph-logo{transform:rotate(-3deg) scale(1.03)}
+</style>
+</helmet>
+<div class="pw" style="width: 100%;">
+
+<header class="hero">
+<img class="bg" src="/_blob/d3eb3c2f22c29e6c04ed32dd62b92f2c" alt="A warm Pidol's-style bakeshop counter at dawn, with cases of fresh pandesal">
+<div class="shade"></div>
+<nav class="wrap" aria-label="Main" style="display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 28px; padding-bottom: 28px;">
+<div class="navlogo-slot" style="display: inline-flex; align-items: center; margin: -12px 0 -60px;"><x-import component-from-global-scope="Pidols.Logo" variant="badge" size="header" src="/_blob/7038de57d2dc51d2de8031b881f4c1b1" href="Main.dc.html" alt="Pidol's Bakeshop home" class-name="navlogo"></x-import></div>
+<div class="navlinks" style="display: flex; gap: 32px;">
+<a class="navl" href="#packages">Packages</a>
+<a class="navl" href="#support">What you get</a>
+<a class="navl" href="#steps">How it works</a>
+<a class="navl" href="#faq">Questions</a>
+</div>
+<div style="display: flex; gap: 20px; align-items: center;">
+<a class="navl" href="SignIn.dc.html">Partner sign in</a>
+<a class="btn btn-red" href="#apply" style="height: 48px; padding: 0 22px; font-size: 15px;">Apply now</a>
+</div>
+</nav>
+<div class="wrap" style="padding-top: 110px; padding-bottom: 120px; display: flex; flex-direction: column; gap: 28px;">
+<h1 class="disp hl big" style="font-size: 132px; max-width: 760px; color: var(--flour); padding-bottom: .08em;"><span>Bring</span><span>Pidol's to</span><span>your town.</span></h1>
+<p class="lede" style="color: var(--flour);">Open a bakeshop with a name every Filipino family knows. Every package comes with equipment, training, and the Pidol's partner app to run your store from day one.</p>
+<div style="display: flex; gap: 14px; flex-wrap: wrap; align-items: center;">
+<a class="btn btn-red" href="#apply">Start your application</a>
+<a class="btn btn-ghost" href="#packages">Compare packages</a>
+<span style="font-size: 15px; color: var(--flour-mute); margin-left: 8px;">Packages from <b class="num" style="color: var(--butter);">₱299,000</b></span>
+</div>
+</div>
+</header>
+
+<section id="packages" aria-labelledby="pk-h" style="background: var(--flour); padding: 120px 0;">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 56px;">
+<div class="two" style="display: grid; grid-template-columns: minmax(0,7fr) minmax(0,5fr); gap: 48px; align-items: end;">
+<h2 id="pk-h" class="disp big ph-in-view ph-in-view--clip" style="font-size: 104px;">Three ways to open</h2>
+<p class="lede" style="color: var(--crust);">Start small with a counter, bake on site with a store, or supply a whole municipality from a depot.</p>
+</div>
+<div>
+<div class="pkrow" role="group" aria-label="Choose a package">
+<span class="{{thumbClass}}" aria-hidden="true"></span>
+<sc-for list="{{pkgs}}" as="k" hint-placeholder-count="3">
+<button type="button" class="pkbtn" aria-pressed="{{k.on}}" onClick="{{k.pick}}"><span class="amt num">{{k.short}}</span><span class="nm">{{k.name}}</span><span class="sub">{{k.area}}</span></button>
+</sc-for>
+</div>
+<sc-if value="{{is.counter}}" hint-placeholder-val="{{ false }}">
+<div class="two pkdetail" style="display: grid; grid-template-columns: minmax(0,5fr) minmax(0,7fr); gap: 64px; padding-top: 48px; border-top: 1.5px solid var(--oven);">
+<div style="display: flex; flex-direction: column; gap: 20px;">
+<p style="margin: 0; font-weight: 700; color: var(--red-ink);">{{p.kind}}</p>
+<h3 class="serif" style="margin: 0; font-size: 56px; line-height: 1; font-weight: 800;">{{p.name}}, <span class="num">{{p.price}}</span></h3>
+<p class="lede" style="color: var(--crust); font-size: 18px;">{{p.blurb}}</p>
+<dl style="margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 10px 24px; font-size: 16px;">
+<dt style="font-weight: 700;">Floor area</dt><dd style="margin: 0;">{{p.area}}</dd>
+<dt style="font-weight: 700;">Best for</dt><dd style="margin: 0;">{{p.best}}</dd>
+</dl>
+<a class="btn btn-red" href="#apply" style="align-self: flex-start;">{{applyText}}</a>
+</div>
+<div>
+<h4 style="margin: 0 0 6px; font-size: 17px;">What's in the package</h4>
+<ul class="inc">
+<sc-for list="{{p.items}}" as="it" hint-placeholder-count="10">
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span>{{it}}</span></li>
+</sc-for>
+</ul>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{is.store}}" hint-placeholder-val="{{ true }}">
+<div class="two pkdetail" style="display: grid; grid-template-columns: minmax(0,5fr) minmax(0,7fr); gap: 64px; padding-top: 48px; border-top: 1.5px solid var(--oven);">
+<div style="display: flex; flex-direction: column; gap: 20px;">
+<p style="margin: 0; font-weight: 700; color: var(--red-ink);">{{p.kind}}</p>
+<h3 class="serif" style="margin: 0; font-size: 56px; line-height: 1; font-weight: 800;">{{p.name}}, <span class="num">{{p.price}}</span></h3>
+<p class="lede" style="color: var(--crust); font-size: 18px;">{{p.blurb}}</p>
+<dl style="margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 10px 24px; font-size: 16px;">
+<dt style="font-weight: 700;">Floor area</dt><dd style="margin: 0;">{{p.area}}</dd>
+<dt style="font-weight: 700;">Best for</dt><dd style="margin: 0;">{{p.best}}</dd>
+</dl>
+<a class="btn btn-red" href="#apply" style="align-self: flex-start;">{{applyText}}</a>
+</div>
+<div>
+<h4 style="margin: 0 0 6px; font-size: 17px;">What's in the package</h4>
+<ul class="inc">
+<sc-for list="{{p.items}}" as="it" hint-placeholder-count="10">
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span>{{it}}</span></li>
+</sc-for>
+</ul>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{is.depot}}" hint-placeholder-val="{{ false }}">
+<div class="two pkdetail" style="display: grid; grid-template-columns: minmax(0,5fr) minmax(0,7fr); gap: 64px; padding-top: 48px; border-top: 1.5px solid var(--oven);">
+<div style="display: flex; flex-direction: column; gap: 20px;">
+<p style="margin: 0; font-weight: 700; color: var(--red-ink);">{{p.kind}}</p>
+<h3 class="serif" style="margin: 0; font-size: 56px; line-height: 1; font-weight: 800;">{{p.name}}, <span class="num">{{p.price}}</span></h3>
+<p class="lede" style="color: var(--crust); font-size: 18px;">{{p.blurb}}</p>
+<dl style="margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 10px 24px; font-size: 16px;">
+<dt style="font-weight: 700;">Floor area</dt><dd style="margin: 0;">{{p.area}}</dd>
+<dt style="font-weight: 700;">Best for</dt><dd style="margin: 0;">{{p.best}}</dd>
+</dl>
+<a class="btn btn-red" href="#apply" style="align-self: flex-start;">{{applyText}}</a>
+</div>
+<div>
+<h4 style="margin: 0 0 6px; font-size: 17px;">What's in the package</h4>
+<ul class="inc">
+<sc-for list="{{p.items}}" as="it" hint-placeholder-count="10">
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span>{{it}}</span></li>
+</sc-for>
+</ul>
+</div>
+</div>
+</sc-if>
+</div>
+
+<div class="cmpbox">
+<table class="cmp">
+<caption style="text-align: left; padding-bottom: 14px;"><span class="serif" style="font-size: 32px; font-weight: 800;">Side by side</span></caption>
+<thead><tr><th scope="col">&#8203;</th><th scope="col">Counter</th><th scope="col">Store</th><th scope="col">Depot</th></tr></thead>
+<tbody>
+<tr><th scope="row">Package price</th><td class="num">₱299,000 promo</td><td class="num">₱500,000</td><td class="num">₱2,500,000</td></tr>
+<tr><th scope="row">Floor area</th><td>15 to 20 sqm</td><td>15 to 20 sqm</td><td>100 to 120 sqm</td></tr>
+<tr><th scope="row">Bakes on site</th><td>No oven in the package</td><td>Oven included</td><td>Full baking line that supplies nearby stores</td></tr>
+<tr><th scope="row">Territory</th><td class="tbc">[CONFIRM]</td><td class="tbc">[CONFIRM]</td><td>Exclusive in its municipality</td></tr>
+<tr><th scope="row">Contract</th><td class="tbc">[CONFIRM]</td><td>5 years</td><td class="tbc">[CONFIRM]</td></tr>
+<tr><th scope="row">Royalty and marketing fee</th><td class="tbc">[CONFIRM]</td><td class="tbc">[CONFIRM]</td><td class="tbc">[CONFIRM]</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section id="support" aria-labelledby="sup-h" style="background: var(--butter); padding: 120px 0;">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 64px;">
+<div class="two" style="display: grid; grid-template-columns: minmax(0,7fr) minmax(0,5fr); gap: 48px; align-items: end;">
+<h2 id="sup-h" class="disp big ph-in-view ph-in-view--clip" style="font-size: 104px;">You bake. HQ backs you up.</h2>
+<p class="lede" style="color: var(--crust);">You run the counter. We handle the recipes, the supply, the training, and the systems behind them.</p>
+</div>
+<div class="sup">
+<div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 13.9A4 4 0 1 1 8 6.3a4 4 0 0 1 8 0 4 4 0 1 1 2 7.6V20H6z"></path><path d="M6 17h12"></path></svg><h3 class="serif">Training</h3><p>Baking, operations and crew training before you open, plus refreshers after.</p></div>
+<div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"></path><path d="M4 9v11h16V9"></path><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"></path><path d="M10 20v-5h4v5"></path></svg><h3 class="serif">Store set-up</h3><p>Layout, signage, shelves and equipment, ready to sell on opening day.</p></div>
+<div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3z"></path><path d="M14 10h4l3 3v3h-7"></path><circle cx="7" cy="18" r="2"></circle><circle cx="17" cy="18" r="2"></circle></svg><h3 class="serif">Supply</h3><p>Dough, premix and fillings from the commissary or your area depot.</p></div>
+<div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"></rect><path d="M11 18h2"></path></svg><h3 class="serif">Partner app</h3><p>Bake plans, Bread Club pre-orders and royalty statements in one app. <a href="PartnerToday.dc.html" style="font-weight: 700;">See it</a></p></div>
+</div>
+</div>
+</section>
+
+<section id="steps" aria-labelledby="st-h" style="background: var(--oven); padding: 120px 0;">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 64px;">
+<h2 id="st-h" class="disp big ph-in-view ph-in-view--clip" style="font-size: 104px; color: var(--flour); max-width: 900px;">From first call to first batch</h2>
+<ol class="steps">
+<li><b>Inquire</b><span>Send the form below or message our franchise page.</span></li>
+<li><b>Discovery call</b><span>A consultant walks you through the packages and costs.</span></li>
+<li><b>Site approval</b><span>We visit and approve your location.</span></li>
+<li><b>Agreement</b><span>Sign the Franchise Agreement and pay the package.</span></li>
+<li><b>Training</b><span>You and your crew train with HQ bakers.</span></li>
+<li><b>Grand opening</b><span>HQ helps you launch with your first warm batch.</span></li>
+</ol>
+</div>
+</section>
+
+<section id="apply" aria-labelledby="ap-h" style="background: var(--red); color: #fff; padding: 120px 0;">
+<div class="wrap two" style="display: grid; grid-template-columns: minmax(0,5fr) minmax(0,7fr); gap: 64px; align-items: start;">
+<div style="display: flex; flex-direction: column; gap: 24px;">
+<h2 id="ap-h" class="disp big ph-in-view ph-in-view--clip" style="font-size: 96px; color: #fff;">Tell us where.</h2>
+<p class="lede" style="color: #fff;">Leave your details and the town you have in mind. A franchise consultant will call or text you within [N] working days.</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; opacity: .92;">Rather talk first? Message Pidol's Bakeshop Franchise on Facebook, or call our franchise line [CONFIRM number].</p>
+</div>
+<div style="background: var(--flour); color: var(--oven); border-radius: 28px; padding: 44px;">
+<sc-if value="{{sent}}" hint-placeholder-val="{{ false }}">
+<x-import component-from-global-scope="Pidols.EmptyState" kind="done" title="Salamat! We got your application." description="Your reference is FR-2612-0418. Watch for a call or text from a Pidol's franchise consultant."></x-import>
+</sc-if>
+<sc-if value="{{notSent}}" hint-placeholder-val="{{ true }}">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px;">
+<x-import component-from-global-scope="Pidols.TextField" label="Full name" required="{{yes}}" placeholder="Juan dela Cruz"></x-import>
+<x-import component-from-global-scope="Pidols.TextField" label="Mobile number" required="{{yes}}" placeholder="+63 917 123 4567" input-mode="tel"></x-import>
+<x-import component-from-global-scope="Pidols.TextField" label="Email" placeholder="you@email.com"></x-import>
+<x-import component-from-global-scope="Pidols.Select" label="Package" value="{{pkg}}" on-change="{{setPkg}}" options="{{pkgOptions}}"></x-import>
+<x-import component-from-global-scope="Pidols.TextField" label="City or municipality" required="{{yes}}" placeholder="e.g. Lipa, Batangas"></x-import>
+<x-import component-from-global-scope="Pidols.Select" label="Do you have a location?" default-value="looking" options="{{siteOptions}}"></x-import>
+</div>
+<div style="margin-top: 24px; display: flex; flex-direction: column; gap: 20px;">
+<x-import component-from-global-scope="Pidols.Checkbox" label="Pidol's may contact me about franchising. I've read the privacy notice." default-checked="{{yes}}"></x-import>
+<div><x-import component-from-global-scope="Pidols.Button" size="lg" on-click="{{send}}">Send application</x-import></div>
+</div>
+</sc-if>
+</div>
+</div>
+</section>
+
+<section id="faq" aria-labelledby="faq-h" style="background: var(--flour); padding: 120px 0;">
+<div class="wrap two" style="display: grid; grid-template-columns: minmax(0,4fr) minmax(0,8fr); gap: 64px; align-items: start;">
+<h2 id="faq-h" class="disp big ph-in-view ph-in-view--clip" style="font-size: 80px;">Questions we hear a lot</h2>
+<div style="border-bottom: 1.5px solid rgba(36,18,12,.2);">
+<sc-for list="{{faqs}}" as="f" hint-placeholder-count="5">
+<div>
+<button type="button" class="faq" aria-expanded="{{f.open}}" onClick="{{f.toggle}}"><span>{{f.q}}</span><span class="pm" aria-hidden="true">+</span></button>
+<sc-if value="{{f.open}}" hint-placeholder-val="{{ false }}"><p class="faq-a" style="margin: 0; padding: 0 64px 28px 0; font-size: 18px; line-height: 1.6; color: var(--crust);">{{f.a}}</p></sc-if>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<footer style="background: var(--oven); color: var(--flour-mute); padding: 56px 0;">
+<div class="wrap" style="display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap;">
+<x-import component-from-global-scope="Pidols.Logo" variant="badge" size="{{footerLogo}}" src="/_blob/7038de57d2dc51d2de8031b881f4c1b1" href="Main.dc.html" alt="Pidol's Bakeshop home"></x-import>
+<p style="margin: 0; font-size: 13px; max-width: 640px;">© 2026 Pidol's Bakeshop. Package prices and inclusions follow the signed Franchise Agreement.</p>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5535}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { pkg: 'store', sent: false, open: 0 }; }
+  renderVals() {
+    const P = {
+      counter: { kind: 'Promo package', name: 'Counter', short: '₱299K', price: '₱299,000', area: '15 to 20 sqm', best: 'Malls, terminals and markets', blurb: 'A compact counter that sells Pidol’s breads supplied by a nearby depot [CONFIRM]. The lightest way to start.',
+        items: ['Lighted outdoor signage', 'Counter table with glass', 'Menu board', 'Shelves with baskets', 'POS with printer', 'Microwave, thermos, ice shaver, utensils, ice box', 'Pull-up banner', 'Apron and Pidol’s uniform'] },
+      store: { kind: 'Store type bakeshop', name: 'Store', short: '₱500K', price: '₱500,000', area: '15 to 20 sqm', best: 'Neighbourhood streets and town centres', blurb: 'A full storefront with its own oven, so you bake on site and sell hot pandesal every morning.',
+        items: ['Lighted outdoor signage with ACP backboard', 'Counter table with glass', 'Menu board with light', 'Pull-up banner and outdoor roll-up banner', 'Pidol’s uniform and apron', 'Tablet and POS printer', 'Shelves with basket trays', '3 mini bakery shelves', 'Airpot, oven, ice box, ice crusher', 'Wall tarp design', '5-year franchise contract'] },
+      depot: { kind: 'Full store set-up', name: 'Depot', short: '₱2.5M', price: '₱2,500,000', area: '100 to 120 sqm', best: 'One municipality, with exclusive rights', blurb: 'The municipality depot bakes for the counters and stores around it, and holds the exclusive franchise for its area.',
+        items: ['Use of the Pidol’s Bakeshop name and trademark', 'Store design and perspective layout', 'Set-up of 1 full Pidol’s Municipality Depot', 'Space evaluation and approval', 'Business operation system', 'Baking equipment and utensils', 'Operations, marketing and technical support, staff training', 'Mini bakery shelves', 'Product research and development', 'Store opening assistance'] }
+    };
+    const faqs = [
+      { q: 'Do I need baking experience?', a: 'No. Every package includes training for you and your crew before you open. [CONFIRM training length]' },
+      { q: 'How long until I can open?', a: 'Usually [N] weeks from the signed agreement to grand opening, depending on your site and permits. [CONFIRM]' },
+      { q: 'Are there royalties or monthly fees?', a: 'Royalty and marketing-fund terms are set in the Franchise Agreement. [CONFIRM rates]' },
+      { q: 'Can OFWs or their families franchise?', a: 'Yes. A family member can run the store while you follow sales and royalties in the Pidol’s partner app. [CONFIRM]' },
+      { q: 'How long is the franchise contract?', a: 'The Store package comes with a 5-year contract. Counter and Depot terms: [CONFIRM].' }
+    ].map((f, i) => ({ ...f, open: this.state.open === i, toggle: () => this.setState({ open: this.state.open === i ? -1 : i }) }));
+    const pkgs = ['counter', 'store', 'depot'].map((id) => ({ ...P[id], on: this.state.pkg === id, pick: () => this.setState({ pkg: id }) }));
+    return {
+      footerLogo: 96,
+      pkgs, thumbClass: 'pkthumb at-' + ['counter', 'store', 'depot'].indexOf(this.state.pkg), is: { counter: this.state.pkg === 'counter', store: this.state.pkg === 'store', depot: this.state.pkg === 'depot' }, applyText: 'Apply for the ' + P[this.state.pkg].name, pkg: this.state.pkg, p: P[this.state.pkg], setPkg: (v) => this.setState({ pkg: v }),
+      pkgOptions: [{ value: 'counter', label: 'Counter, ₱299K' }, { value: 'store', label: 'Store, ₱500K' }, { value: 'depot', label: 'Depot, ₱2.5M' }],
+      siteOptions: [{ value: 'own', label: 'Yes, I own the space' }, { value: 'lease', label: 'Yes, I lease the space' }, { value: 'looking', label: 'Not yet, still looking' }],
+      faqs, sent: this.state.sent, notSent: !this.state.sent, send: () => this.setState({ sent: true }), yes: true
+    };
+  }
+}
+</script>
+</body>
+</html>

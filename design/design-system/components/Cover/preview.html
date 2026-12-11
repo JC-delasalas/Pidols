@@ -1,0 +1,39 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pidol's HQ</title>
+<style>
+  html, body { margin: 0; height: 100%; }
+  body { background: var(--surface-oven); color: var(--on-surface-oven); font-family: var(--font-sans); overflow: hidden; }
+  .cover { position: relative; height: 288px; overflow: hidden; }
+  /* the butter sun the mascot stands in front of, cropped by the card's bottom edge */
+  .sun { position: absolute; right: 70px; bottom: -190px; width: 430px; height: 430px; border-radius: 50%; background: var(--surface-butter); }
+  .ring { position: absolute; right: 30px; bottom: -230px; width: 510px; height: 510px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px rgba(240,176,79,.35); }
+  .mascot { position: absolute; right: 95px; bottom: 0; height: 282px; width: auto; display: block; }
+  .words { position: absolute; left: var(--space-6); bottom: var(--space-6); max-width: 470px; }
+  .name { margin: 0; font-family: var(--font-display); font-variation-settings: "SOFT" 100; font-size: 96px; line-height: .9; font-weight: 900; letter-spacing: -0.035em; color: var(--on-surface-oven); }
+  .tag { margin: 14px 0 0 4px; font-size: 15px; line-height: 22px; color: var(--on-surface-oven-muted); }
+  @media (prefers-reduced-motion: no-preference) {
+    .name { animation: rise 900ms cubic-bezier(.2,.7,.1,1) both; }
+    .sun { animation: sun 1100ms cubic-bezier(.2,.7,.1,1) both; }
+    .mascot { animation: up 900ms 160ms cubic-bezier(.2,.7,.1,1) both; }
+  }
+  @keyframes rise { from { transform: translateY(40px); opacity: 0; } }
+  @keyframes up { from { transform: translateY(60px); opacity: 0; } }
+  @keyframes sun { from { transform: scale(.85); opacity: 0; } }
+</style>
+</head>
+<body>
+<div class="cover">
+  <div class="ring" aria-hidden="true"></div>
+  <div class="sun" aria-hidden="true"></div>
+  <img class="mascot" src="/_blob/58540867a253b1b1e92a9b9c707acf1d" alt="The Pidol's Bakeshop mascot, a chef in an orange hat and jacket making an OK sign">
+  <div class="words">
+    <h1 class="name">Pidol's<br>HQ</h1>
+    <p class="tag">One system for the website, the Bread Club and every branch. Mainit pa, every morning.</p>
+  </div>
+</div>
+</body>
+</html>

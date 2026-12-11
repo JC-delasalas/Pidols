@@ -1,0 +1,14 @@
+/* Scoped from the Pidols design canvas: PartnerPortal */
+
+.pg-partnerportal{margin:0;background:#fbf5ee}
+.pg-partnerportal .hq{--oven:#24120c;--butter:#f0b04f;--crust:#46281e;--flour:#fbf5ee;--flour-mute:#dccbbd;--red:#cd080d;--ube:#5e33a2;--bg:#fbf5ee;font-family:var(--font-sans);color:var(--oven);-webkit-font-smoothing:antialiased}
+.pg-partnerportal .hq *{box-sizing:border-box}
+.pg-partnerportal .disp{font-family:var(--font-display);font-variation-settings:"SOFT" 100;font-weight:900;letter-spacing:-0.03em;line-height:.98;margin:0}
+.pg-partnerportal .serif{font-family:var(--font-display);font-variation-settings:"SOFT" 100;letter-spacing:-0.015em}
+.pg-partnerportal .num{font-variant-numeric:tabular-nums lining-nums}
+.pg-partnerportal .bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px}
+.pg-partnerportal .tile{background:#fff;border-radius:26px;padding:24px;min-width:0}
+.pg-partnerportal .funnel{display:flex;flex-direction:column;gap:12px;margin:0;padding:0;list-style:none}
+.pg-partnerportal .funnel li{display:grid;grid-template-columns:118px 1fr 34px;align-items:center;gap:10px;font-size:14px}
+.pg-partnerportal .funnel .bar{height:12px;border-radius:0 4px 4px 0;background:#fff}
+.pg-partnerportal .lnk{color:inherit;font-weight:700;font-size:14px;text-decoration:none;border-bottom:2px solid currentColor;padding-bottom:1px}

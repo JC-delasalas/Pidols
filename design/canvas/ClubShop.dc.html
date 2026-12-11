@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Premium Bread Club · Shop and pre-order</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/pidols/assets/Developer/pidols-hq.tokens.css">
+<link rel="stylesheet" href="ds/pidols/components/bundle.css">
+<script src="ds/pidols/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:#fbf5ee}
+.app{--oven:#24120c;--butter:#f0b04f;--crust:#46281e;--flour:#fbf5ee;--flour-mute:#dccbbd;--red:#cd080d;--red-ink:#a9090b;--ube:#5e33a2;--bg:#fbf5ee;font-family:var(--font-sans);color:var(--oven);-webkit-font-smoothing:antialiased}
+.app *{box-sizing:border-box}
+.disp{font-family:var(--font-display);font-variation-settings:"SOFT" 100;font-weight:900;letter-spacing:-0.03em;line-height:.98;margin:0}
+.serif{font-family:var(--font-display);font-variation-settings:"SOFT" 100;letter-spacing:-0.015em}
+.num{font-variant-numeric:tabular-nums lining-nums}
+.slot{flex:none;height:46px;padding:0 16px;border-radius:999px;border:1.5px solid rgba(36,18,12,.3);background:#fff;font:inherit;font-weight:700;font-size:14px;color:var(--oven);cursor:pointer;white-space:nowrap;transition:background-color 140ms,color 140ms,border-color 140ms}
+.slot[aria-pressed="true"]{background:var(--oven);border-color:var(--oven);color:var(--butter)}
+.slot:disabled{color:#9a8579;border-style:dashed;background:transparent;cursor:not-allowed;text-decoration:line-through}
+.slot:focus-visible,.cta:focus-visible{outline:3px solid #f8b02c;outline-offset:3px}
+.row{display:flex;gap:14px;align-items:center;background:#fff;border-radius:22px;padding:10px 14px 10px 10px}
+.row img{width:84px;height:84px;flex:none;border-radius:16px;object-fit:cover}
+.row .nm{font-family:var(--font-display);font-variation-settings:"SOFT" 100;font-weight:800;font-size:18px;line-height:1.15;letter-spacing:-.01em}
+.row .pr{font-size:14px;color:var(--crust);margin:3px 0 8px}
+.cta{display:flex;align-items:center;justify-content:center;height:54px;border-radius:999px;background:var(--red);color:#fff;font-weight:700;text-decoration:none}
+/* motion: content cascades in under a tab bar that stays put (view transition) */
+.app .ph-shell__mmain>*{animation:ph-fade-up 620ms cubic-bezier(.2,.7,.1,1) both}
+.app .ph-shell__mmain>:nth-child(2){animation-delay:60ms}.app .ph-shell__mmain>:nth-child(3){animation-delay:120ms}.app .ph-shell__mmain>:nth-child(4){animation-delay:180ms}.app .ph-shell__mmain>:nth-child(5){animation-delay:240ms}.app .ph-shell__mmain>:nth-child(n+6){animation-delay:300ms}
+.lift{transition:transform 320ms cubic-bezier(.2,.7,.1,1),box-shadow 320ms cubic-bezier(.2,.7,.1,1)}
+.lift:hover{transform:translateY(-3px)}.lift:active{transform:scale(.985)}
+.lift img{transition:transform 900ms cubic-bezier(.2,.7,.1,1)}.lift:hover img{transform:scale(1.04)}
+@media (prefers-reduced-motion:reduce){.app .ph-shell__mmain>*{animation:none}.lift,.lift img{transition:none}.lift:hover,.lift:hover img{transform:none}}
+</style>
+</helmet>
+<div class="app" style="width: 390px; height: 844px; overflow-y: auto; background: var(--flour);">
+<x-import component-from-global-scope="Pidols.AppShell" tone="brand" variant="mobile" logo-src="/_blob/79134c81b99ee234e8067c93321a5882" title="Order bread" subtitle="Reserve a fresh batch" nav="{{nav}}" active="shop">
+<h1 class="disp" style="font-size: 38px; padding-top: 6px;">What's your bake, Maria?</h1>
+<x-import component-from-global-scope="Pidols.SegmentedControl" tone="brand" size="touch" label="How you get it" value="{{mode}}" on-change="{{setMode}}" options="{{modeOptions}}"></x-import>
+<x-import component-from-global-scope="Pidols.Select" size="touch" label="{{branchLabel}}" default-value="stb" options="{{branchOptions}}"></x-import>
+
+<section aria-labelledby="slot-h" style="display: flex; flex-direction: column; gap: 10px;">
+<h2 id="slot-h" class="serif" style="margin: 0; font-size: 22px; font-weight: 800;">Tomorrow, Sat 12 Dec</h2>
+<div role="group" aria-label="Pickup time" style="display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin-right: -18px; padding-right: 18px;">
+<sc-for list="{{slots}}" as="s" hint-placeholder-count="6">
+<button type="button" class="slot" aria-pressed="{{s.on}}" disabled="{{s.full}}" onClick="{{s.pick}}">{{s.t}}</button>
+</sc-for>
+</div>
+<p style="margin: 0; font-size: 13px; color: var(--crust);">5:30 AM is full. Your batch comes out of the oven just before your time.</p>
+</section>
+
+<section aria-labelledby="pr-h" style="display: flex; flex-direction: column; gap: 10px;">
+<h2 id="pr-h" class="serif" style="margin: 0; font-size: 22px; font-weight: 800;">Breads</h2>
+<div class="row" style="background: var(--ube); color: #fff;">
+<img src="/_blob/4a9c291d69fa827d77ad5e5340a28038" alt="">
+<div style="flex: 1; min-width: 0;"><div class="nm">Ube Cheese Ensaymada</div><div class="pr" style="color: #e6dcf7;">[PRICE], Club only</div><x-import component-from-global-scope="Pidols.QuantityStepper" label="Ube Cheese Ensaymada" label-hidden="{{yes}}" value="{{q.ube}}" on-change="{{set.ube}}" unit="" max="{{ten}}"></x-import></div>
+</div>
+<div class="row">
+<img src="/_blob/facc13056c8c96f112f85fc3232367c0" alt="">
+<div style="flex: 1; min-width: 0;"><div class="nm">Pandesal, 25 pcs</div><div class="pr num">₱25.00</div><x-import component-from-global-scope="Pidols.QuantityStepper" label="Pandesal" label-hidden="{{yes}}" value="{{q.pandesal}}" on-change="{{set.pandesal}}" unit="" max="{{ten}}"></x-import></div>
+</div>
+<div class="row">
+<img src="/_blob/8ad3eacdef10bc903e3308939c88881a" alt="">
+<div style="flex: 1; min-width: 0;"><div class="nm">Spanish Bread, 4 pcs</div><div class="pr num">₱58.50</div><x-import component-from-global-scope="Pidols.QuantityStepper" label="Spanish Bread" label-hidden="{{yes}}" value="{{q.spanish}}" on-change="{{set.spanish}}" unit="" max="{{ten}}"></x-import></div>
+</div>
+<div class="row">
+<img src="/_blob/840fda899ffd47a1e1c8919ecd43a9e8" alt="">
+<div style="flex: 1; min-width: 0;"><div class="nm">Double Cheese Bread, 3 pcs</div><div class="pr num">₱45.50</div><x-import component-from-global-scope="Pidols.QuantityStepper" label="Double Cheese Bread" label-hidden="{{yes}}" value="{{q.cheese}}" on-change="{{set.cheese}}" unit="" max="{{ten}}"></x-import></div>
+</div>
+<div class="row">
+<img src="/_blob/2e0c940fdd4438c8f3738768a3a94349" alt="">
+<div style="flex: 1; min-width: 0;"><div class="nm">Ensaymada, big</div><div class="pr num">₱49.50</div><x-import component-from-global-scope="Pidols.QuantityStepper" label="Ensaymada" label-hidden="{{yes}}" value="{{q.ens}}" on-change="{{set.ens}}" unit="" max="{{ten}}"></x-import></div>
+</div>
+<div class="row">
+<img src="/_blob/ccf605ff9845e1b0baca77168f7a16d8" alt="">
+<div style="flex: 1; min-width: 0;"><div class="nm">Mamon</div><div class="pr num">₱45.50</div><x-import component-from-global-scope="Pidols.QuantityStepper" label="Mamon" label-hidden="{{yes}}" value="{{q.mamon}}" on-change="{{set.mamon}}" unit="" max="{{ten}}"></x-import></div>
+</div>
+</section>
+
+<div style="position: sticky; bottom: 84px; display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 24px; background: var(--oven); color: var(--flour); box-shadow: 0 14px 30px -12px rgba(36,18,12,.6);">
+<div style="display: flex; justify-content: space-between; font-size: 15px;"><span>{{count}} items, {{slotText}}</span><b class="num" style="color: var(--butter);">{{total}}</b></div>
+<a class="cta" href="ClubCheckout.dc.html">{{ctaText}}</a>
+</div>
+</x-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { mode: 'pickup', slot: '7:00 AM', q: { ube: 0, pandesal: 2, spanish: 1, cheese: 0, ens: 4, mamon: 0 } }; }
+  renderVals() {
+    const price = { ube: 0, pandesal: 25, spanish: 58.5, cheese: 45.5, ens: 49.5, mamon: 45.5 };
+    const q = this.state.q, keys = Object.keys(price);
+    const peso = (v) => '₱' + v.toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const set = {}; keys.forEach((k) => { set[k] = (v) => this.setState({ q: { ...this.state.q, [k]: v } }); });
+    const sum = keys.reduce((a, k) => a + price[k] * q[k], 0), n = keys.reduce((a, k) => a + q[k], 0);
+    const pick = this.state.mode === 'pickup';
+    const slots = ['5:30 AM', '6:00 AM', '6:30 AM', '7:00 AM', '7:30 AM', '8:00 AM'].map((t, i) => ({ t, full: i === 0, on: this.state.slot === t, pick: () => this.setState({ slot: t }) }));
+    return {
+      nav: [{ id: 'home', label: 'Home', icon: 'layout-dashboard' }, { id: 'shop', label: 'Order', icon: 'croissant' }, { id: 'orders', label: 'Orders', icon: 'receipt', badge: 1 }, { id: 'plan', label: 'Plan', icon: 'package' }, { id: 'me', label: 'Account', icon: 'user' }],
+      mode: this.state.mode, setMode: (v) => this.setState({ mode: v }),
+      modeOptions: [{ value: 'pickup', label: 'Pick up', icon: 'store' }, { value: 'delivery', label: 'Delivery', icon: 'truck' }],
+      branchLabel: pick ? 'Pick up at' : 'Deliver from',
+      branchOptions: [{ value: 'stb', label: 'Pidol’s Sto. Tomas, Batangas' }, { value: 'ang', label: 'Pidol’s Angeles, Pampanga' }, { value: 'dvo', label: 'Pidol’s Davao' }],
+      slots, q, set, count: n, slotText: this.state.slot, total: q.ube ? peso(sum) + ' + exclusive' : peso(sum),
+      ctaText: (pick ? 'Reserve for ' : 'Deliver at ') + this.state.slot, yes: true, ten: 10
+    };
+  }
+}
+</script>
+</body>
+</html>

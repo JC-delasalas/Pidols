@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Franchise app · HQ console</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/pidols/assets/Developer/pidols-hq.tokens.css">
+<link rel="stylesheet" href="ds/pidols/components/bundle.css">
+<script src="ds/pidols/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:#fbf5ee}
+.hq{--oven:#24120c;--butter:#f0b04f;--crust:#46281e;--flour:#fbf5ee;--flour-mute:#dccbbd;--red:#cd080d;--ube:#5e33a2;--bg:#fbf5ee;font-family:var(--font-sans);color:var(--oven);-webkit-font-smoothing:antialiased}
+.hq *{box-sizing:border-box}
+.disp{font-family:var(--font-display);font-variation-settings:"SOFT" 100;font-weight:900;letter-spacing:-0.03em;line-height:.98;margin:0}
+.serif{font-family:var(--font-display);font-variation-settings:"SOFT" 100;letter-spacing:-0.015em}
+.num{font-variant-numeric:tabular-nums lining-nums}
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px}
+.tile{background:#fff;border-radius:26px;padding:24px;min-width:0}
+.funnel{display:flex;flex-direction:column;gap:12px;margin:0;padding:0;list-style:none}
+.funnel li{display:grid;grid-template-columns:118px 1fr 34px;align-items:center;gap:10px;font-size:14px}
+.funnel .bar{height:12px;border-radius:0 4px 4px 0;background:#fff}
+.lnk{color:inherit;font-weight:700;font-size:14px;text-decoration:none;border-bottom:2px solid currentColor;padding-bottom:1px}
+</style>
+</helmet>
+<div class="hq ph-motion" style="width: 100%; height: 100%; min-height: 1100px;">
+<x-import component-from-global-scope="Pidols.AppShell" tone="brand" variant="desktop" brand="Pidol's HQ" logo-src="/_blob/79134c81b99ee234e8067c93321a5882" nav="{{nav}}" active="network" user="{{user}}" sync="{{sync}}" notifications="{{three}}">
+<div style="display: flex; flex-direction: column; gap: 22px; padding: 8px 32px 40px;">
+
+<section aria-labelledby="hq-h" style="position: relative; border-radius: 30px; overflow: hidden; min-height: 230px; display: flex; align-items: flex-end; isolation: isolate; background: var(--oven);">
+<img src="/_blob/d3eb3c2f22c29e6c04ed32dd62b92f2c" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; z-index: -2;">
+<div style="position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(20,10,6,.88) 0, rgba(20,10,6,.55) 45%, rgba(20,10,6,.1) 100%);"></div>
+<div style="padding: 32px 36px; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; width: 100%; flex-wrap: wrap;">
+<div style="display: flex; flex-direction: column; gap: 10px;">
+<p style="margin: 0; font-size: 14px; font-weight: 700; color: var(--butter);">Franchisor HQ, December so far</p>
+<h1 id="hq-h" class="disp" style="font-size: 64px; color: var(--flour);">Good morning, Jun.</h1>
+<p style="margin: 0; font-size: 16px; color: #efe4da;">{{bannerLine}} Figures are sample data.</p>
+</div>
+</div>
+</section>
+
+<x-import component-from-global-scope="Pidols.SegmentedControl" tone="brand" label="Region" value="{{region}}" on-change="{{setRegion}}" options="{{regionOptions}}"></x-import>
+
+<div class="bento">
+<div style="grid-column: span 3;"><x-import component-from-global-scope="Pidols.KpiTile" label="Net sales, MTD" value="{{salesText}}" delta="{{d1}}"></x-import></div>
+<div style="grid-column: span 3;"><x-import component-from-global-scope="Pidols.KpiTile" label="Sell-through" value="{{stText}}" delta="{{d2}}" delta-format="{{ptsFmt}}"></x-import></div>
+<div style="grid-column: span 3;"><x-import component-from-global-scope="Pidols.KpiTile" label="Wastage" value="{{wText}}" delta="{{d3}}" good-when="down" delta-format="{{ptsFmt}}"></x-import></div>
+<div style="grid-column: span 3;"><x-import component-from-global-scope="Pidols.KpiTile" label="Bread Club members" value="2,184" delta="{{d4}}" delta-label="vs last month"></x-import></div>
+
+<div class="tile" style="grid-column: span 7;">
+<x-import component-from-global-scope="Pidols.LineChart" title="Network net sales by month" subtitle="₱ millions" labels="{{months}}" series="{{series}}" y-format="{{mFmt}}" height="{{h}}"></x-import>
+</div>
+<div class="tile" style="grid-column: span 5;">
+<x-import component-from-global-scope="Pidols.BarChart" title="Top branches, MTD" subtitle="Net sales" data="{{top}}" value-format="{{pesoK}}" max-rows="{{six}}"></x-import>
+</div>
+
+<section class="tile" style="grid-column: span 4; display: flex; flex-direction: column; gap: 16px; background: var(--red); color: #fff;" aria-labelledby="fp-h">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 6px 16px; flex-wrap: wrap;"><h2 id="fp-h" class="serif" style="margin: 0; font-size: 26px; font-weight: 800; white-space: nowrap;">Franchise pipeline</h2><a class="lnk" href="Franchise.dc.html" style="white-space: nowrap;">Website form</a></div>
+<ol class="funnel">
+<sc-for list="{{funnel}}" as="f" hint-placeholder-count="5">
+<li><span>{{f.label}}</span><span class="bar" style="width: {{f.w}};"></span><b class="num" style="text-align: right;">{{f.n}}</b></li>
+</sc-for>
+</ol>
+<p style="margin: 0; font-size: 13px; opacity: .92;">New this month: Counter 21, Store 14, Depot 3.</p>
+</section>
+<section class="tile" style="grid-column: span 4; display: flex; flex-direction: column; gap: 14px;" aria-labelledby="ap-h">
+<h2 id="ap-h" class="serif" style="margin: 0; font-size: 26px; font-weight: 800;">Waiting on you</h2>
+<x-import component-from-global-scope="Pidols.ApprovalTimeline" steps="{{steps}}"></x-import>
+<div style="display: flex; gap: 8px; flex-wrap: wrap;"><x-import component-from-global-scope="Pidols.Button" icon="circle-check">Approve site</x-import><x-import component-from-global-scope="Pidols.Button" variant="secondary">Request changes</x-import></div>
+</section>
+<section class="tile" style="grid-column: span 4; padding: 0; overflow: hidden; background: var(--ube); color: #fff; display: flex; flex-direction: column;" aria-labelledby="bc-h">
+<img src="/_blob/4a9c291d69fa827d77ad5e5340a28038" alt="" style="width: 100%; height: 150px; object-fit: cover; object-position: 50% 45%; display: block; -webkit-mask-image: linear-gradient(180deg,#000 60%,transparent 100%); mask-image: linear-gradient(180deg,#000 60%,transparent 100%);">
+<div style="padding: 0 24px 24px; display: flex; flex-direction: column; gap: 10px;">
+<p style="margin: 0; font-size: 13px; font-weight: 700; color: var(--butter);">Premium Bread Club</p>
+<h2 id="bc-h" class="serif" style="margin: 0; font-size: 26px; font-weight: 800;">Ube Cheese Ensaymada drop</h2>
+<div style="display: flex; gap: 28px;"><div><span class="disp num" style="font-size: 36px;">1,312</span><p style="margin: 2px 0 0; font-size: 13px; color: #e6dcf7;">pre-orders</p></div><div><span class="disp num" style="font-size: 36px;">94%</span><p style="margin: 2px 0 0; font-size: 13px; color: #e6dcf7;">picked up on time</p></div></div>
+<p style="margin: 0; font-size: 14px; line-height: 1.45; color: #ece3fa;">Busiest branch: Dasmariñas, 188 pre-orders. Saturday bake plans went to every branch at 5:00 PM.</p>
+</div>
+</section>
+
+<div class="tile" style="grid-column: span 12; padding: 10px;">
+<x-import component-from-global-scope="Pidols.DataTable" caption="Branches" columns="{{cols}}" rows="{{rows}}" selectable="{{no}}" height="{{th}}"></x-import>
+</div>
+</div>
+</div>
+</x-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1580}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { region: 'all' }; }
+  renderVals() {
+    const P = window.Pidols, S = P.sample, f = P.format;
+    const rg = this.state.region;
+    const br = S.branches.filter((b) => rg === 'all' || b.region === rg);
+    const open = br.filter((b) => b.status === 'open');
+    const sales = br.reduce((a, b) => a + b.sales, 0);
+    const avg = (k) => open.length ? open.reduce((a, b) => a + b[k], 0) / open.length : 0;
+    const max = 38;
+    const funnel = [['Inquiries', 38], ['Discovery call', 22], ['Site approval', 9], ['Agreement', 5], ['Opening', 2]].map(([label, n]) => ({ label, n, w: Math.round((n / max) * 100) + '%' }));
+    const openN = br.filter((b) => b.status === 'open').length, pre = br.filter((b) => b.status === 'pre-opening').length;
+    return {
+      bannerLine: openN + ' branches baking today, ' + pre + ' getting ready to open.',
+      nav: [
+        { label: 'Network', items: [{ id: 'network', label: 'Overview', icon: 'layout-dashboard' }, { id: 'branches', label: 'Branches', icon: 'store' }, { id: 'map', label: 'Map', icon: 'map-pin' }] },
+        { label: 'Franchise', items: [{ id: 'pipeline', label: 'Pipeline', icon: 'users', badge: 9 }, { id: 'royalty', label: 'Royalties', icon: 'hand-coins' }, { id: 'qa', label: 'Store visits & QA', icon: 'clipboard-check' }] },
+        { label: 'Bread Club', items: [{ id: 'club', label: 'Members & plans', icon: 'package' }, { id: 'drops', label: 'Exclusive drops', icon: 'croissant' }] },
+        { label: 'Supply', items: [{ id: 'orders', label: 'Commissary orders', icon: 'truck' }, { id: 'audit', label: 'Audit log', icon: 'history' }] }
+      ],
+      user: { name: 'Jun Villanueva', role: 'Franchise Manager' }, sync: { state: 'online' }, three: 3,
+      region: rg, setRegion: (v) => this.setState({ region: v }),
+      regionOptions: [{ value: 'all', label: 'All regions' }].concat(S.regions.map((r) => ({ value: r, label: r }))),
+      salesText: '₱' + (sales / 1e6).toFixed(1) + 'M', stText: f.pct(avg('sellThrough')), wText: f.pct(avg('wastage')),
+      d1: 0.064, d2: 0.012, d3: -0.004, d4: 0.118, ptsFmt: (v) => f.pts(v),
+      months: S.monthlyNetSales.labels,
+      series: [{ id: 'ty', name: '2026', data: S.monthlyNetSales.thisYear }, { id: 'ly', name: '2025', data: S.monthlyNetSales.lastYear, role: 'comparison' }],
+      mFmt: (v) => v == null ? '—' : '₱' + v.toFixed(1) + 'M', h: 240,
+      top: open.map((b) => ({ label: b.name, value: b.sales })), pesoK: (v) => '₱' + Math.round(v / 1000).toLocaleString('en-PH') + 'K', six: 6,
+      funnel,
+      steps: [
+        { label: 'Inquiry · Store package', actor: 'R. Aquino', time: 'Imus, Cavite', status: 'done' },
+        { label: 'Discovery call', time: '4 Dec', status: 'done' },
+        { label: 'Site approval', actor: 'You', sla: 'waiting 2 days', status: 'current' },
+        { label: 'Agreement', status: 'pending' }
+      ],
+      cols: [
+        { key: 'name', header: 'Branch', width: 240, sortable: true, pin: 'left' },
+        { key: 'franchisee', header: 'Franchisee', width: 240 },
+        { key: 'type', header: 'Type', width: 110 },
+        { key: 'status', header: 'Status', type: 'status', width: 140 },
+        { key: 'sales', header: 'Net sales MTD', type: 'money', width: 150, sortable: true },
+        { key: 'sellThrough', header: 'Sell-through', type: 'pct', width: 130, sortable: true },
+        { key: 'wastage', header: 'Wastage', type: 'pct', width: 110, sortable: true },
+        { key: 'audit', header: 'QA score', type: 'pct', width: 110, sortable: true }
+      ],
+      rows: br, no: false, th: 360
+    };
+  }
+}
+</script>
+</body>
+</html>
