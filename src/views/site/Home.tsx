@@ -14,6 +14,9 @@ import '../../styles/pages/main.css';
 import '../../styles/pages/scrolly.css';
 import '../../styles/pages/continuity.css';
 
+/** Header "Become a franchisee" button. Set to true to bring it back. */
+const SHOW_FRANCHISE_CTA = false;
+
 /** A price that counts up once as it scrolls into view. Screen readers get the final price only. */
 function Price({ value }: { value: number }) {
   const ref = useRef<HTMLSpanElement>(null);
@@ -113,7 +116,8 @@ export default function Home() {
             <div style={{display: 'flex', gap: 20, alignItems: 'center'}}>
               <MobileMenu signedIn={!!session} home={session ? homeFor(session.user.role) : '/signin'} />
               {session ? <a className="navl signin" href={homeFor(session.user.role)}>Open my app</a> : <a className="navl signin" href="/signin">Sign in</a>}
-              <a className="btn btn-red navcta ph-sheen" href="/franchise" style={{height: 48, padding: '0 22px', fontSize: 15}}>Become a franchisee</a>
+              {/* Hidden for now at JC’s request (2026-12-11); the franchise page stays reachable from the menu and footer. */}
+              {SHOW_FRANCHISE_CTA && <a className="btn btn-red navcta ph-sheen" href="/franchise" style={{height: 48, padding: '0 22px', fontSize: 15}}>Become a franchisee</a>}
             </div>
           </nav>
           <div className="wrap" style={{display: 'flex', justifyContent: 'flex-end'}}>

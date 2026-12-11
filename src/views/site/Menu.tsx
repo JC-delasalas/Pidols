@@ -10,6 +10,9 @@ import { useTitle } from '../../hooks/useTitle';
 import { homeFor } from '../../services';
 import '../../styles/pages/menu.css';
 
+/** Header "Become a franchisee" button. Set to true to bring it back. */
+const SHOW_FRANCHISE_CTA = false;
+
 const BADGE = '/img/logo/mascot-badge-320.webp';
 
 type Item = { name: string; detail: string; price: string; v?: string };
@@ -177,7 +180,8 @@ export default function Menu() {
             <div className="navend">
               <SiteMenu signedIn={!!session} home={home} />
               <a className="navl dark signin" href={home}>{session ? 'Open my app' : 'Sign in'}</a>
-              <a className="btn btn-red navcta ph-sheen" href="/franchise">Become a franchisee</a>
+              {/* Hidden for now at JC’s request (2026-12-11); the franchise page stays reachable from the menu and footer. */}
+              {SHOW_FRANCHISE_CTA && <a className="btn btn-red navcta ph-sheen" href="/franchise">Become a franchisee</a>}
             </div>
           </nav>
           <Photo className="mhero-img" name="bakery-spread" eager sizes="100vw" alt="A spread of Pidol's breads on kraft paper: pandesal, ensaymada, pianono, egg pie, brownies and cinnamon rolls" />
