@@ -1,0 +1,210 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-11T03:00:00Z"
+ },
+ "title": "Pidol's website and apps",
+ "launch": {
+  "view": "canvas",
+  "page": "website"
+ },
+ "pages": [
+  {
+   "id": "website",
+   "name": "Website"
+  },
+  {
+   "id": "club",
+   "name": "Customer app · Premium Bread Club"
+  },
+  {
+   "id": "partner",
+   "name": "Franchise app"
+  }
+ ],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 9074,
+   "title": "Home",
+   "page": "website",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Menu.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 8661,
+   "title": "Full menu",
+   "page": "website",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Franchise.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 1440,
+   "h": 5535,
+   "title": "Become a franchisee",
+   "page": "website",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "SignIn.dc.html": {
+   "x": 4560,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Sign in",
+   "page": "website",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "ClubHome.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Club · Home",
+   "page": "club",
+   "is_interactive": true
+  },
+  "ClubShop.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Club · Shop and pre-order",
+   "page": "club",
+   "is_interactive": true
+  },
+  "ClubPlans.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Club · Subscription plans",
+   "page": "club",
+   "is_interactive": true
+  },
+  "PartnerToday.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Partner app · Today",
+   "page": "partner",
+   "is_interactive": true
+  },
+  "PartnerOrders.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Partner app · Club pre-orders",
+   "page": "partner",
+   "is_interactive": true
+  },
+  "PartnerPortal.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 1440,
+   "h": 1580,
+   "title": "Franchisor HQ console · Network",
+   "page": "partner",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "ClubCheckout.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Club · Checkout and payment",
+   "page": "club",
+   "is_interactive": true
+  },
+  "ClubTrack.dc.html": {
+   "x": 1880,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Club · Order tracking",
+   "page": "club",
+   "is_interactive": true
+  },
+  "ClubAccount.dc.html": {
+   "x": 2350,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Club · Account",
+   "page": "club",
+   "is_interactive": true
+  },
+  "PartnerProduction.dc.html": {
+   "x": 2460,
+   "y": 0,
+   "w": 1194,
+   "h": 834,
+   "title": "Branch tablet · Production",
+   "page": "partner",
+   "is_interactive": true
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Menu.dc.html",
+  "Franchise.dc.html",
+  "SignIn.dc.html",
+  "ClubHome.dc.html",
+  "ClubShop.dc.html",
+  "ClubPlans.dc.html",
+  "ClubCheckout.dc.html",
+  "ClubTrack.dc.html",
+  "ClubAccount.dc.html",
+  "PartnerToday.dc.html",
+  "PartnerOrders.dc.html",
+  "PartnerProduction.dc.html",
+  "PartnerPortal.dc.html"
+ ],
+ "notes": {
+  "t_web": {
+   "x": 0,
+   "y": -300,
+   "text": "Pidol's Bakeshop · public website",
+   "kind": "title1",
+   "maxW": 6000,
+   "page": "website"
+  },
+  "t_club": {
+   "x": 0,
+   "y": -300,
+   "text": "Premium Bread Club · customer app",
+   "kind": "title1",
+   "maxW": 2740,
+   "page": "club"
+  },
+  "t_partner": {
+   "x": 0,
+   "y": -300,
+   "text": "Franchise app · franchisees and HQ",
+   "kind": "title1",
+   "maxW": 3654,
+   "page": "partner"
+  }
+ },
+ "designSystems": [
+  {
+   "title": "Pidol's HQ",
+   "namespace": "pidols",
+   "artifact": "https://claude.ai/code/artifact/4c7b2fd9-6742-4e9c-96df-258f8b67045d",
+   "version": "1796982015-e334",
+   "copiedAt": "2026-12-11T09:40:30Z"
+  }
+ ]
+}

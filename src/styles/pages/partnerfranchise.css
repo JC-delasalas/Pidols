@@ -1,0 +1,30 @@
+/* Partner app · franchise screens (supplies, stock count, compliance, library). Scoped under .pf */
+.pf-hero { background: var(--oven); color: var(--flour); border-radius: 28px; padding: 22px; display: flex; flex-direction: column; gap: 12px; }
+.pf-hero p { margin: 0; color: var(--flour-mute); font-size: 15px; }
+.pf-h2 { margin: 0; font-size: 20px; font-weight: 800; }
+.pf-h3 { margin: 0; font-size: 16px; font-weight: 800; }
+.pf-sub { margin: 0; font-size: 13px; color: var(--crust); }
+.pf-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.pf-row--between { justify-content: space-between; }
+.pf-item { display: flex; flex-direction: column; gap: 8px; padding: 12px 0; border-top: 1px solid rgba(36,18,12,.1); }
+.pf-item:first-child { border-top: 0; }
+.pf-item__name { font-weight: 700; }
+.pf-list { list-style: none; margin: 0; padding: 0; }
+.pf-stat { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 8px; margin: 0; }
+.pf-stat > div { background: #fbf5ee; border-radius: 16px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; }
+.pf-stat dt { font-size: 13px; color: var(--crust); font-weight: 600; order: 2; }
+.pf-stat dd { margin: 0; font-family: var(--font-display); font-weight: 900; font-size: 26px; font-variant-numeric: tabular-nums; order: 1; }
+.pf-summary { border: 2px solid #24120c; }
+.pf-total { font-family: var(--font-display); font-weight: 900; font-size: 26px; font-variant-numeric: tabular-nums; margin: 0; }
+.pf-details > summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 700; color: var(--crust); }
+.pf-details > summary:focus-visible { outline: 3px solid #f8b02c; outline-offset: 2px; border-radius: 8px; }
+.pf-lines { margin: 0; padding-left: 18px; font-size: 14px; }
+.pf-note { margin: 0; padding: 10px 12px; border-radius: 12px; background: #fff5f5; color: #8a0709; font-size: 14px; }
+.pf-note--info { background: #fbf5ee; color: var(--crust); }
+.pf-file { display: flex; flex-direction: column; gap: 6px; font-weight: 700; font-size: 14px; }
+.pf-file input { min-height: 44px; font: inherit; font-weight: 400; padding: 8px; border: 1px dashed #8a7466; border-radius: 12px; background: #fff; max-width: 100%; }
+.pf-form { display: flex; flex-direction: column; gap: 12px; }
+.pf-doc-title { color: inherit; font-weight: 800; font-size: 16px; text-decoration: underline; text-underline-offset: 3px; display: inline-flex; min-height: 44px; align-items: center; }
+.pf-back { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--flour); font-weight: 700; }
+.pf-article h2 { margin: 8px 0 0; font-size: 20px; font-weight: 800; }
+.pf-article p { margin: 0; line-height: 1.55; }

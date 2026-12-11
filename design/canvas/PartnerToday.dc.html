@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Partner app · Today</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/pidols/assets/Developer/pidols-hq.tokens.css">
+<link rel="stylesheet" href="ds/pidols/components/bundle.css">
+<script src="ds/pidols/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:#fbf5ee}
+.app{--oven:#24120c;--butter:#f0b04f;--crust:#46281e;--flour:#fbf5ee;--flour-mute:#dccbbd;--red:#cd080d;--red-ink:#a9090b;--ube:#5e33a2;--bg:#fbf5ee;font-family:var(--font-sans);color:var(--oven);-webkit-font-smoothing:antialiased}
+.app *{box-sizing:border-box}
+.disp{font-family:var(--font-display);font-variation-settings:"SOFT" 100;font-weight:900;letter-spacing:-0.03em;line-height:.98;margin:0}
+.serif{font-family:var(--font-display);font-variation-settings:"SOFT" 100;letter-spacing:-0.015em}
+.num{font-variant-numeric:tabular-nums lining-nums}
+.card{background:#fff;border-radius:24px;padding:18px;display:flex;flex-direction:column;gap:12px;text-decoration:none;color:var(--oven)}
+a.card:focus-visible{outline:3px solid #f8b02c;outline-offset:3px}
+.up{color:#9be3b1;font-weight:700}.goodd{color:#9be3b1;font-weight:700}
+/* motion: content cascades in under a tab bar that stays put (view transition) */
+.app .ph-shell__mmain>*{animation:ph-fade-up 620ms cubic-bezier(.2,.7,.1,1) both}
+.app .ph-shell__mmain>:nth-child(2){animation-delay:60ms}.app .ph-shell__mmain>:nth-child(3){animation-delay:120ms}.app .ph-shell__mmain>:nth-child(4){animation-delay:180ms}.app .ph-shell__mmain>:nth-child(5){animation-delay:240ms}.app .ph-shell__mmain>:nth-child(n+6){animation-delay:300ms}
+.lift{transition:transform 320ms cubic-bezier(.2,.7,.1,1),box-shadow 320ms cubic-bezier(.2,.7,.1,1)}
+.lift:hover{transform:translateY(-3px)}.lift:active{transform:scale(.985)}
+.lift img{transition:transform 900ms cubic-bezier(.2,.7,.1,1)}.lift:hover img{transform:scale(1.04)}
+@media (prefers-reduced-motion:reduce){.app .ph-shell__mmain>*{animation:none}.lift,.lift img{transition:none}.lift:hover,.lift:hover img{transform:none}}
+</style>
+</helmet>
+<div class="app" style="width: 390px; height: 844px; overflow-y: auto; background: var(--flour);">
+<x-import component-from-global-scope="Pidols.AppShell" tone="brand" variant="mobile" logo-src="/_blob/79134c81b99ee234e8067c93321a5882" title="Sto. Tomas" subtitle="Fri 11 Dec, morning shift" nav="{{nav}}" active="today" sync="{{sync}}">
+
+<section aria-labelledby="sales-h" style="background: var(--oven); color: var(--flour); border-radius: 28px; padding: 22px; display: flex; flex-direction: column; gap: 16px;">
+<h1 id="sales-h" style="margin: 0; font-size: 14px; font-weight: 700; color: var(--butter);">Sales so far today</h1>
+<p class="disp num" style="font-size: 56px; color: var(--flour);"><x-import component-from-global-scope="Pidols.CountUp" value="{{sales}}" format="{{pesoWhole}}"></x-import></p>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; border-top: 1px solid rgba(251,245,238,.2); padding-top: 14px; font-size: 14px;">
+<div><p style="margin: 0; color: var(--flour-mute);">vs last Friday</p><p class="num" style="margin: 2px 0 0; font-size: 18px;"><span class="up">+7.0%</span></p></div>
+<div><p style="margin: 0; color: var(--flour-mute);">Wastage</p><p class="num" style="margin: 2px 0 0; font-size: 18px; font-weight: 700;">₱198 <span class="goodd" style="font-size: 14px;">−12%</span></p></div>
+</div>
+</section>
+
+<a class="card" href="PartnerOrders.dc.html" style="background: var(--butter);">
+<div style="display: flex; justify-content: space-between; align-items: center;"><h2 class="serif" style="margin: 0; font-size: 22px; font-weight: 800;">Bread Club pre-orders</h2><span aria-hidden="true" style="font-size: 22px;">›</span></div>
+<div style="display: flex; align-items: baseline; gap: 10px;"><span class="disp num" style="font-size: 52px;"><x-import component-from-global-scope="Pidols.CountUp" value="{{toPack}}"></x-import></span><span style="font-size: 15px; font-weight: 600;">to pack for 7:00 AM</span></div>
+<p style="margin: 0; font-size: 14px; line-height: 1.45;">Includes 6 Ube Cheese Ensaymada and 3 Gold plan boxes.</p>
+</a>
+
+<section class="card" aria-labelledby="nb-h">
+<div style="display: flex; gap: 14px; align-items: center;">
+<img src="/_blob/facc13056c8c96f112f85fc3232367c0" alt="" style="width: 72px; height: 72px; flex: none; border-radius: 18px; object-fit: cover;">
+<div style="flex: 1; min-width: 0;">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;"><h2 id="nb-h" class="serif" style="margin: 0; font-size: 20px; font-weight: 800;">Next batch</h2><x-import component-from-global-scope="Pidols.StatusPill" status="proofing" size="sm"></x-import></div>
+<p style="margin: 4px 0 0; font-size: 14px; color: var(--crust);">Pandesal, 25 packs, Deck Oven 1</p>
+</div>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.45;">In the oven at 7:40 AM, ready 8:05 AM. 4 packs are already reserved by Club members.</p>
+<x-import component-from-global-scope="Pidols.Button" size="lg" icon="flame" full-width="{{yes}}">Start baking</x-import>
+<a href="PartnerProduction.dc.html" style="align-self: center; font-size: 14px; font-weight: 700; color: var(--red-ink);">See today's bake schedule</a>
+</section>
+
+<section class="card" aria-labelledby="sh-h">
+<h2 id="sh-h" class="serif" style="margin: 0; font-size: 20px; font-weight: 800;">On the shelf</h2>
+<sc-for list="{{shelf}}" as="s" hint-placeholder-count="3">
+<x-import component-from-global-scope="Pidols.FreshnessTimer" variant="bar" show-name="{{yes}}" product="{{s.name}}" baked-at="{{s.baked}}" window-mins="{{s.win}}" now="{{now}}"></x-import>
+</sc-for>
+</section>
+
+<a class="card" href="PartnerPortal.dc.html">
+<div style="display: flex; justify-content: space-between; align-items: center;"><h2 class="serif" style="margin: 0; font-size: 20px; font-weight: 800;">November royalty</h2><x-import component-from-global-scope="Pidols.StatusPill" status="due" size="sm"></x-import></div>
+<p style="margin: 0; font-size: 14px; color: var(--crust);">Statement ready. Due 15 Dec 2026, [AMOUNT].</p>
+</a>
+</x-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const T = (h, m, d = 11) => new Date(2026, 11, d, h, m);
+    return {
+      nav: [{ id: 'today', label: 'Today', icon: 'layout-dashboard' }, { id: 'bake', label: 'Production', icon: 'flame' }, { id: 'club', label: 'Club orders', icon: 'receipt', badge: 14 }, { id: 'stock', label: 'Stock', icon: 'package' }, { id: 'more', label: 'More', icon: 'menu' }],
+      sync: { state: 'offline', pending: 4 }, yes: true, now: T(6, 42), sales: 12480, toPack: 14, pesoWhole: (v) => '₱' + Math.round(v).toLocaleString('en-PH'),
+      shelf: [{ name: 'Pandesal 25 pcs', baked: T(6, 30), win: 480 }, { name: 'Ensaymada Big', baked: T(19, 10, 10), win: 720 }, { name: 'Spanish Bread 4 pcs', baked: T(14, 0, 10), win: 600 }]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Partner app · Club pre-orders</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/pidols/assets/Developer/pidols-hq.tokens.css">
+<link rel="stylesheet" href="ds/pidols/components/bundle.css">
+<script src="ds/pidols/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:#fbf5ee}
+.app{--oven:#24120c;--butter:#f0b04f;--crust:#46281e;--flour:#fbf5ee;--flour-mute:#dccbbd;--red:#cd080d;--red-ink:#a9090b;--ube:#5e33a2;--bg:#fbf5ee;font-family:var(--font-sans);color:var(--oven);-webkit-font-smoothing:antialiased}
+.app *{box-sizing:border-box}
+.disp{font-family:var(--font-display);font-variation-settings:"SOFT" 100;font-weight:900;letter-spacing:-0.03em;line-height:.98;margin:0}
+.serif{font-family:var(--font-display);font-variation-settings:"SOFT" 100;letter-spacing:-0.015em}
+.ord{display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:24px;background:#fff;transition:opacity 220ms,background-color 220ms}
+.ord[data-done="true"]{background:rgba(255,255,255,.55)}
+.ord[data-done="true"] .what{text-decoration:line-through;color:#8a7466}
+.when{font-size:12px;font-weight:800;padding:6px 11px;border-radius:999px;background:var(--butter)}
+.pack{height:44px;padding:0 18px;border-radius:999px;border:0;font:inherit;font-weight:700;font-size:14px;cursor:pointer;background:var(--red);color:#fff;transition:background-color 160ms,color 160ms}
+.pack[aria-pressed="true"]{background:var(--oven);color:var(--butter)}
+.pack:focus-visible{outline:3px solid #f8b02c;outline-offset:3px}
+/* motion: content cascades in under a tab bar that stays put (view transition) */
+.app .ph-shell__mmain>*{animation:ph-fade-up 620ms cubic-bezier(.2,.7,.1,1) both}
+.app .ph-shell__mmain>:nth-child(2){animation-delay:60ms}.app .ph-shell__mmain>:nth-child(3){animation-delay:120ms}.app .ph-shell__mmain>:nth-child(4){animation-delay:180ms}.app .ph-shell__mmain>:nth-child(5){animation-delay:240ms}.app .ph-shell__mmain>:nth-child(n+6){animation-delay:300ms}
+.lift{transition:transform 320ms cubic-bezier(.2,.7,.1,1),box-shadow 320ms cubic-bezier(.2,.7,.1,1)}
+.lift:hover{transform:translateY(-3px)}.lift:active{transform:scale(.985)}
+.lift img{transition:transform 900ms cubic-bezier(.2,.7,.1,1)}.lift:hover img{transform:scale(1.04)}
+@media (prefers-reduced-motion:reduce){.app .ph-shell__mmain>*{animation:none}.lift,.lift img{transition:none}.lift:hover,.lift:hover img{transform:none}}
+</style>
+</helmet>
+<div class="app" style="width: 390px; height: 844px; overflow-y: auto; background: var(--flour);">
+<x-import component-from-global-scope="Pidols.AppShell" tone="brand" variant="mobile" logo-src="/_blob/79134c81b99ee234e8067c93321a5882" title="Club pre-orders" subtitle="Sto. Tomas, Sat 12 Dec" nav="{{nav}}" active="club" sync="{{sync}}">
+<section aria-labelledby="pk-h" style="background: var(--butter); border-radius: 28px; padding: 20px; display: flex; flex-direction: column; gap: 12px;">
+<h1 id="pk-h" class="disp" style="font-size: 34px;">{{headline}}</h1>
+<x-import component-from-global-scope="Pidols.ProgressBar" value="{{packed}}" max="{{total}}" label="{{progressLabel}}" show-value="{{yes}}"></x-import>
+</section>
+<x-import component-from-global-scope="Pidols.SegmentedControl" tone="brand" size="touch" label="Show" value="{{view}}" on-change="{{setView}}" options="{{viewOptions}}"></x-import>
+<div style="display: flex; flex-direction: column; gap: 10px;">
+<sc-for list="{{orders}}" as="o" hint-placeholder-count="4">
+<article class="ord" data-done="{{o.done}}" aria-label="{{o.aria}}">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+<div style="display: flex; align-items: center; gap: 10px;"><x-import component-from-global-scope="Pidols.Avatar" name="{{o.name}}" size="{{av}}"></x-import><div><b class="serif" style="font-size: 18px;">{{o.name}}</b><div style="font-size: 12px; color: var(--crust);">{{o.id}}, {{o.plan}} plan</div></div></div>
+<span class="when">{{o.when}}</span>
+</div>
+<p class="what" style="margin: 0; font-size: 14px; line-height: 1.45;">{{o.items}}</p>
+<div style="display: flex; justify-content: space-between; align-items: center;">
+<span style="font-size: 13px; color: var(--crust); display: inline-flex; gap: 6px; align-items: center;"><x-import component-from-global-scope="Pidols.Icon" name="{{o.icon}}" size="{{sixteen}}"></x-import>{{o.mode}}</span>
+<button type="button" class="pack" aria-pressed="{{o.done}}" onClick="{{o.toggle}}">{{o.cta}}</button>
+</div>
+</article>
+</sc-for>
+<sc-if value="{{empty}}" hint-placeholder-val="false">
+<x-import component-from-global-scope="Pidols.EmptyState" icon="clipboard-check" title="All packed for this slot" description="Customers get a ready-for-pickup text the moment you mark an order packed."></x-import>
+</sc-if>
+</div>
+</x-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { view: 'todo', done: { 'CL-0412': true, 'CL-0409': true } }; }
+  renderVals() {
+    const all = [
+      { id: 'CL-0418', name: 'Maria Santos', plan: 'Gold', when: '7:00 AM', items: 'Pandesal 25 pcs × 2, Ensaymada Big × 4, Ube Cheese Ensaymada × 1', mode: 'Pick up', icon: 'store' },
+      { id: 'CL-0415', name: 'Jun Villanueva', plan: 'Family', when: '7:00 AM', items: 'Premium Bread Box × 2, Spanish Bread 4 pcs × 1', mode: 'Delivery, 2.1 km', icon: 'truck' },
+      { id: 'CL-0412', name: 'Liza Ramos', plan: 'Gold', when: '7:00 AM', items: 'Premium Bread Box × 1, Ube Cheese Ensaymada × 2', mode: 'Pick up', icon: 'store' },
+      { id: 'CL-0410', name: 'Ronnie Dela Cruz', plan: 'Classic', when: '7:30 AM', items: 'Double Cheese Bread 3 pcs × 2, Cinnamon Roll × 2', mode: 'Pick up', icon: 'store' },
+      { id: 'CL-0409', name: 'Grace Bautista', plan: 'Gold', when: '7:30 AM', items: 'Premium Bread Box × 1, Ube Cheese Ensaymada × 3', mode: 'Delivery, 3.4 km', icon: 'truck' }
+    ];
+    const d = this.state.done;
+    const rows = all.map((o) => ({ ...o, done: !!d[o.id], cta: d[o.id] ? 'Packed' : 'Mark packed', aria: o.name + ', ' + o.id,
+      toggle: () => this.setState({ done: { ...this.state.done, [o.id]: !this.state.done[o.id] } }) }));
+    const shown = this.state.view === 'todo' ? rows.filter((r) => !r.done) : this.state.view === 'done' ? rows.filter((r) => r.done) : rows;
+    const packed = rows.filter((r) => r.done).length, left = all.length - packed;
+    return {
+      nav: [{ id: 'today', label: 'Today', icon: 'layout-dashboard' }, { id: 'bake', label: 'Production', icon: 'flame' }, { id: 'club', label: 'Club orders', icon: 'receipt', badge: left }, { id: 'stock', label: 'Stock', icon: 'package' }, { id: 'more', label: 'More', icon: 'menu' }],
+      sync: { state: 'online' }, yes: true, sixteen: 16, av: 40,
+      headline: left ? left + ' orders left to pack' : 'Everything is packed',
+      packed, total: all.length, progressLabel: packed + ' of ' + all.length + ' packed',
+      view: this.state.view, setView: (v) => this.setState({ view: v }),
+      viewOptions: [{ value: 'todo', label: 'To pack' }, { value: 'done', label: 'Packed' }, { value: 'all', label: 'All' }],
+      orders: shown, empty: shown.length === 0
+    };
+  }
+}
+</script>
+</body>
+</html>

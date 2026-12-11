@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sign in to Pidol's</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/pidols/assets/Developer/pidols-hq.tokens.css">
+<link rel="stylesheet" href="ds/pidols/components/bundle.css">
+<script src="ds/pidols/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:#fbf5ee}
+a{color:inherit}
+.pw{--oven:#24120c;--butter:#f0b04f;--crust:#46281e;--flour:#fbf5ee;--red:#cd080d;--red-ink:#a9090b;--ube:#5e33a2;font-family:var(--font-sans);color:var(--oven);-webkit-font-smoothing:antialiased}
+.pw *{box-sizing:border-box}
+.disp{font-family:var(--font-display);font-variation-settings:"SOFT" 100;font-weight:900;letter-spacing:-0.035em;line-height:.95;margin:0}
+.side{position:relative;overflow:hidden;isolation:isolate;color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:36px 48px 56px}
+.side img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;animation:fade .6s ease both}
+.side .shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(20,10,6,.35) 0,rgba(20,10,6,0) 30%,rgba(20,10,6,.25) 55%,rgba(20,10,6,.85) 100%)}
+@keyframes fade{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:none}}
+.side img.bg{animation-duration:1.1s;animation-timing-function:cubic-bezier(.2,.7,.1,1)}
+.logo-vt .ph-logo{view-transition-name:pidols-logo;filter:drop-shadow(0 6px 18px rgba(0,0,0,.45))}
+.side-copy{animation:ph-fade-up 700ms 120ms cubic-bezier(.2,.7,.1,1) both}
+.role{transition:border-color 160ms,box-shadow 160ms,transform 160ms}
+.role:active{transform:scale(.985)}
+.role .dot::after{animation:ph-pop 320ms cubic-bezier(.2,.7,.1,1) both}
+.form-swap{animation:ph-fade-up 420ms cubic-bezier(.2,.7,.1,1) both}
+.role{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:16px;align-items:flex-start;padding:20px 22px;border-radius:20px;border:1.5px solid rgba(36,18,12,.2);background:#fff;transition:border-color 160ms,box-shadow 160ms}
+.role:hover{border-color:var(--oven)}
+.role[aria-pressed="true"]{border-color:var(--red);box-shadow:inset 0 0 0 1.5px var(--red)}
+.role:focus-visible{outline:3px solid #f8b02c;outline-offset:3px}
+.role .dot{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid rgba(36,18,12,.45);margin-top:3px;display:flex;align-items:center;justify-content:center}
+.role[aria-pressed="true"] .dot{border-color:var(--red)}
+.role[aria-pressed="true"] .dot::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--red)}
+.role b{display:block;font-size:18px;margin-bottom:3px}
+.role span.t{font-size:15px;line-height:1.45;color:var(--crust)}
+.go{display:flex;align-items:center;justify-content:center;height:56px;border-radius:999px;background:var(--red);color:#fff;font-weight:700;font-size:16px;text-decoration:none;transition:background-color 160ms}
+.go:hover{background:#e3141a}
+.go:focus-visible{outline:3px solid #f8b02c;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.side img.bg,.side-copy,.role .dot::after,.form-swap{animation:none}}
+@media (max-width:900px){.split{grid-template-columns:1fr!important}.side{min-height:340px}.form{padding:40px 22px!important}}
+</style>
+</helmet>
+<div class="pw split" style="width: 100%; min-height: 900px; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr);">
+
+<aside class="side" aria-label="About this sign in">
+<sc-if value="{{isCustomer}}" hint-placeholder-val="true">
+<img class="bg" src="/_blob/4a9c291d69fa827d77ad5e5340a28038" alt="">
+</sc-if>
+<sc-if value="{{isPartner}}" hint-placeholder-val="false">
+<img class="bg" src="/_blob/d3eb3c2f22c29e6c04ed32dd62b92f2c" alt="">
+</sc-if>
+<div class="shade"></div>
+<div style="align-self: flex-start; display: inline-flex; margin: -12px 0 -12px -6px;"><x-import component-from-global-scope="Pidols.Logo" variant="badge" size="header" src="/_blob/7038de57d2dc51d2de8031b881f4c1b1" href="Main.dc.html" alt="Back to Pidol's Bakeshop home" class-name="logo-vt"></x-import></div>
+<sc-if value="{{isCustomer}}" hint-placeholder-val="true">
+<div class="side-copy" style="display: flex; flex-direction: column; gap: 14px; max-width: 520px;">
+<p class="disp" style="font-size: 64px; color: #fff;">{{sideTitle}}</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.5; color: #f3ebe3;">{{sideText}}</p>
+</div>
+</sc-if>
+<sc-if value="{{isPartner}}" hint-placeholder-val="false">
+<div class="side-copy" style="display: flex; flex-direction: column; gap: 14px; max-width: 520px;">
+<p class="disp" style="font-size: 64px; color: #fff;">{{sideTitle}}</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.5; color: #f3ebe3;">{{sideText}}</p>
+</div>
+</sc-if>
+</aside>
+
+<main class="form" style="padding: 72px 96px; display: flex; flex-direction: column; justify-content: center; gap: 32px; max-width: 720px; width: 100%;">
+<div style="display: flex; flex-direction: column; gap: 12px;">
+<h1 class="disp" style="font-size: 64px;">Welcome back,<br>Ka&#8209;Pidol.</h1>
+<p style="margin: 0; font-size: 18px; color: var(--crust);">Who's signing in?</p>
+</div>
+
+<div role="group" aria-label="Account type" style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+<button type="button" class="role" aria-pressed="{{isCustomer}}" onClick="{{pickCustomer}}"><span class="dot" aria-hidden="true"></span><span><b>I'm a customer</b><span class="t">Bread Club plans, pre-orders and rewards</span></span></button>
+<button type="button" class="role" aria-pressed="{{isPartner}}" onClick="{{pickPartner}}"><span class="dot" aria-hidden="true"></span><span><b>I'm a franchise partner</b><span class="t">Stores, production and royalties</span></span></button>
+</div>
+
+<sc-if value="{{isCustomer}}" hint-placeholder-val="true">
+<div class="form-swap" style="display: flex; flex-direction: column; gap: 20px;">
+<x-import component-from-global-scope="Pidols.TextField" label="Mobile number" prefix="+63" placeholder="917 123 4567" input-mode="tel" hint="We'll text you a 6-digit code. No password needed."></x-import>
+<a class="go" href="ClubHome.dc.html">Send my code</a>
+<p style="margin: 0; font-size: 15px; color: var(--crust);">New to the Bread Club? <a href="ClubPlans.dc.html" style="color: var(--red-ink); font-weight: 700;">See the plans</a></p>
+</div>
+</sc-if>
+
+<sc-if value="{{isPartner}}" hint-placeholder-val="false">
+<div class="form-swap" style="display: flex; flex-direction: column; gap: 20px;">
+<x-import component-from-global-scope="Pidols.SegmentedControl" tone="brand" label="Your role" value="{{prole}}" on-change="{{setRole}}" options="{{roleOptions}}"></x-import>
+<x-import component-from-global-scope="Pidols.TextField" label="Work email or branch code" placeholder="{{emailPh}}"></x-import>
+<x-import component-from-global-scope="Pidols.TextField" label="Password" type="password" placeholder="Your password"></x-import>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px;"><x-import component-from-global-scope="Pidols.Checkbox" label="Keep me signed in on this device"></x-import><a href="#" style="font-size: 15px; font-weight: 700; color: var(--red-ink);">Forgot password?</a></div>
+<a class="go" href="{{partnerHref}}">{{partnerCta}}</a>
+<p style="margin: 0; font-size: 15px; color: var(--crust);">Not a partner yet? <a href="Franchise.dc.html" style="color: var(--red-ink); font-weight: 700;">See franchise packages</a></p>
+</div>
+</sc-if>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { kind: 'customer', role: 'franchisee' }; }
+  renderVals() {
+    const r = this.state.role, c = this.state.kind === 'customer';
+    return {
+      isCustomer: c, isPartner: !c,
+      pickCustomer: () => this.setState({ kind: 'customer' }), pickPartner: () => this.setState({ kind: 'partner' }),
+      sideTitle: c ? 'Your bread, reserved.' : 'Your stores, one app.',
+      sideText: c ? 'Check your next box, pre-order this month’s Ube Cheese Ensaymada, and spend your points.' : 'Bake plans, Bread Club orders, wastage and royalty statements for every branch you run.',
+      prole: r, setRole: (v) => this.setState({ role: v }),
+      roleOptions: [{ value: 'franchisee', label: 'Franchisee' }, { value: 'branch', label: 'Branch team' }, { value: 'hq', label: 'Franchisor HQ' }],
+      emailPh: r === 'branch' ? 'Branch code, e.g. STB-01' : r === 'hq' ? 'name@pidols.ph' : 'owner@yourcompany.ph',
+      partnerHref: r === 'hq' ? 'PartnerPortal.dc.html' : 'PartnerToday.dc.html',
+      partnerCta: r === 'hq' ? 'Sign in to the HQ console' : r === 'branch' ? 'Sign in to my branch' : 'Sign in to my stores'
+    };
+  }
+}
+</script>
+</body>
+</html>

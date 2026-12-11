@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Premium Bread Club · Checkout</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/pidols/assets/Developer/pidols-hq.tokens.css">
+<link rel="stylesheet" href="ds/pidols/components/bundle.css">
+<script src="ds/pidols/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:#fbf5ee}
+.app{--oven:#24120c;--butter:#f0b04f;--crust:#46281e;--flour:#fbf5ee;--flour-mute:#dccbbd;--red:#cd080d;--red-ink:#a9090b;--ube:#5e33a2;--bg:#fbf5ee;font-family:var(--font-sans);color:var(--oven);-webkit-font-smoothing:antialiased}
+.app *{box-sizing:border-box}
+.disp{font-family:var(--font-display);font-variation-settings:"SOFT" 100;font-weight:900;letter-spacing:-0.03em;line-height:.98;margin:0}
+.serif{font-family:var(--font-display);font-variation-settings:"SOFT" 100;letter-spacing:-0.015em}
+.num{font-variant-numeric:tabular-nums lining-nums}
+.card{background:#fff;border-radius:24px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.li{display:flex;gap:12px;align-items:center}
+.li img{width:52px;height:52px;flex:none;border-radius:14px;object-fit:cover}
+.li .n{flex:1;min-width:0;font-weight:700;font-size:15px}
+.li .n small{display:block;font-weight:500;font-size:13px;color:var(--crust);margin-top:2px}
+.pay{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:18px;border:1.5px solid rgba(36,18,12,.16);background:#fff;transition:border-color 140ms,transform 160ms cubic-bezier(.2,.7,.1,1)}
+.pay[aria-pressed="true"]{border-color:var(--oven);box-shadow:inset 0 0 0 1px var(--oven)}
+.pay:focus-visible,.cta:focus-visible,.edit:focus-visible{outline:3px solid #f8b02c;outline-offset:3px}
+.pay .mark{width:44px;height:44px;flex:none;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;color:#fff}
+.pay .t{flex:1}.pay .t b{display:block;font-size:15px}.pay .t span{font-size:13px;color:var(--crust)}
+.pay .dot{width:22px;height:22px;border-radius:50%;border:2px solid rgba(36,18,12,.4);display:flex;align-items:center;justify-content:center;flex:none}
+.pay[aria-pressed="true"] .dot{border-color:var(--oven)}
+.pay[aria-pressed="true"] .dot::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--oven);animation:ph-pop 360ms cubic-bezier(.2,.7,.1,1) both}
+.pay:active{transform:scale(.985)}
+.tot-in{animation:ph-fade-up 380ms cubic-bezier(.2,.7,.1,1) both}
+.cta{transition:transform 160ms cubic-bezier(.2,.7,.1,1),background-color 160ms}.cta:active{transform:scale(.98)}
+@media (prefers-reduced-motion:reduce){.pay[aria-pressed="true"] .dot::after,.tot-in{animation:none}.pay:active,.cta:active{transform:none}}
+.tot{display:flex;justify-content:space-between;font-size:15px}
+.cta{display:flex;align-items:center;justify-content:center;height:56px;border-radius:999px;background:var(--red);color:#fff;font-weight:700;font-size:16px;text-decoration:none}
+.edit{font-size:14px;font-weight:700;color:var(--red-ink);text-decoration:none;border-bottom:2px solid currentColor}
+/* motion: content cascades in under a tab bar that stays put (view transition) */
+.app .ph-shell__mmain>*{animation:ph-fade-up 620ms cubic-bezier(.2,.7,.1,1) both}
+.app .ph-shell__mmain>:nth-child(2){animation-delay:60ms}.app .ph-shell__mmain>:nth-child(3){animation-delay:120ms}.app .ph-shell__mmain>:nth-child(4){animation-delay:180ms}.app .ph-shell__mmain>:nth-child(5){animation-delay:240ms}.app .ph-shell__mmain>:nth-child(n+6){animation-delay:300ms}
+.lift{transition:transform 320ms cubic-bezier(.2,.7,.1,1),box-shadow 320ms cubic-bezier(.2,.7,.1,1)}
+.lift:hover{transform:translateY(-3px)}.lift:active{transform:scale(.985)}
+.lift img{transition:transform 900ms cubic-bezier(.2,.7,.1,1)}.lift:hover img{transform:scale(1.04)}
+@media (prefers-reduced-motion:reduce){.app .ph-shell__mmain>*{animation:none}.lift,.lift img{transition:none}.lift:hover,.lift:hover img{transform:none}}
+</style>
+</helmet>
+<div class="app" style="width: 390px; height: 844px; overflow-y: auto; background: var(--flour);">
+<x-import component-from-global-scope="Pidols.AppShell" tone="brand" variant="mobile" logo-src="/_blob/79134c81b99ee234e8067c93321a5882" title="Checkout" subtitle="Order CL-0421" nav="{{nav}}" active="shop">
+<h1 class="disp" style="font-size: 38px; padding-top: 6px;">Almost warm.</h1>
+
+<section class="card" aria-labelledby="when-h" style="background: var(--oven); color: var(--flour);">
+<div style="display: flex; justify-content: space-between; align-items: baseline;"><h2 id="when-h" style="margin: 0; font-size: 14px; font-weight: 700; color: var(--butter);">Pick up</h2><a class="edit" href="ClubShop.dc.html" style="color: var(--butter);">Change</a></div>
+<p class="serif" style="margin: 0; font-size: 26px; font-weight: 800; line-height: 1.1;">Tomorrow, 7:00 AM</p>
+<p style="margin: 0; font-size: 14px; color: var(--flour-mute);">Pidol's Sto. Tomas, Batangas. We'll text you when it's packed.</p>
+</section>
+
+<section class="card" aria-labelledby="items-h">
+<div style="display: flex; justify-content: space-between; align-items: baseline;"><h2 id="items-h" class="serif" style="margin: 0; font-size: 20px; font-weight: 800;">Your bag</h2><a class="edit" href="ClubShop.dc.html">Edit</a></div>
+<div class="li"><img src="/_blob/facc13056c8c96f112f85fc3232367c0" alt=""><div class="n">Pandesal, 25 pcs<small>× 2</small></div><b class="num">₱50.00</b></div>
+<div class="li"><img src="/_blob/2e0c940fdd4438c8f3738768a3a94349" alt=""><div class="n">Ensaymada, big<small>× 4</small></div><b class="num">₱198.00</b></div>
+<div class="li"><img src="/_blob/8ad3eacdef10bc903e3308939c88881a" alt=""><div class="n">Spanish Bread, 4 pcs<small>× 1</small></div><b class="num">₱58.50</b></div>
+</section>
+
+<section class="card" aria-labelledby="pts-h" style="background: var(--butter);">
+<h2 id="pts-h" class="ph-sr">Rewards points</h2>
+<x-import component-from-global-scope="Pidols.Switch" label="{{pointsLabel}}" description="You have 1,240 points. [CONFIRM 10 points = ₱1]" checked="{{usePts}}" on-change="{{togglePts}}"></x-import>
+</section>
+
+<section aria-labelledby="pay-h" style="display: flex; flex-direction: column; gap: 10px;">
+<h2 id="pay-h" class="serif" style="margin: 0; font-size: 22px; font-weight: 800;">Pay with</h2>
+<div role="radiogroup" aria-label="Payment method" style="display: flex; flex-direction: column; gap: 8px;">
+<x-import component-from-global-scope="Pidols.PaymentOption" logo-src="/_blob/80db4df23c825ae0d943f94a182da97f" title="GCash" detail="Linked to 0917 ••• 4567" selected="{{on.gcash}}" on-select="{{pick.gcash}}"></x-import>
+<x-import component-from-global-scope="Pidols.PaymentOption" logo-src="/_blob/a7818eefbe279e04af98a9a4bd2e092b" logo-tone="dark" title="Maya" detail="Pay in the Maya app" selected="{{on.maya}}" on-select="{{pick.maya}}"></x-import>
+<x-import component-from-global-scope="Pidols.PaymentOption" logo-src="/_blob/c5487c1268e12de7841e3386826e6e7b" second-logo-src="/_blob/5e3ff390af2b007475f8aeeebebb0587" title="Debit or credit card" detail="Visa or Mastercard" selected="{{on.card}}" on-select="{{pick.card}}"></x-import>
+<x-import component-from-global-scope="Pidols.PaymentOption" mark="₱" title="Cash at the counter" detail="Pay when you pick up" selected="{{on.cash}}" on-select="{{pick.cash}}"></x-import>
+</div>
+</section>
+
+<section class="card" aria-label="Total">
+<div class="tot"><span>Subtotal</span><span class="num">₱306.50</span></div>
+<sc-if value="{{usePts}}" hint-placeholder-val="true"><div class="tot tot-in" style="color: #1f6b3a;"><span>Points, 250</span><span class="num">−₱25.00</span></div></sc-if>
+<div class="tot" style="border-top: 1.5px solid rgba(36,18,12,.14); padding-top: 12px; font-size: 18px; font-weight: 800;"><span>Total</span><x-import component-from-global-scope="Pidols.CountUp" value="{{totalNum}}" format="{{peso}}"></x-import></div>
+</section>
+
+<a class="cta" href="ClubTrack.dc.html">{{cta}}</a>
+<p style="margin: 0; font-size: 12px; line-height: 1.5; color: var(--crust); text-align: center;">Payments go through the provider's own secure page. Pidol's never sees your PIN or card number.</p>
+</x-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { method: 'gcash', usePts: true }; }
+  renderVals() {
+    const ids = ['gcash', 'maya', 'card', 'cash'], m = this.state.method;
+    const on = {}, pick = {}; ids.forEach((k) => { on[k] = m === k; pick[k] = () => this.setState({ method: k }); });
+    const total = this.state.usePts ? 281.5 : 306.5;
+    const peso = '₱' + total.toFixed(2);
+    const label = { gcash: 'Pay ' + peso + ' with GCash', maya: 'Pay ' + peso + ' with Maya', card: 'Pay ' + peso + ' by card', cash: 'Reserve, pay ' + peso + ' at pickup' };
+    return {
+      nav: [{ id: 'home', label: 'Home', icon: 'layout-dashboard' }, { id: 'shop', label: 'Order', icon: 'croissant' }, { id: 'orders', label: 'Orders', icon: 'receipt', badge: 1 }, { id: 'plan', label: 'Plan', icon: 'package' }, { id: 'me', label: 'Account', icon: 'user' }],
+      on, pick, usePts: this.state.usePts, togglePts: (v) => this.setState({ usePts: typeof v === 'boolean' ? v : !this.state.usePts }),
+      pointsLabel: 'Use 250 points, save ₱25', total: peso, totalNum: total, peso: (v) => '₱' + v.toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 }), cta: label[m]
+    };
+  }
+}
+</script>
+</body>
+</html>

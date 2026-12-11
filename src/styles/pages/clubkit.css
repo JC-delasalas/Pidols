@@ -1,0 +1,53 @@
+/* Shared Bread Club pieces (views/club/parts.tsx). Colours are the Pidol's grounds; text contrast ≥ 4.5:1. */
+.clx-tag { display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 999px; font-size: 11px; font-weight: 800; letter-spacing: .02em; background: #fbf0dc; color: #6b3a03; white-space: nowrap; }
+.clx-tag--bestseller { background: #24120c; color: #f0b04f; }
+.clx-tag--new { background: #a9090b; color: #fff; }
+.clx-tag--club { background: #5e33a2; color: #fff; }
+
+/* Tile (carousels) */
+.clx-tile { position: relative; flex: none; width: 168px; scroll-snap-align: start; }
+.clx-tile__open { display: flex; flex-direction: column; gap: 4px; width: 100%; padding: 0 0 4px; border: 0; background: none; text-align: left; font: inherit; color: #24120c; cursor: pointer; border-radius: 22px; }
+.clx-tile__open:focus-visible { outline: 3px solid #f8b02c; outline-offset: 3px; }
+.clx-tile__img { width: 168px; height: 140px; object-fit: cover; border-radius: 22px; display: block; background: #f3e6d8; margin-bottom: 6px; }
+.clx-tile .clx-tag { position: absolute; top: 10px; left: 10px; }
+.clx-tile__name { font-weight: 800; font-size: 15px; line-height: 1.25; }
+.clx-tile__unit { font-size: 12px; color: #6b5446; }
+.clx-tile__price { font-weight: 800; font-size: 15px; }
+.clx-add { position: absolute; right: 8px; top: 96px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: #f0b04f; color: #24120c; display: grid; place-items: center; cursor: pointer; box-shadow: 0 6px 14px -6px rgba(36,18,12,.5); }
+.clx-add:focus-visible, .clx-pill-add:focus-visible, .clx-fav:focus-visible, .clx-bagbar__go:focus-visible, .clx-row__open:focus-visible { outline: 3px solid #f8b02c; outline-offset: 2px; }
+.clx-add:active, .clx-pill-add:active { transform: scale(.94); }
+
+/* Row (menu lists) */
+.clx-rows { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.clx-row { display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 22px; background: #fff; }
+.clx-row.is-club { background: #f1ebfa; }
+.clx-row__open { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; padding: 0; border: 0; background: none; text-align: left; font: inherit; color: #24120c; cursor: pointer; border-radius: 16px; }
+.clx-row__img { width: 84px; height: 84px; flex: none; object-fit: cover; border-radius: 16px; background: #f3e6d8; }
+.clx-row__text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.clx-row__name { font-weight: 800; font-size: 16px; line-height: 1.25; }
+.clx-row__desc { font-size: 13px; color: #6b5446; }
+.clx-row__price { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-weight: 800; font-size: 15px; }
+.clx-row__act { flex: none; }
+.clx-pill-add { min-width: 72px; height: 44px; padding: 0 16px; border-radius: 999px; border: 1.5px solid #24120c; background: #fff; color: #24120c; font: inherit; font-weight: 800; font-size: 14px; cursor: pointer; }
+
+/* Product sheet */
+.clx-sheet { display: flex; flex-direction: column; gap: 14px; }
+.clx-sheet__img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 22px; display: block; background: #f3e6d8; }
+.clx-sheet__meta { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.clx-sheet__desc { margin: 0; font-size: 15px; line-height: 1.5; color: #46281e; }
+.clx-fav { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1.5px solid #24120c; background: #fff; color: #24120c; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+.clx-fav[aria-pressed="true"] { background: #24120c; color: #f0b04f; }
+.clx-opt { display: inline-flex; gap: 10px; align-items: baseline; }
+
+/* Bag bar */
+.clx-bagbar { position: sticky; bottom: 88px; z-index: 4; display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 16px; border-radius: 999px; background: #24120c; color: #fbf5ee; box-shadow: 0 16px 34px -14px rgba(36,18,12,.7); animation: clx-up 320ms cubic-bezier(.2,.7,.1,1) both; }
+.clx-bagbar__count { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; }
+.clx-bagbar__go { margin-left: auto; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 0; background: #f0b04f; color: #24120c; font: inherit; font-weight: 800; font-size: 15px; cursor: pointer; }
+@keyframes clx-up { from { transform: translateY(20px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* Carousel scroller used by Home */
+.clx-scroller { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 18px; margin: 0 -18px; padding: 2px 18px 8px; scrollbar-width: none; }
+.clx-scroller::-webkit-scrollbar { display: none; }
+.clx-scroller:focus-visible { outline: 3px solid #f8b02c; outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) { .clx-bagbar { animation: none; } .clx-add:active, .clx-pill-add:active { transform: none; } }

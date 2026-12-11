@@ -1,0 +1,42 @@
+/* Scoped from the Pidols design canvas: ClubAccount */
+
+.pg-clubaccount{margin:0;background:#fbf5ee}
+.pg-clubaccount .app{--oven:#24120c;--butter:#f0b04f;--crust:#46281e;--flour:#fbf5ee;--flour-mute:#dccbbd;--red:#cd080d;--red-ink:#a9090b;--ube:#5e33a2;--bg:#fbf5ee;font-family:var(--font-sans);color:var(--oven);-webkit-font-smoothing:antialiased}
+.pg-clubaccount .app *{box-sizing:border-box}
+.pg-clubaccount .disp{font-family:var(--font-display);font-variation-settings:"SOFT" 100;font-weight:900;letter-spacing:-0.03em;line-height:.98;margin:0}
+.pg-clubaccount .serif{font-family:var(--font-display);font-variation-settings:"SOFT" 100;letter-spacing:-0.015em}
+.pg-clubaccount .num{font-variant-numeric:tabular-nums lining-nums}
+.pg-clubaccount .group{background:#fff;border-radius:24px;padding:4px 18px}
+.pg-clubaccount .row{display:flex;align-items:center;gap:14px;padding:15px 0;border-top:1px solid rgba(36,18,12,.1);text-decoration:none;color:var(--oven)}
+.pg-clubaccount .row:first-child{border-top:0}
+.pg-clubaccount .row:focus-visible{outline:3px solid #f8b02c;outline-offset:2px;border-radius:10px}
+.pg-clubaccount .row svg{width:22px;height:22px;flex:none;stroke:var(--oven);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pg-clubaccount .row .t{flex:1;min-width:0}.pg-clubaccount .row .t b{display:block;font-size:15px}.pg-clubaccount .row .t span{font-size:13px;color:var(--crust)}
+.pg-clubaccount .row .ch{color:#8a7466;font-size:20px}
+.pg-clubaccount .gh{margin:0 0 -8px 4px;font-size:14px;font-weight:700;color:var(--crust)}
+.pg-clubaccount .sw{padding:12px 0;border-top:1px solid rgba(36,18,12,.1)}.pg-clubaccount .sw:first-child{border-top:0}
+/* motion: content cascades in under a tab bar that stays put (view transition) */
+.pg-clubaccount .app .ph-shell__mmain>*{animation:ph-fade-up 620ms cubic-bezier(.2,.7,.1,1) both}
+.pg-clubaccount .app .ph-shell__mmain>:nth-child(2){animation-delay:60ms}.pg-clubaccount .app .ph-shell__mmain>:nth-child(3){animation-delay:120ms}.pg-clubaccount .app .ph-shell__mmain>:nth-child(4){animation-delay:180ms}.pg-clubaccount .app .ph-shell__mmain>:nth-child(5){animation-delay:240ms}.pg-clubaccount .app .ph-shell__mmain>:nth-child(n+6){animation-delay:300ms}
+.pg-clubaccount .lift{transition:transform 320ms cubic-bezier(.2,.7,.1,1),box-shadow 320ms cubic-bezier(.2,.7,.1,1)}
+.pg-clubaccount .lift:hover{transform:translateY(-3px)}.pg-clubaccount .lift:active{transform:scale(.985)}
+.pg-clubaccount .lift img{transition:transform 900ms cubic-bezier(.2,.7,.1,1)}.pg-clubaccount .lift:hover img{transform:scale(1.04)}
+@media (prefers-reduced-motion:reduce){.pg-clubaccount .app .ph-shell__mmain>*{animation:none}.pg-clubaccount .lift,.pg-clubaccount .lift img{transition:none}.pg-clubaccount .lift:hover,.pg-clubaccount .lift:hover img{transform:none}}
+/* Me tab: rewards chip, recent orders, saved items */
+.pg-clubaccount .me-chip{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;min-height:48px;padding:8px 16px;border-radius:18px;background:rgba(251,245,238,.1);color:var(--flour);text-decoration:none;font-size:14px}
+.pg-clubaccount .me-chip:focus-visible,.pg-clubaccount .me-link:focus-visible,.pg-clubaccount .me-order:focus-visible,.pg-clubaccount .me-empty a:focus-visible{outline:3px solid #f8b02c;outline-offset:2px}
+.pg-clubaccount .me-chip__tier{display:inline-flex;align-items:center;min-height:26px;padding:0 10px;border-radius:999px;background:var(--butter);color:var(--oven);font-weight:800;font-size:13px}
+.pg-clubaccount .me-chip__go{margin-left:auto;font-weight:700;color:var(--butter)}
+.pg-clubaccount .me-sec{display:flex;flex-direction:column;gap:16px;min-width:0}
+.pg-clubaccount .me-sec .gh{margin:0 0 0 4px}
+.pg-clubaccount .me-sec__head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.pg-clubaccount .me-link{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:700;color:var(--oven)}
+.pg-clubaccount .me-empty{padding:16px 18px;font-size:14px;line-height:1.45;color:var(--crust)}
+.pg-clubaccount .me-empty a{color:var(--oven);font-weight:700}
+.pg-clubaccount .me-orders{list-style:none;margin:0}
+.pg-clubaccount .me-orders li+li{border-top:1px solid rgba(36,18,12,.1)}
+.pg-clubaccount .me-order{display:flex;flex-direction:column;gap:4px;padding:14px 0;text-decoration:none;color:var(--oven);border-radius:10px}
+.pg-clubaccount .me-order__top{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:15px}
+.pg-clubaccount .me-order__what{font-size:14px;color:var(--crust);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pg-clubaccount .me-order__meta{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--crust)}
+.pg-clubaccount .me-order__meta .num{font-weight:800;font-size:15px;color:var(--oven)}

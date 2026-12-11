@@ -1,0 +1,32 @@
+/* Scoped from the Pidols design canvas: SignIn */
+
+.pg-signin{margin:0;background:#fbf5ee}
+.pg-signin a{color:inherit}
+.pg-signin .pw{--oven:#24120c;--butter:#f0b04f;--crust:#46281e;--flour:#fbf5ee;--red:#cd080d;--red-ink:#a9090b;--ube:#5e33a2;font-family:var(--font-sans);color:var(--oven);-webkit-font-smoothing:antialiased}
+.pg-signin .pw *{box-sizing:border-box}
+.pg-signin .disp{font-family:var(--font-display);font-variation-settings:"SOFT" 100;font-weight:900;letter-spacing:-0.035em;line-height:.95;margin:0}
+.pg-signin .side{position:relative;overflow:hidden;isolation:isolate;color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:36px 48px 56px}
+.pg-signin .side img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;animation:fade .6s ease both}
+.pg-signin .side .shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(20,10,6,.35) 0,rgba(20,10,6,0) 30%,rgba(20,10,6,.25) 55%,rgba(20,10,6,.85) 100%)}
+@keyframes fade{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:none}}
+.pg-signin .side img.bg{animation-duration:1.1s;animation-timing-function:cubic-bezier(.2,.7,.1,1)}
+.pg-signin .logo-vt .ph-logo{view-transition-name:pidols-logo;filter:drop-shadow(0 6px 18px rgba(0,0,0,.45))}
+.pg-signin .side-copy{animation:ph-fade-up 700ms 120ms cubic-bezier(.2,.7,.1,1) both}
+.pg-signin .role{transition:border-color 160ms,box-shadow 160ms,transform 160ms}
+.pg-signin .role:active{transform:scale(.985)}
+.pg-signin .role .dot::after{animation:ph-pop 320ms cubic-bezier(.2,.7,.1,1) both}
+.pg-signin .form-swap{animation:ph-fade-up 420ms cubic-bezier(.2,.7,.1,1) both}
+.pg-signin .role{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:16px;align-items:flex-start;padding:20px 22px;border-radius:20px;border:1.5px solid rgba(36,18,12,.2);background:#fff;transition:border-color 160ms,box-shadow 160ms}
+.pg-signin .role:hover{border-color:var(--oven)}
+.pg-signin .role[aria-pressed="true"]{border-color:var(--red);box-shadow:inset 0 0 0 1.5px var(--red)}
+.pg-signin .role:focus-visible{outline:3px solid #f8b02c;outline-offset:3px}
+.pg-signin .role .dot{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid rgba(36,18,12,.45);margin-top:3px;display:flex;align-items:center;justify-content:center}
+.pg-signin .role[aria-pressed="true"] .dot{border-color:var(--red)}
+.pg-signin .role[aria-pressed="true"] .dot::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--red)}
+.pg-signin .role b{display:block;font-size:18px;margin-bottom:3px}
+.pg-signin .role span.t{font-size:15px;line-height:1.45;color:var(--crust)}
+.pg-signin .go{display:flex;align-items:center;justify-content:center;height:56px;border-radius:999px;background:var(--red);color:#fff;font-weight:700;font-size:16px;text-decoration:none;transition:background-color 160ms}
+.pg-signin .go:hover{background:#e3141a}
+.pg-signin .go:focus-visible{outline:3px solid #f8b02c;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.pg-signin .side img.bg,.pg-signin .side-copy,.pg-signin .role .dot::after,.pg-signin .form-swap{animation:none}}
+@media (max-width:900px){.pg-signin .split{grid-template-columns:1fr!important}.pg-signin .side{min-height:340px}.pg-signin .form{padding:40px 22px!important}}

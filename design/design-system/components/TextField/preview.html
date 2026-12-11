@@ -1,0 +1,54 @@
+<!-- @dsCard group="Molecules" height=440 subtitle="Label above, hint below, error replaces hint" -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TextField — preview</title>
+<style>
+body{margin:0;padding:20px;background:var(--bg)}
+body.is-screen{padding:0}
+.pv{display:grid;gap:20px;align-content:start;align-items:start}
+.pv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;align-items:start}
+.pv-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.pv-demo{display:grid;gap:8px;align-content:start}
+.pv-label{margin:0;font-size:11px;line-height:16px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-subtle)}
+.pv-line{display:grid;grid-template-columns:160px 1fr;gap:12px;align-items:center}
+.pv-note{color:var(--ink-muted);font-size:13px;margin:0;font-weight:400}
+.pv-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.pv-kpis--5{grid-template-columns:repeat(5,minmax(0,1fr))}.pv-kpis--4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.pv-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}.pv-cols--2-1{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}.pv-cols--3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pv-split{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:start}
+.pv-icons{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:2px}
+.pv-icon{display:grid;justify-items:center;gap:6px;padding:12px 4px;border-radius:8px;font-size:11px;color:var(--ink-muted);text-align:center}.pv-icon svg{color:var(--ink)}.pv-icon:hover{background:var(--state-hover)}
+.pv-density{display:grid;gap:12px;padding:16px;border:1px dashed var(--border-strong);border-radius:12px;background:var(--surface);align-content:start}
+.pv-sumline b{white-space:nowrap}.pv-sumline{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--border)}.pv-sumline.is-strong{font-weight:700;font-size:15px;border-bottom:2px solid var(--ink)}
+.pv-shelf{display:grid}.pv-shelfrow{display:grid;grid-template-columns:1fr 220px;gap:16px;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)}.pv-shelfrow:last-child{border:0}
+.pv-shelfrow b{font-size:16px}
+.pv-phone-stage{display:flex;justify-content:center;gap:40px;padding:24px;background:var(--surface-sunken);min-height:900px}
+.pv-phonefig{margin:0;display:grid;gap:12px;justify-items:center}
+.pv-letterhead{align-items:center;gap:12px;padding-bottom:12px;border-bottom:2px solid var(--ink)}
+@media print{.pv-letterhead{display:flex!important}}
+.pv-phone{width:390px;height:844px;overflow:auto;border-radius:44px;border:10px solid var(--surface-inverse);background:var(--bg);box-shadow:var(--shadow-3)}
+.pv-phone .ph-shell--mobile{min-height:100%}
+.pv-q{margin:0 0 12px;line-height:22px}
+.pv-sticky{position:sticky;bottom:0;background:var(--bg);padding:8px 0;flex-wrap:nowrap}
+.pv-auditprog{display:grid;gap:8px}
+.pv-qcard .ph-card__body{padding-top:var(--ph-card-pad)}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+(() => {
+  const P = window.Pidols;
+  const S = P.sample;
+  const { useState, useEffect, useMemo, useRef } = React;
+  function App() {
+    const [v, setV] = useState("Sto. Tomas Bread Ventures Corp.");
+    return /* @__PURE__ */ React.createElement("div", { className: "pv" }, /* @__PURE__ */ React.createElement("div", { className: "pv-grid" }, /* @__PURE__ */ React.createElement(P.TextField, { label: "Franchisee legal name", value: v, onChange: (e) => setV(e.target.value), required: true, hint: "As registered with SEC or DTI" }), /* @__PURE__ */ React.createElement(P.TextField, { label: "Monthly sales target", prefix: "\u20B1", defaultValue: "1,200,000", inputMode: "decimal", className: "pv-num" }), /* @__PURE__ */ React.createElement(P.TextField, { label: "Search branch", icon: "search", placeholder: "Name or code, e.g. STB-01", state: "hover" }), /* @__PURE__ */ React.createElement(P.TextField, { label: "Batch yield", suffix: "pcs", defaultValue: "480", state: "focus" }), /* @__PURE__ */ React.createElement(P.TextField, { label: "TIN", defaultValue: "123-456-78", error: "TIN needs 12 digits: 000-000-000-000" }), /* @__PURE__ */ React.createElement(P.TextField, { label: "Branch code", defaultValue: "STB-01", loading: true, hint: "Checking it is unique\u2026" }), /* @__PURE__ */ React.createElement(P.TextField, { label: "Royalty rate", defaultValue: "5.0%", readOnly: true, hint: "Set in the Franchise Agreement" }), /* @__PURE__ */ React.createElement(P.TextField, { label: "Closing date", defaultValue: "\u2014", disabled: true, hint: "Only for Closed branches" }), /* @__PURE__ */ React.createElement(P.TextField, { label: "Corrective action", multiline: true, rows: 3, optional: true, placeholder: "What will the branch change, and by when?" })));
+  }
+  ReactDOM.createRoot(document.getElementById("root")).render(/* @__PURE__ */ React.createElement(App, null));
+})();
+</script>
+</body>
+</html>

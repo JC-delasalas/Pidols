@@ -1,0 +1,111 @@
+<!-- @dsCard group="Pages" page height=2070 width=1440 subtitle="HQ Network Dashboard · desktop · HQ Executive" -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ScreenHQDashboard — preview</title>
+<style>
+body{margin:0;padding:20px;background:var(--bg)}
+body.is-screen{padding:0}
+.pv{display:grid;gap:20px;align-content:start;align-items:start}
+.pv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;align-items:start}
+.pv-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.pv-demo{display:grid;gap:8px;align-content:start}
+.pv-label{margin:0;font-size:11px;line-height:16px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-subtle)}
+.pv-line{display:grid;grid-template-columns:160px 1fr;gap:12px;align-items:center}
+.pv-note{color:var(--ink-muted);font-size:13px;margin:0;font-weight:400}
+.pv-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.pv-kpis--5{grid-template-columns:repeat(5,minmax(0,1fr))}.pv-kpis--4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.pv-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}.pv-cols--2-1{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}.pv-cols--3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pv-split{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:start}
+.pv-icons{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:2px}
+.pv-icon{display:grid;justify-items:center;gap:6px;padding:12px 4px;border-radius:8px;font-size:11px;color:var(--ink-muted);text-align:center}.pv-icon svg{color:var(--ink)}.pv-icon:hover{background:var(--state-hover)}
+.pv-density{display:grid;gap:12px;padding:16px;border:1px dashed var(--border-strong);border-radius:12px;background:var(--surface);align-content:start}
+.pv-sumline b{white-space:nowrap}.pv-sumline{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--border)}.pv-sumline.is-strong{font-weight:700;font-size:15px;border-bottom:2px solid var(--ink)}
+.pv-shelf{display:grid}.pv-shelfrow{display:grid;grid-template-columns:1fr 220px;gap:16px;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)}.pv-shelfrow:last-child{border:0}
+.pv-shelfrow b{font-size:16px}
+.pv-phone-stage{display:flex;justify-content:center;gap:40px;padding:24px;background:var(--surface-sunken);min-height:900px}
+.pv-phonefig{margin:0;display:grid;gap:12px;justify-items:center}
+.pv-letterhead{align-items:center;gap:12px;padding-bottom:12px;border-bottom:2px solid var(--ink)}
+@media print{.pv-letterhead{display:flex!important}}
+.pv-phone{width:390px;height:844px;overflow:auto;border-radius:44px;border:10px solid var(--surface-inverse);background:var(--bg);box-shadow:var(--shadow-3)}
+.pv-phone .ph-shell--mobile{min-height:100%}
+.pv-q{margin:0 0 12px;line-height:22px}
+.pv-sticky{position:sticky;bottom:0;background:var(--bg);padding:8px 0;flex-wrap:nowrap}
+.pv-auditprog{display:grid;gap:8px}
+.pv-qcard .ph-card__body{padding-top:var(--ph-card-pad)}
+</style>
+</head>
+<body class="is-screen">
+<div id="root"></div>
+<script>
+(() => {
+  const P = window.Pidols;
+  const S = P.sample;
+  const { useState, useEffect, useMemo, useRef } = React;
+  function App() {
+    const [density, setDensity] = useState("comfortable");
+    const [theme, setTheme] = useState(document.documentElement.dataset.theme || "light");
+    const [sel, setSel] = useState("LAO-12");
+    useEffect(() => {
+      document.documentElement.dataset.theme = theme;
+    }, [theme]);
+    const open = S.branches.filter((b) => b.status === "open");
+    const m = S.monthlyNetSales;
+    const nav = [
+      { label: "", items: [{ id: "home", label: "Network dashboard", icon: "layout-dashboard" }, { id: "branches", label: "Branches", icon: "store", badge: 22 }, { id: "production", label: "Production", icon: "flame" }, { id: "inventory", label: "Inventory & POs", icon: "package", badge: 3 }, { id: "sales", label: "Sales & delivery apps", icon: "trending-up" }] },
+      { label: "Franchise", items: [{ id: "franchisees", label: "Franchisees", icon: "users" }, { id: "royalties", label: "Royalties & fees", icon: "receipt", badge: 2 }, { id: "audits", label: "QA audits", icon: "clipboard-check" }, { id: "onboarding", label: "Onboarding", icon: "list-checks" }] },
+      { label: "Admin", items: [{ id: "products", label: "Products & recipes", icon: "croissant" }, { id: "settings", label: "Settings", icon: "settings" }] }
+    ];
+    const attention = S.branches.filter((b) => b.wastage > 0.055 || b.audit && b.audit < 0.8 || b.status === "suspended");
+    return /* @__PURE__ */ React.createElement("div", { "data-density": density }, /* @__PURE__ */ React.createElement(
+      P.AppShell,
+      {
+        logoSrc: S.logo,
+        nav,
+        active: "home",
+        user: S.people.exec,
+        notifications: 6,
+        sync: { state: "online", lastSynced: "6:41 AM" },
+        header: /* @__PURE__ */ React.createElement(P.ScopeSwitcher, { path: [{ level: "HQ", label: "Pidol's HQ \xB7 all regions" }], options: { Region: S.regions.map((r) => ({ id: r, label: r, meta: S.branches.filter((b) => b.region === r).length + " branches" })) } })
+      },
+      /* @__PURE__ */ React.createElement(
+        P.PageHeader,
+        {
+          eyebrow: "Friday, 11 December 2026",
+          title: "Network dashboard",
+          description: `${open.length} open branches \xB7 2 pre-opening \xB7 1 suspended. Month to date, compared with the same days last year.`,
+          actions: /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement(P.SegmentedControl, { label: "Theme", value: theme, onChange: setTheme, options: [{ value: "light", label: "Light", icon: "sun" }, { value: "dark", label: "Dark", icon: "moon" }, { value: "bright", label: "Bright" }] }), /* @__PURE__ */ React.createElement(P.SegmentedControl, { label: "Density", value: density, onChange: setDensity, options: [{ value: "compact", label: "Compact" }, { value: "comfortable", label: "Comfortable" }] }), /* @__PURE__ */ React.createElement("div", { style: { width: 280 } }, /* @__PURE__ */ React.createElement(P.DateRangePicker, { label: "", today: S.today, defaultValue: { from: new Date(2026, 11, 1), to: new Date(2026, 11, 11) } })), /* @__PURE__ */ React.createElement(P.Button, { variant: "secondary", icon: "download" }, "Export"))
+        }
+      ),
+      /* @__PURE__ */ React.createElement(P.Banner, { tone: "warning", title: "3 branches need attention", action: /* @__PURE__ */ React.createElement(P.Button, { size: "sm", variant: "secondary" }, "Review") }, "Laoag is suspended after a 61% audit; Lipa and Zamboanga are above 6% wastage for the third week."),
+      /* @__PURE__ */ React.createElement("div", { className: "pv-kpis pv-kpis--5" }, /* @__PURE__ */ React.createElement(P.KpiTile, { label: "Net sales MTD", value: "\u20B18.42M", delta: 0.083, spark: [7.1, 7.4, 7.2, 7.8, 7.9, 8.1, 8.42], sparkCompare: [6.9, 7, 7.1, 7.2, 7.4, 7.6, 7.78], target: 1.03, info: "POS net of VAT, senior/PWD discounts and returns. Includes delivery apps." }), /* @__PURE__ */ React.createElement(P.KpiTile, { label: "Avg daily sales / branch", value: "\u20B129,560", delta: 0.052, spark: [27.1, 27.9, 28.2, 28, 28.9, 29.3, 29.56] }), /* @__PURE__ */ React.createElement(P.KpiTile, { label: "Same-store sales growth", value: "+5.6%", delta: 0.011, deltaFormat: P.format.pts, deltaLabel: "vs Nov" }), /* @__PURE__ */ React.createElement(P.KpiTile, { label: "Wastage", value: "4.1%", delta: -6e-3, deltaFormat: P.format.pts, goodWhen: "down", spark: [5.2, 5, 4.8, 4.9, 4.6, 4.4, 4.1] }), /* @__PURE__ */ React.createElement(P.KpiTile, { label: "QA audit score", value: "87%", delta: -0.013, deltaFormat: P.format.pts, target: 0.967, targetLabel: "Target 90%" })),
+      /* @__PURE__ */ React.createElement("div", { className: "pv-kpis pv-kpis--4" }, /* @__PURE__ */ React.createElement(P.KpiTile, { size: "sm", label: "Sell-through", value: "89.6%", delta: 8e-3, deltaFormat: P.format.pts }), /* @__PURE__ */ React.createElement(P.KpiTile, { size: "sm", label: "Stock-out hours", value: "38 h", delta: 0.12, goodWhen: "down", footnote: "This week \xB7 20 branches" }), /* @__PURE__ */ React.createElement(P.KpiTile, { size: "sm", label: "Food cost", value: "31.8%", delta: 4e-3, deltaFormat: P.format.pts, goodWhen: "down" }), /* @__PURE__ */ React.createElement(P.KpiTile, { size: "sm", label: "Labor", value: "18.2%", delta: -3e-3, deltaFormat: P.format.pts, goodWhen: "down" })),
+      /* @__PURE__ */ React.createElement("div", { className: "pv-cols pv-cols--2-1" }, /* @__PURE__ */ React.createElement(P.Card, { title: "Net sales by month", subtitle: "\u20B1 millions \xB7 2026 vs 2025" }, /* @__PURE__ */ React.createElement(P.LineChart, { title: "", labels: m.labels.slice(0, 11), series: [{ id: "ly", name: "2025", data: m.lastYear.slice(0, 11), role: "comparison" }, { id: "ty", name: "2026", data: m.thisYear.slice(0, 11), slot: 1 }], target: 19, area: true, height: 260, yFormat: (v) => "\u20B1" + v.toFixed(v % 1 ? 1 : 0) + "M" })), /* @__PURE__ */ React.createElement(P.Card, { title: "Branch network", subtitle: "Dot size = November net sales" }, /* @__PURE__ */ React.createElement(P.BranchMap, { branches: S.branches, selected: sel, onSelect: setSel, height: 300, metric: { key: "sales", label: "Net sales", format: (v) => P.format.peso(v, { compact: true }) } }))),
+      /* @__PURE__ */ React.createElement("div", { className: "pv-cols" }, /* @__PURE__ */ React.createElement(P.Card, { title: "Average daily sales", subtitle: "Top 10 branches \xB7 ticks: target (black), last year (grey)" }, /* @__PURE__ */ React.createElement(P.BarChart, { title: "", data: open.map((b) => ({ label: b.name, value: b.ads, target: Math.round(b.ads * (b.sssg < 0.03 ? 1.08 : 0.96)), compare: Math.round(b.ads / (1 + b.sssg)) })), maxRows: 10, showTarget: true, showCompare: true, valueFormat: (v) => P.format.peso(v) })), /* @__PURE__ */ React.createElement(P.Card, { title: "Wastage by weekday", subtitle: "By region \xB7 last 8 weeks" }, /* @__PURE__ */ React.createElement(P.Heatmap, { title: "", rows: S.regions, cols: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], values: [[0.024, 0.026, 0.027, 0.029, 0.033, 0.041, 0.031], [0.038, 0.04, 0.041, 0.044, 0.049, 0.058, 0.046], [0.036, 0.038, 0.04, 0.043, 0.05, 0.061, 0.045], [0.035, 0.037, 0.039, 0.041, 0.047, 0.056, 0.043]], domain: [0.02, 0.065] }))),
+      /* @__PURE__ */ React.createElement("div", { className: "pv-cols pv-cols--2-1" }, /* @__PURE__ */ React.createElement(P.Card, { title: "Branches needing attention", subtitle: "Wastage above 5.5%, QA under 80%, or suspended", padding: "none" }, /* @__PURE__ */ React.createElement(
+        P.DataTable,
+        {
+          caption: "Branches needing attention",
+          rows: attention,
+          height: 300,
+          columns: [
+            { key: "name", header: "Branch", pin: "left", width: 210, sortable: true, render: (r) => /* @__PURE__ */ React.createElement("span", null, /* @__PURE__ */ React.createElement("b", null, r.name), " ", /* @__PURE__ */ React.createElement("span", { className: "ph-mono pv-note" }, r.id)) },
+            { key: "status", header: "Status", type: "status", width: 130 },
+            { key: "franchisee", header: "Franchisee", width: 200 },
+            { key: "wastage", header: "Wastage", type: "pct", width: 100, sortable: true },
+            { key: "audit", header: "QA", type: "pct", width: 80, sortable: true },
+            { key: "sssg", header: "SSSG", width: 90, sortable: true, align: "right", render: (r) => /* @__PURE__ */ React.createElement("span", { className: "ph-num " + (r.sssg < 0 ? "ph-text-danger" : "") }, P.format.delta(r.sssg)) }
+          ],
+          bulkActions: [{ label: "Schedule QA visit", icon: "clipboard-check", onClick: () => {
+          } }, { label: "Notify area managers", icon: "bell", onClick: () => {
+          } }]
+        }
+      )), /* @__PURE__ */ React.createElement(P.Card, { title: "Waiting on you", subtitle: "2 approvals" }, /* @__PURE__ */ React.createElement(P.ApprovalTimeline, { steps: [{ label: "Royalty waiver \xB7 Sto. Tomas Bread Ventures", status: "current", actor: "Jun Villanueva", role: "recommends partial", time: "2 days", sla: "SLA 3 days" }, { label: "Site approval \xB7 Makati \u2013 Poblacion", status: "current", actor: "Franchise team", time: "5 days", sla: "SLA breached", slaBreached: true }, { label: "New franchisee \xB7 Metro Crumb Holdings", status: "done", actor: "You", time: "Tue" }] }), /* @__PURE__ */ React.createElement(P.Button, { variant: "secondary", fullWidth: true }, "Open approvals")))
+    ));
+  }
+  ReactDOM.createRoot(document.getElementById("root")).render(/* @__PURE__ */ React.createElement(App, null));
+})();
+</script>
+</body>
+</html>

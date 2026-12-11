@@ -1,0 +1,512 @@
+{
+ "v": 3,
+ "layout": "files",
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-11T02:30:00Z"
+ },
+ "title": "Pidol's HQ",
+ "namespace": "Pidols",
+ "libraries": [
+  {
+   "name": "react",
+   "version": "18"
+  },
+  {
+   "name": "react-dom",
+   "version": "18"
+  }
+ ],
+ "sections": {},
+ "groups": [
+  "Logos",
+  "Photography",
+  "Payment",
+  "Icons",
+  "Developer"
+ ],
+ "assetGroups": {
+  "Logos": {
+   "name": "Logos",
+   "tile": "l",
+   "order": [
+    "pidols-mascot-logo.png",
+    "pidols-mascot-badge.png",
+    "pidols-mascot-icon.png"
+   ],
+   "files": {
+    "pidols-mascot-logo.png": {
+     "name": "pidols-mascot-logo.png",
+     "blob": "58540867a253b1b1e92a9b9c707acf1d",
+     "size": 2250529,
+     "type": "image/png"
+    },
+    "pidols-mascot-badge.png": {
+     "name": "pidols-mascot-badge.png",
+     "blob": "dee94ecbb8a871b1eab91588606636ba",
+     "size": 2339476,
+     "type": "image/png"
+    },
+    "pidols-mascot-icon.png": {
+     "name": "pidols-mascot-icon.png",
+     "blob": "e272c6aecf69ab6df7bc0c6d5aac1099",
+     "size": 1090970,
+     "type": "image/png"
+    }
+   }
+  },
+  "Photography": {
+   "name": "Photography",
+   "tile": "l",
+   "order": [
+    "hero.jpg",
+    "pandesal.jpg",
+    "spanish-bread.jpg",
+    "cheese-bread.jpg",
+    "ensaymada.jpg",
+    "mamon.jpg",
+    "ube-cheese-ensaymada.jpg",
+    "storefront.jpg",
+    "bakery-spread.jpg",
+    "banana-bread.jpg",
+    "brownies.jpg",
+    "cheese-ensaymada-cream.jpg",
+    "cheese-roll.jpg",
+    "cinnamon-roll.jpg",
+    "coffee-and-pandesal.jpg",
+    "cookie-jars.jpg",
+    "double-cheese-bread.jpg",
+    "egg-pie.jpg",
+    "garlic-bread-tostados.jpg",
+    "happy-box-ensaymada.jpg",
+    "happy-box-pianono.jpg",
+    "heart-custard-cake.jpg",
+    "kababayan.jpg",
+    "kalihim.jpg",
+    "loaf-bread.jpg",
+    "mamon-with-cheese.jpg",
+    "pan-de-coco-ube-monggo.jpg",
+    "pianono-rainbow.jpg",
+    "pudding.jpg",
+    "salted-egg-ensaymada.jpg",
+    "special-cheesy-ensaymada.jpg",
+    "ube-cheese-pandesal.jpg",
+    "ube-ensaymada.jpg",
+    "wheat-bread.jpg",
+    "yellow-ube-cookies.jpg"
+   ],
+   "files": {
+    "hero.jpg": {
+     "name": "hero.jpg",
+     "blob": "57c1747023fe2b40d8e709506b9dee73",
+     "size": 199537,
+     "type": "image/jpeg"
+    },
+    "pandesal.jpg": {
+     "name": "pandesal.jpg",
+     "blob": "3c94978b374b318b9d2916a1846f4ac2",
+     "size": 129695,
+     "type": "image/jpeg"
+    },
+    "spanish-bread.jpg": {
+     "name": "spanish-bread.jpg",
+     "blob": "533bf43554d6943bfa05c47852a98e66",
+     "size": 73053,
+     "type": "image/jpeg"
+    },
+    "cheese-bread.jpg": {
+     "name": "cheese-bread.jpg",
+     "blob": "168846f1c7681d64375ed4c51878a592",
+     "size": 81238,
+     "type": "image/jpeg"
+    },
+    "ensaymada.jpg": {
+     "name": "ensaymada.jpg",
+     "blob": "1058d8272bfa36da5ebb275edb02926c",
+     "size": 82483,
+     "type": "image/jpeg"
+    },
+    "mamon.jpg": {
+     "name": "mamon.jpg",
+     "blob": "aa7140d1fe99b39a6cb924499bfb9af5",
+     "size": 51765,
+     "type": "image/jpeg"
+    },
+    "ube-cheese-ensaymada.jpg": {
+     "name": "ube-cheese-ensaymada.jpg",
+     "blob": "0ae36d0ab53a656b928a865b2e78630c",
+     "size": 161270,
+     "type": "image/jpeg"
+    },
+    "storefront.jpg": {
+     "name": "storefront.jpg",
+     "blob": "757b8ba98bd3f002ee7ae78e627fd40f",
+     "size": 220347,
+     "type": "image/jpeg"
+    },
+    "bakery-spread.jpg": {
+     "name": "bakery-spread.jpg",
+     "blob": "83d10e025542990cd6d652a62db6ad91",
+     "size": 721140,
+     "type": "image/jpeg"
+    },
+    "banana-bread.jpg": {
+     "name": "banana-bread.jpg",
+     "blob": "731055d353f72def4464bfec8fc829c4",
+     "size": 355476,
+     "type": "image/jpeg"
+    },
+    "brownies.jpg": {
+     "name": "brownies.jpg",
+     "blob": "94b8157f3a6050d6fb50087e6a9ecb9a",
+     "size": 322877,
+     "type": "image/jpeg"
+    },
+    "cheese-ensaymada-cream.jpg": {
+     "name": "cheese-ensaymada-cream.jpg",
+     "blob": "959b5a608c65a659f034f23cbce9bc4c",
+     "size": 313347,
+     "type": "image/jpeg"
+    },
+    "cheese-roll.jpg": {
+     "name": "cheese-roll.jpg",
+     "blob": "61f656761f931df800c9c967367541ee",
+     "size": 276146,
+     "type": "image/jpeg"
+    },
+    "cinnamon-roll.jpg": {
+     "name": "cinnamon-roll.jpg",
+     "blob": "8a029f5bb3c5cf63d1e41dc0e272f557",
+     "size": 352867,
+     "type": "image/jpeg"
+    },
+    "coffee-and-pandesal.jpg": {
+     "name": "coffee-and-pandesal.jpg",
+     "blob": "14650ab682fe8395080a66d04f0a64c0",
+     "size": 195038,
+     "type": "image/jpeg"
+    },
+    "cookie-jars.jpg": {
+     "name": "cookie-jars.jpg",
+     "blob": "020e5488fd3ae9c97e092ce3531f6205",
+     "size": 408081,
+     "type": "image/jpeg"
+    },
+    "double-cheese-bread.jpg": {
+     "name": "double-cheese-bread.jpg",
+     "blob": "bdf41cb819c00737be1397435548d0ac",
+     "size": 408548,
+     "type": "image/jpeg"
+    },
+    "egg-pie.jpg": {
+     "name": "egg-pie.jpg",
+     "blob": "27b5e3b5354e68d46b84947639fb4201",
+     "size": 315956,
+     "type": "image/jpeg"
+    },
+    "garlic-bread-tostados.jpg": {
+     "name": "garlic-bread-tostados.jpg",
+     "blob": "b3b7ecc514e8adcc7f36c97f89468162",
+     "size": 367021,
+     "type": "image/jpeg"
+    },
+    "happy-box-ensaymada.jpg": {
+     "name": "happy-box-ensaymada.jpg",
+     "blob": "dcb8298ddc50dc825bc941219906354d",
+     "size": 320299,
+     "type": "image/jpeg"
+    },
+    "happy-box-pianono.jpg": {
+     "name": "happy-box-pianono.jpg",
+     "blob": "2f48bb1fcfadb1b8975895f47adf06c7",
+     "size": 454766,
+     "type": "image/jpeg"
+    },
+    "heart-custard-cake.jpg": {
+     "name": "heart-custard-cake.jpg",
+     "blob": "49726a36a5ccb025745599b3e6829702",
+     "size": 308556,
+     "type": "image/jpeg"
+    },
+    "kababayan.jpg": {
+     "name": "kababayan.jpg",
+     "blob": "faed07de051cf94be141dcf8ddc899eb",
+     "size": 348022,
+     "type": "image/jpeg"
+    },
+    "kalihim.jpg": {
+     "name": "kalihim.jpg",
+     "blob": "4db695589230a251ffa7924008e0021a",
+     "size": 359075,
+     "type": "image/jpeg"
+    },
+    "loaf-bread.jpg": {
+     "name": "loaf-bread.jpg",
+     "blob": "03ef2f4a7a9b60e4ccbb8c4f66f2623f",
+     "size": 284343,
+     "type": "image/jpeg"
+    },
+    "mamon-with-cheese.jpg": {
+     "name": "mamon-with-cheese.jpg",
+     "blob": "efc40f9f17463ede22fa27117af26200",
+     "size": 300569,
+     "type": "image/jpeg"
+    },
+    "pan-de-coco-ube-monggo.jpg": {
+     "name": "pan-de-coco-ube-monggo.jpg",
+     "blob": "da4d6c869f570879c199da354a8aa686",
+     "size": 297731,
+     "type": "image/jpeg"
+    },
+    "pianono-rainbow.jpg": {
+     "name": "pianono-rainbow.jpg",
+     "blob": "0e4a2b2b5cb24dcf0b9f34aa45471548",
+     "size": 342011,
+     "type": "image/jpeg"
+    },
+    "pudding.jpg": {
+     "name": "pudding.jpg",
+     "blob": "869156b30c45f3baf6b87ca4daefffeb",
+     "size": 326470,
+     "type": "image/jpeg"
+    },
+    "salted-egg-ensaymada.jpg": {
+     "name": "salted-egg-ensaymada.jpg",
+     "blob": "80551ce775f570a7d00b89f4987d4cfc",
+     "size": 270603,
+     "type": "image/jpeg"
+    },
+    "special-cheesy-ensaymada.jpg": {
+     "name": "special-cheesy-ensaymada.jpg",
+     "blob": "8ccfc31f5ae64eb49b0ea4e22b1868eb",
+     "size": 298241,
+     "type": "image/jpeg"
+    },
+    "ube-cheese-pandesal.jpg": {
+     "name": "ube-cheese-pandesal.jpg",
+     "blob": "7bda275dfad1d7b44b8a72e4a6c16381",
+     "size": 375720,
+     "type": "image/jpeg"
+    },
+    "ube-ensaymada.jpg": {
+     "name": "ube-ensaymada.jpg",
+     "blob": "872fa4e548922e32193f99bf589996c4",
+     "size": 425444,
+     "type": "image/jpeg"
+    },
+    "wheat-bread.jpg": {
+     "name": "wheat-bread.jpg",
+     "blob": "571ecf02df80b9ab6064be6025aae2fd",
+     "size": 367057,
+     "type": "image/jpeg"
+    },
+    "yellow-ube-cookies.jpg": {
+     "name": "yellow-ube-cookies.jpg",
+     "blob": "5a227269da96e8dd6ae7f22bdca976f9",
+     "size": 430332,
+     "type": "image/jpeg"
+    }
+   }
+  },
+  "Icons": {
+   "name": "Icons",
+   "tile": "xs",
+   "order": [
+    "croissant.svg",
+    "wheat.svg",
+    "cake-slice.svg",
+    "cookie.svg",
+    "chef-hat.svg",
+    "flame.svg",
+    "timer.svg",
+    "history.svg",
+    "trash-2.svg",
+    "truck.svg",
+    "store.svg",
+    "map-pin.svg",
+    "clipboard-check.svg",
+    "shield-check.svg",
+    "hand-coins.svg",
+    "wifi-off.svg",
+    "refresh-cw.svg",
+    "git-compare-arrows.svg",
+    "receipt.svg",
+    "package.svg"
+   ],
+   "files": {
+    "croissant.svg": {
+     "name": "croissant.svg",
+     "blob": "f9a864896ffa289dc12ac16d6cc3740b",
+     "size": 629,
+     "type": "image/svg+xml"
+    },
+    "wheat.svg": {
+     "name": "wheat.svg",
+     "blob": "aba853d358375a884fff55c08c1962d3",
+     "size": 919,
+     "type": "image/svg+xml"
+    },
+    "cake-slice.svg": {
+     "name": "cake-slice.svg",
+     "blob": "15720a66ffd004ef6938414216752059",
+     "size": 371,
+     "type": "image/svg+xml"
+    },
+    "cookie.svg": {
+     "name": "cookie.svg",
+     "blob": "10bccf3a973e9de319bb92aca095ef3d",
+     "size": 413,
+     "type": "image/svg+xml"
+    },
+    "chef-hat.svg": {
+     "name": "chef-hat.svg",
+     "blob": "e80e5f3f6dc62e3ae9ef116347a942e7",
+     "size": 392,
+     "type": "image/svg+xml"
+    },
+    "flame.svg": {
+     "name": "flame.svg",
+     "blob": "98ad827e8ba32e2022dd3813a18d6cc4",
+     "size": 373,
+     "type": "image/svg+xml"
+    },
+    "timer.svg": {
+     "name": "timer.svg",
+     "blob": "dcae208bf4f0eaba7364ec2c451f8266",
+     "size": 319,
+     "type": "image/svg+xml"
+    },
+    "history.svg": {
+     "name": "history.svg",
+     "blob": "89488d55df9fa8f2f192a8735ccaab26",
+     "size": 314,
+     "type": "image/svg+xml"
+    },
+    "trash-2.svg": {
+     "name": "trash-2.svg",
+     "blob": "04d472e0600fb38db6475b37c18174cd",
+     "size": 420,
+     "type": "image/svg+xml"
+    },
+    "truck.svg": {
+     "name": "truck.svg",
+     "blob": "6ea87da86baff0f72b2a515a94c9ea8b",
+     "size": 473,
+     "type": "image/svg+xml"
+    },
+    "store.svg": {
+     "name": "store.svg",
+     "blob": "95a3ef29e420444d5ddc0831491ed752",
+     "size": 708,
+     "type": "image/svg+xml"
+    },
+    "map-pin.svg": {
+     "name": "map-pin.svg",
+     "blob": "4037ef97bdd4fc481083e6610a2a9a30",
+     "size": 346,
+     "type": "image/svg+xml"
+    },
+    "clipboard-check.svg": {
+     "name": "clipboard-check.svg",
+     "blob": "96a9a721721e42f9c70ac6dffbc79de7",
+     "size": 373,
+     "type": "image/svg+xml"
+    },
+    "shield-check.svg": {
+     "name": "shield-check.svg",
+     "blob": "358875084a92c87484fc506120259dff",
+     "size": 400,
+     "type": "image/svg+xml"
+    },
+    "hand-coins.svg": {
+     "name": "hand-coins.svg",
+     "blob": "d7a7bb99593cb4c1fe36288283f3ad63",
+     "size": 477,
+     "type": "image/svg+xml"
+    },
+    "wifi-off.svg": {
+     "name": "wifi-off.svg",
+     "blob": "715d0ffc9bd0644de794980ab9c65f15",
+     "size": 504,
+     "type": "image/svg+xml"
+    },
+    "refresh-cw.svg": {
+     "name": "refresh-cw.svg",
+     "blob": "8e1e73641f146e497bf5d417cb6661b5",
+     "size": 387,
+     "type": "image/svg+xml"
+    },
+    "git-compare-arrows.svg": {
+     "name": "git-compare-arrows.svg",
+     "blob": "0031283e06710f216eeaf6b641348499",
+     "size": 422,
+     "type": "image/svg+xml"
+    },
+    "receipt.svg": {
+     "name": "receipt.svg",
+     "blob": "032f055caf124259969ad7677d9328fe",
+     "size": 369,
+     "type": "image/svg+xml"
+    },
+    "package.svg": {
+     "name": "package.svg",
+     "blob": "ce54cac076639511b569f6ddd47f800b",
+     "size": 455,
+     "type": "image/svg+xml"
+    }
+   }
+  },
+  "Developer": {
+   "name": "Developer",
+   "tile": "s",
+   "order": [],
+   "files": {}
+  },
+  "Payment": {
+   "name": "Payment",
+   "tile": "s",
+   "order": [
+    "gcash-logo.png",
+    "maya-logo.png",
+    "visa-logo.png",
+    "mastercard-logo.png"
+   ],
+   "files": {
+    "gcash-logo.png": {
+     "name": "gcash-logo.png",
+     "blob": "c211947af90059010424bbeb3fdfa172",
+     "size": 19185,
+     "type": "image/png"
+    },
+    "maya-logo.png": {
+     "name": "maya-logo.png",
+     "blob": "ead8f6092f1d2b438d9162acc6e0ef1c",
+     "size": 12291,
+     "type": "image/png"
+    },
+    "visa-logo.png": {
+     "name": "visa-logo.png",
+     "blob": "1f48a154059e701fedbd79c49188273e",
+     "size": 12271,
+     "type": "image/png"
+    },
+    "mastercard-logo.png": {
+     "name": "mastercard-logo.png",
+     "blob": "508fdcf58442d2d526a9d1144a2d5451",
+     "size": 6665,
+     "type": "image/png"
+    }
+   }
+  }
+ },
+ "blobs": {},
+ "docs": {
+  "sections": []
+ },
+ "lastChange": {
+  "by": "John Cedrick de las Alas",
+  "at": "2026-12-11T09:45:00Z",
+  "via": "Claude (chat)",
+  "note": "PaymentOption shows the GCash, Maya, Visa and Mastercard logos; new Payment asset group"
+ }
+}

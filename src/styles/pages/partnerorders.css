@@ -1,0 +1,21 @@
+/* Scoped from the Pidols design canvas: PartnerOrders */
+
+.pg-partnerorders{margin:0;background:#fbf5ee}
+.pg-partnerorders .app{--oven:#24120c;--butter:#f0b04f;--crust:#46281e;--flour:#fbf5ee;--flour-mute:#dccbbd;--red:#cd080d;--red-ink:#a9090b;--ube:#5e33a2;--bg:#fbf5ee;font-family:var(--font-sans);color:var(--oven);-webkit-font-smoothing:antialiased}
+.pg-partnerorders .app *{box-sizing:border-box}
+.pg-partnerorders .disp{font-family:var(--font-display);font-variation-settings:"SOFT" 100;font-weight:900;letter-spacing:-0.03em;line-height:.98;margin:0}
+.pg-partnerorders .serif{font-family:var(--font-display);font-variation-settings:"SOFT" 100;letter-spacing:-0.015em}
+.pg-partnerorders .ord{display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:24px;background:#fff;transition:opacity 220ms,background-color 220ms}
+.pg-partnerorders .ord[data-done="true"]{background:rgba(255,255,255,.55)}
+.pg-partnerorders .ord[data-done="true"] .what{text-decoration:line-through;color:#8a7466}
+.pg-partnerorders .when{font-size:12px;font-weight:800;padding:6px 11px;border-radius:999px;background:var(--butter)}
+.pg-partnerorders .pack{height:44px;padding:0 18px;border-radius:999px;border:0;font:inherit;font-weight:700;font-size:14px;cursor:pointer;background:var(--red);color:#fff;transition:background-color 160ms,color 160ms}
+.pg-partnerorders .pack[aria-pressed="true"]{background:var(--oven);color:var(--butter)}
+.pg-partnerorders .pack:focus-visible{outline:3px solid #f8b02c;outline-offset:3px}
+/* motion: content cascades in under a tab bar that stays put (view transition) */
+.pg-partnerorders .app .ph-shell__mmain>*{animation:ph-fade-up 620ms cubic-bezier(.2,.7,.1,1) both}
+.pg-partnerorders .app .ph-shell__mmain>:nth-child(2){animation-delay:60ms}.pg-partnerorders .app .ph-shell__mmain>:nth-child(3){animation-delay:120ms}.pg-partnerorders .app .ph-shell__mmain>:nth-child(4){animation-delay:180ms}.pg-partnerorders .app .ph-shell__mmain>:nth-child(5){animation-delay:240ms}.pg-partnerorders .app .ph-shell__mmain>:nth-child(n+6){animation-delay:300ms}
+.pg-partnerorders .lift{transition:transform 320ms cubic-bezier(.2,.7,.1,1),box-shadow 320ms cubic-bezier(.2,.7,.1,1)}
+.pg-partnerorders .lift:hover{transform:translateY(-3px)}.pg-partnerorders .lift:active{transform:scale(.985)}
+.pg-partnerorders .lift img{transition:transform 900ms cubic-bezier(.2,.7,.1,1)}.pg-partnerorders .lift:hover img{transform:scale(1.04)}
+@media (prefers-reduced-motion:reduce){.pg-partnerorders .app .ph-shell__mmain>*{animation:none}.pg-partnerorders .lift,.pg-partnerorders .lift img{transition:none}.pg-partnerorders .lift:hover,.pg-partnerorders .lift:hover img{transform:none}}

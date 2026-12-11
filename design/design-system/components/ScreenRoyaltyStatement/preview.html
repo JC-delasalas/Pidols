@@ -1,0 +1,113 @@
+<!-- @dsCard group="Pages" page height=1710 width=1440 subtitle="Franchisee Royalty Statement · desktop + print · Franchisee Owner" -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ScreenRoyaltyStatement — preview</title>
+<style>
+body{margin:0;padding:20px;background:var(--bg)}
+body.is-screen{padding:0}
+.pv{display:grid;gap:20px;align-content:start;align-items:start}
+.pv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;align-items:start}
+.pv-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.pv-demo{display:grid;gap:8px;align-content:start}
+.pv-label{margin:0;font-size:11px;line-height:16px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-subtle)}
+.pv-line{display:grid;grid-template-columns:160px 1fr;gap:12px;align-items:center}
+.pv-note{color:var(--ink-muted);font-size:13px;margin:0;font-weight:400}
+.pv-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.pv-kpis--5{grid-template-columns:repeat(5,minmax(0,1fr))}.pv-kpis--4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.pv-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}.pv-cols--2-1{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}.pv-cols--3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pv-split{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:start}
+.pv-icons{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:2px}
+.pv-icon{display:grid;justify-items:center;gap:6px;padding:12px 4px;border-radius:8px;font-size:11px;color:var(--ink-muted);text-align:center}.pv-icon svg{color:var(--ink)}.pv-icon:hover{background:var(--state-hover)}
+.pv-density{display:grid;gap:12px;padding:16px;border:1px dashed var(--border-strong);border-radius:12px;background:var(--surface);align-content:start}
+.pv-sumline b{white-space:nowrap}.pv-sumline{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--border)}.pv-sumline.is-strong{font-weight:700;font-size:15px;border-bottom:2px solid var(--ink)}
+.pv-shelf{display:grid}.pv-shelfrow{display:grid;grid-template-columns:1fr 220px;gap:16px;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)}.pv-shelfrow:last-child{border:0}
+.pv-shelfrow b{font-size:16px}
+.pv-phone-stage{display:flex;justify-content:center;gap:40px;padding:24px;background:var(--surface-sunken);min-height:900px}
+.pv-phonefig{margin:0;display:grid;gap:12px;justify-items:center}
+.pv-letterhead{align-items:center;gap:12px;padding-bottom:12px;border-bottom:2px solid var(--ink)}
+@media print{.pv-letterhead{display:flex!important}}
+.pv-phone{width:390px;height:844px;overflow:auto;border-radius:44px;border:10px solid var(--surface-inverse);background:var(--bg);box-shadow:var(--shadow-3)}
+.pv-phone .ph-shell--mobile{min-height:100%}
+.pv-q{margin:0 0 12px;line-height:22px}
+.pv-sticky{position:sticky;bottom:0;background:var(--bg);padding:8px 0;flex-wrap:nowrap}
+.pv-auditprog{display:grid;gap:8px}
+.pv-qcard .ph-card__body{padding-top:var(--ph-card-pad)}
+</style>
+</head>
+<body class="is-screen">
+<div id="root"></div>
+<script>
+(() => {
+  const P = window.Pidols;
+  const S = P.sample;
+  const { useState, useEffect, useMemo, useRef } = React;
+  function App() {
+    const rows = [
+      { id: "STB-01", branch: "Sto. Tomas \u2013 Poblacion", gross: 1236480, disc: 41270, ret: 11010 },
+      { id: "TAN-02", branch: "Tanauan \u2013 J.P. Laurel", gross: 1003150, disc: 32640, ret: 8110 },
+      { id: "LIP-03", branch: "Lipa \u2013 Ayala Highway", gross: 646320, disc: 21980, ret: 5440 }
+    ].map((r) => {
+      const net = r.gross - r.disc - r.ret;
+      return { ...r, net, royalty: net * 0.05, mf: net * 0.02 };
+    });
+    const sum = (k) => rows.reduce((a, r) => a + r[k], 0);
+    const fees = sum("royalty") + sum("mf");
+    const vat = fees * 0.12;
+    const credit = 5531 * 1.12;
+    const due = fees + vat - credit;
+    const nav = [{ label: "", items: [{ id: "home", label: "My branches", icon: "store" }, { id: "orders", label: "Orders & deliveries", icon: "truck" }, { id: "statements", label: "Royalty statements", icon: "receipt", badge: 1 }, { id: "audits", label: "QA audits", icon: "clipboard-check" }, { id: "agreement", label: "Franchise agreement", icon: "file-text" }, { id: "support", label: "Help from HQ", icon: "circle-help" }] }];
+    const Line = ({ label, value, strong, minus, note }) => /* @__PURE__ */ React.createElement("div", { className: "pv-sumline" + (strong ? " is-strong" : "") }, /* @__PURE__ */ React.createElement("span", null, label, note && /* @__PURE__ */ React.createElement("span", { className: "pv-note" }, " \xB7 ", note)), /* @__PURE__ */ React.createElement("b", { className: "ph-num" }, minus ? "\u2212" : "", P.format.peso(value, { decimals: 2 })));
+    return /* @__PURE__ */ React.createElement(
+      P.AppShell,
+      {
+        logoSrc: S.logo,
+        brand: "Pidol's Franchise",
+        nav,
+        active: "statements",
+        user: S.people.owner,
+        notifications: 1,
+        sync: { state: "online", lastSynced: "6:40 AM" },
+        header: /* @__PURE__ */ React.createElement(P.ScopeSwitcher, { path: [{ level: "Franchisee", label: "Sto. Tomas Bread Ventures Corp." }], options: { Branch: rows.map((r) => ({ id: r.id, label: r.branch, meta: r.id })) } })
+      },
+      /* @__PURE__ */ React.createElement(
+        P.PageHeader,
+        {
+          breadcrumbs: /* @__PURE__ */ React.createElement(P.Breadcrumbs, { items: [{ label: "Royalty statements" }, { label: "November 2026" }] }),
+          eyebrow: "Royalty & marketing-fund statement",
+          title: "November 2026",
+          description: "Statement RS-2611-0031 \xB7 3 branches \xB7 issued 1 Dec 2026 \xB7 due 15 Dec 2026",
+          actions: /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement(P.Button, { variant: "secondary", icon: "printer", onClick: () => window.print() }, "Print / PDF"), /* @__PURE__ */ React.createElement(P.Button, { variant: "secondary", icon: "download" }, "Excel"), /* @__PURE__ */ React.createElement(P.Button, { icon: "hand-coins" }, "Pay ", P.format.peso(due, { decimals: 2 }))),
+          meta: /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement(P.StatusPill, { status: "due" }), /* @__PURE__ */ React.createElement("span", null, "Agreement FA-2023-014 \xB7 Royalty 5% \xB7 Marketing fund 2% of net sales"))
+        }
+      ),
+      /* @__PURE__ */ React.createElement(P.Banner, { tone: "info", title: "Partial waiver applied" }, "HQ waived the marketing fund for 18\u201320 Nov (Typhoon closure, approved 5 Dec by Teresa Pidol-Ocampo)."),
+      /* @__PURE__ */ React.createElement("div", { className: "pv-kpis pv-kpis--4" }, /* @__PURE__ */ React.createElement(P.KpiTile, { label: "Net sales basis", value: P.format.peso(sum("net"), { compact: true }), delta: 0.061 }), /* @__PURE__ */ React.createElement(P.KpiTile, { label: "Royalty (5%)", value: P.format.peso(sum("royalty")) }), /* @__PURE__ */ React.createElement(P.KpiTile, { label: "Marketing fund (2%)", value: P.format.peso(sum("mf")) }), /* @__PURE__ */ React.createElement(P.KpiTile, { label: "Amount due", value: P.format.peso(due, { decimals: 2 }), footnote: "Due 15 Dec 2026 \xB7 4 days left" })),
+      /* @__PURE__ */ React.createElement("div", { className: "ph-print-only pv-letterhead" }, /* @__PURE__ */ React.createElement("img", { src: S.logo, alt: "Pidol's Bakeshop", width: "56", height: "56" }), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("b", null, "Pidol's Bakeshop \xB7 Franchise HQ"), /* @__PURE__ */ React.createElement("br", null), "Manila \xB7 TIN on file \xB7 statements@pidols.example")),
+      /* @__PURE__ */ React.createElement(P.Card, { title: "Fees by branch", subtitle: "All amounts in Philippine pesos, VAT-exclusive", padding: "none" }, /* @__PURE__ */ React.createElement(
+        P.DataTable,
+        {
+          caption: "Fees by branch, November 2026",
+          selectable: false,
+          rows,
+          columns: [
+            { key: "branch", header: "Branch", width: 210, render: (r) => /* @__PURE__ */ React.createElement("span", null, /* @__PURE__ */ React.createElement("b", null, r.branch), " ", /* @__PURE__ */ React.createElement("span", { className: "ph-mono pv-note" }, r.id)) },
+            { key: "gross", header: "Gross sales", type: "money", width: 130 },
+            { key: "disc", header: "SC/PWD disc.", type: "money", width: 120, render: (r) => "\u2212" + P.format.peso(r.disc) },
+            { key: "ret", header: "Returns", type: "money", width: 100, render: (r) => "\u2212" + P.format.peso(r.ret) },
+            { key: "net", header: "Net sales", type: "money", width: 130 },
+            { key: "royalty", header: "Royalty 5%", type: "money", width: 120, render: (r) => P.format.peso(r.royalty, { decimals: 2 }) },
+            { key: "mf", header: "Mktg fund 2%", type: "money", width: 120, render: (r) => P.format.peso(r.mf, { decimals: 2 }) }
+          ],
+          totals: { gross: sum("gross"), disc: sum("disc"), ret: sum("ret"), net: sum("net"), royalty: sum("royalty"), mf: sum("mf") }
+        }
+      )),
+      /* @__PURE__ */ React.createElement("div", { className: "pv-cols pv-cols--3" }, /* @__PURE__ */ React.createElement(P.Card, { title: "Amount due", subtitle: "RS-2611-0031" }, /* @__PURE__ */ React.createElement("div", { className: "pv-sum" }, /* @__PURE__ */ React.createElement(Line, { label: "Royalty", value: sum("royalty") }), /* @__PURE__ */ React.createElement(Line, { label: "Marketing fund", value: sum("mf") }), /* @__PURE__ */ React.createElement(Line, { label: "Subtotal", value: fees, strong: true }), /* @__PURE__ */ React.createElement(Line, { label: "VAT 12%", value: vat }), /* @__PURE__ */ React.createElement(Line, { label: "Waiver credit", note: "MF 18\u201320 Nov incl. VAT", value: credit, minus: true }), /* @__PURE__ */ React.createElement(Line, { label: "Amount due", value: due, strong: true })), /* @__PURE__ */ React.createElement("div", { className: "ph-stack-sm", style: { marginTop: 16 } }, /* @__PURE__ */ React.createElement(P.RadioGroup, { label: "Pay with", defaultValue: "bank", options: [{ value: "bank", label: "Bank transfer (BPI \xB7 InstaPay/PESONet)" }, { value: "gcash", label: "GCash for Business" }, { value: "check", label: "Check pick-up", description: "Must clear by 15 Dec" }] }), /* @__PURE__ */ React.createElement(P.Button, { fullWidth: true, icon: "hand-coins" }, "Pay ", P.format.peso(due, { decimals: 2 })), /* @__PURE__ */ React.createElement("p", { className: "pv-note" }, "A 2% late fee applies to unpaid balances after 22 Dec 2026."))), /* @__PURE__ */ React.createElement(P.Card, { title: "Statement history" }, /* @__PURE__ */ React.createElement(P.ApprovalTimeline, { steps: [{ label: "Generated from POS", status: "done", actor: "System", time: "1 Dec, 6:00 AM" }, { label: "Reviewed by Franchise Manager", status: "done", actor: "Jun Villanueva", time: "1 Dec, 9:15 AM" }, { label: "Waiver credit applied", status: "done", actor: "Teresa Pidol-Ocampo", time: "5 Dec, 3:02 PM" }, { label: "Payment", status: "current", time: "due 15 Dec" }, { label: "Official receipt issued", status: "pending" }] })), /* @__PURE__ */ React.createElement(P.Card, { title: "Changes to this statement" }, /* @__PURE__ */ React.createElement(P.AuditLog, { dense: true, entries: [{ actor: "Teresa Pidol-Ocampo", role: "HQ Executive", action: "applied waiver to", entity: "RS-2611-0031", diff: [{ field: "Credit", from: "\u20B10.00", to: "\u2212\u20B16,194.72" }], reason: "Typhoon closure, 3 days", time: "5 Dec", source: "web" }, { actor: "System", role: "POS sync", action: "restated returns for", entity: "LIP-03", diff: [{ field: "Returns", from: "\u20B14,980.00", to: "\u20B15,440.00" }], time: "1 Dec", source: "sync" }] })))
+    );
+  }
+  ReactDOM.createRoot(document.getElementById("root")).render(/* @__PURE__ */ React.createElement(App, null));
+})();
+</script>
+</body>
+</html>

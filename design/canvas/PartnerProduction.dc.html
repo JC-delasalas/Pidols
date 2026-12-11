@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Partner app · Production (branch tablet)</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/pidols/assets/Developer/pidols-hq.tokens.css">
+<link rel="stylesheet" href="ds/pidols/components/bundle.css">
+<script src="ds/pidols/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:#fbf5ee}
+.tab{--oven:#24120c;--butter:#f0b04f;--crust:#46281e;--flour:#fbf5ee;--flour-mute:#dccbbd;--red:#cd080d;--red-ink:#a9090b;--ube:#5e33a2;--bg:#fbf5ee;font-family:var(--font-sans);color:var(--oven);-webkit-font-smoothing:antialiased}
+.tab *{box-sizing:border-box}
+.tab .ph-shell__tmain{padding:20px 22px 28px;gap:18px}
+.tab .ph-board__track{background:var(--flour);border-color:rgba(36,18,12,.1)}
+.tab .ph-board__now{background:var(--red)}
+.tab .ph-board__now span{background:var(--red)}
+.disp{font-family:var(--font-display);font-variation-settings:"SOFT" 100;font-weight:900;letter-spacing:-0.03em;line-height:.98;margin:0}
+.serif{font-family:var(--font-display);font-variation-settings:"SOFT" 100;letter-spacing:-0.015em}
+.num{font-variant-numeric:tabular-nums lining-nums}
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px}
+.tile{background:#fff;border-radius:26px;padding:22px;min-width:0}
+.stat{display:flex;justify-content:space-between;align-items:baseline;padding:12px 0;border-top:1px solid rgba(36,18,12,.12)}
+.stat:first-of-type{border-top:0}
+.stat span{font-size:15px;color:var(--crust)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin:0;font-size:15px}
+.kv dt{color:var(--crust)}.kv dd{margin:0;font-weight:700}
+.tab .ph-shell__tmain>*{animation:ph-fade-up 620ms cubic-bezier(.2,.7,.1,1) both}
+.tab .ph-shell__tmain>:nth-child(2){animation-delay:80ms}.tab .ph-shell__tmain>:nth-child(3){animation-delay:160ms}.tab .ph-shell__tmain>:nth-child(n+4){animation-delay:240ms}
+@media (prefers-reduced-motion:reduce){.tab .ph-shell__tmain>*{animation:none}}
+</style>
+</helmet>
+<div class="tab ph-motion" style="width: 1194px; height: 834px; overflow-y: auto; background: var(--flour);">
+<x-import component-from-global-scope="Pidols.AppShell" tone="brand" variant="tablet" logo-src="/_blob/79134c81b99ee234e8067c93321a5882" title="Production" subtitle="Sto. Tomas, Fri 11 Dec" nav="{{nav}}" active="bake" user="{{user}}" sync="{{sync}}">
+<div class="bento">
+<section class="tile" aria-labelledby="next-h" style="grid-column: span 8; padding: 0; overflow: hidden; background: var(--oven); color: var(--flour); display: grid; grid-template-columns: minmax(0,1fr) 300px; min-height: 230px;">
+<div style="padding: 26px 28px; display: flex; flex-direction: column; gap: 10px; justify-content: center;">
+<p style="margin: 0; font-size: 14px; font-weight: 700; color: var(--butter);">Next into the oven</p>
+<h1 id="next-h" class="disp" style="font-size: 40px; color: var(--flour);">Pandesal, 25 packs</h1>
+<p style="margin: 0; font-size: 16px; color: var(--flour-mute);">Deck Oven 1, in at 7:40 AM, out at 8:05 AM. Proofing now. 4 packs are reserved for Bread Club pickups.</p>
+<div style="padding-top: 6px;"><x-import component-from-global-scope="Pidols.Button" size="lg" icon="flame">Start baking</x-import></div>
+</div>
+<img src="/_blob/abb96d7f90ecf261145881c6f0049902" alt="" style="width: 100%; height: 100%; object-fit: cover; object-position: 30% 65%; display: block; -webkit-mask-image: linear-gradient(90deg,transparent 0,#000 30%); mask-image: linear-gradient(90deg,transparent 0,#000 30%);">
+</section>
+<section class="tile" aria-labelledby="day-h" style="grid-column: span 4; background: var(--butter); display: flex; flex-direction: column; justify-content: center;">
+<h2 id="day-h" class="serif" style="margin: 0 0 6px; font-size: 22px; font-weight: 800;">Today so far</h2>
+<div class="stat"><span>Batches done</span><b class="disp num" style="font-size: 30px;">4 of 12</b></div>
+<div class="stat"><span>Yield vs plan</span><b class="disp num" style="font-size: 30px;">98%</b></div>
+<div class="stat"><span>Club reserved</span><b class="disp num" style="font-size: 30px;">14</b></div>
+</section>
+
+<section class="tile" aria-labelledby="board-h" style="grid-column: span 12;">
+<div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px;"><h2 id="board-h" class="serif" style="margin: 0; font-size: 24px; font-weight: 800;">Bake schedule</h2><p style="margin: 0; font-size: 14px; color: var(--crust);">Tap a batch to see it</p></div>
+<x-import component-from-global-scope="Pidols.BakeBoard" ovens="{{ovens}}" batches="{{batches}}" start-hour="{{sh}}" end-hour="{{eh}}" now="{{now}}" selected="{{sel}}" on-select="{{pick}}" density="touch"></x-import>
+</section>
+
+<section class="tile" aria-labelledby="sel-h" style="grid-column: span 5; display: flex; flex-direction: column; gap: 14px;">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px;"><h2 id="sel-h" class="serif" style="margin: 0; font-size: 24px; font-weight: 800;">{{b.product}}</h2><x-import component-from-global-scope="Pidols.StatusPill" status="{{b.stage}}" size="sm"></x-import></div>
+<dl class="kv">
+<dt>Batch</dt><dd>{{b.id}}, {{b.ovenName}}</dd>
+<dt>Proof</dt><dd class="num">{{b.proof}}</dd>
+<dt>Bake</dt><dd class="num">{{b.bake}}</dd>
+<dt>Planned</dt><dd class="num">{{b.planned}}</dd>
+</dl>
+<x-import component-from-global-scope="Pidols.QuantityStepper" label="Actual yield" value="{{yieldQty}}" on-change="{{setYield}}" unit="{{b.unit}}" max="{{b.max}}" hint="Count what came out of the oven, including rejects."></x-import>
+<div style="display: flex; gap: 10px; flex-wrap: wrap;"><x-import component-from-global-scope="Pidols.Button" size="lg" icon="circle-check">Mark batch done</x-import><x-import component-from-global-scope="Pidols.Button" size="lg" variant="secondary">Log wastage</x-import></div>
+</section>
+<section class="tile" aria-labelledby="shelf-h" style="grid-column: span 7; display: flex; flex-direction: column; gap: 14px;">
+<h2 id="shelf-h" class="serif" style="margin: 0; font-size: 24px; font-weight: 800;">On the shelf</h2>
+<sc-for list="{{shelf}}" as="s" hint-placeholder-count="6">
+<x-import component-from-global-scope="Pidols.FreshnessTimer" variant="bar" show-name="{{yes}}" product="{{s.name}}" baked-at="{{s.bakedAt}}" window-mins="{{s.windowMins}}" now="{{now}}" sold-out="{{s.soldOut}}"></x-import>
+</sc-for>
+</section>
+</div>
+</x-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1194,"height":834}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { sel: 'B-0413', yieldQty: {} }; }
+  renderVals() {
+    const P = window.Pidols, S = P.sample, f = P.format, now = S.today;
+    const raw = S.batches.find((x) => x.id === this.state.sel) || S.batches[0];
+    const stage = +now < +raw.proofStart ? 'planned' : +now < +raw.bakeStart ? 'proofing' : +now < +raw.bakeEnd ? 'baking' : 'ready';
+    const oven = S.ovens.find((o) => o.id === raw.oven);
+    const yq = this.state.yieldQty[raw.id] ?? (raw.actual ?? 0);
+    return {
+      nav: [{ id: 'today', label: 'Today', icon: 'layout-dashboard' }, { id: 'bake', label: 'Production', icon: 'flame' }, { id: 'club', label: 'Club orders', icon: 'receipt' }, { id: 'stock', label: 'Stock', icon: 'package' }, { id: 'waste', label: 'Wastage', icon: 'trash-2' }],
+      user: { name: 'Rico Dimaculangan', role: 'Head baker' }, sync: { state: 'online' },
+      ovens: S.ovens, batches: S.batches, sh: 3, eh: 12, now, sel: this.state.sel, pick: (id) => this.setState({ sel: id }),
+      b: { id: raw.id, product: raw.product, stage, ovenName: oven ? oven.name : '', unit: raw.unit || 'pcs', max: raw.qty + 10,
+        proof: f.time(raw.proofStart) + ' to ' + f.time(raw.bakeStart), bake: f.time(raw.bakeStart) + ' to ' + f.time(raw.bakeEnd), planned: raw.qty + ' ' + (raw.unit || 'pcs') },
+      yieldQty: yq, setYield: (v) => this.setState({ yieldQty: { ...this.state.yieldQty, [raw.id]: v } }),
+      shelf: S.shelf.map((s) => ({ ...s, soldOut: s.state === 'sold-out' })), yes: true
+    };
+  }
+}
+</script>
+</body>
+</html>

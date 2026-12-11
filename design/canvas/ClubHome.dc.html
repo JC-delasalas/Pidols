@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Premium Bread Club · Home</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/pidols/assets/Developer/pidols-hq.tokens.css">
+<link rel="stylesheet" href="ds/pidols/components/bundle.css">
+<script src="ds/pidols/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:#fbf5ee}
+.app{--oven:#24120c;--butter:#f0b04f;--crust:#46281e;--flour:#fbf5ee;--flour-mute:#dccbbd;--red:#cd080d;--red-ink:#a9090b;--ube:#5e33a2;--bg:#fbf5ee;font-family:var(--font-sans);color:var(--oven);-webkit-font-smoothing:antialiased}
+.app *{box-sizing:border-box}
+.disp{font-family:var(--font-display);font-variation-settings:"SOFT" 100;font-weight:900;letter-spacing:-0.03em;line-height:.98;margin:0}
+.serif{font-family:var(--font-display);font-variation-settings:"SOFT" 100;letter-spacing:-0.015em}
+.num{font-variant-numeric:tabular-nums lining-nums}
+.pill{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 20px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;transition:transform 150ms cubic-bezier(.2,.7,.1,1)}
+.pill:active{transform:scale(.97)}
+.pill:focus-visible,.qa:focus-visible{outline:3px solid #f8b02c;outline-offset:3px}
+.qa{display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;color:var(--oven);font-size:12px;font-weight:700;text-align:center}
+.qa span.i{width:58px;height:58px;border-radius:50%;background:var(--oven);display:flex;align-items:center;justify-content:center}
+.qa svg{width:24px;height:24px;stroke:var(--butter);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* motion: content cascades in under a tab bar that stays put (view transition) */
+.app .ph-shell__mmain>*{animation:ph-fade-up 620ms cubic-bezier(.2,.7,.1,1) both}
+.app .ph-shell__mmain>:nth-child(2){animation-delay:60ms}.app .ph-shell__mmain>:nth-child(3){animation-delay:120ms}.app .ph-shell__mmain>:nth-child(4){animation-delay:180ms}.app .ph-shell__mmain>:nth-child(5){animation-delay:240ms}.app .ph-shell__mmain>:nth-child(n+6){animation-delay:300ms}
+.lift{transition:transform 320ms cubic-bezier(.2,.7,.1,1),box-shadow 320ms cubic-bezier(.2,.7,.1,1)}
+.lift:hover{transform:translateY(-3px)}.lift:active{transform:scale(.985)}
+.lift img{transition:transform 900ms cubic-bezier(.2,.7,.1,1)}.lift:hover img{transform:scale(1.04)}
+@media (prefers-reduced-motion:reduce){.app .ph-shell__mmain>*{animation:none}.lift,.lift img{transition:none}.lift:hover,.lift:hover img{transform:none}}
+</style>
+</helmet>
+<div class="app" style="width: 390px; height: 844px; overflow-y: auto; background: var(--flour);">
+<x-import component-from-global-scope="Pidols.AppShell" tone="brand" variant="mobile" logo-src="/_blob/79134c81b99ee234e8067c93321a5882" title="Premium Bread Club" subtitle="Sto. Tomas branch" nav="{{nav}}" active="home">
+
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; padding-top: 6px;">
+<div><p style="margin: 0 0 6px; font-size: 15px; color: var(--crust);">Magandang umaga,</p><h1 class="disp" style="font-size: 40px;">Maria.</h1></div>
+<div style="display: flex; gap: 8px; align-items: center;"><a class="pill" href="ClubPlans.dc.html" style="height: 34px; padding: 0 14px; font-size: 13px; background: var(--butter); color: var(--oven);">Gold plan</a><a class="pill" href="ClubAccount.dc.html" aria-label="Your account" style="width: 44px; height: 44px; padding: 0; background: var(--oven); color: var(--butter); font-family: var(--font-display); font-weight: 900; font-size: 15px;">MS</a></div>
+</div>
+
+<a class="lift" href="ClubShop.dc.html" style="display: block; text-decoration: none; color: #fff; border-radius: 28px; overflow: hidden; background: var(--ube); box-shadow: 0 22px 40px -24px rgba(94,51,162,.9);" aria-label="Pre-order this month's Ube Cheese Ensaymada">
+<img src="/_blob/4a9c291d69fa827d77ad5e5340a28038" alt="Ube cheese ensaymada with purple ube glaze and grated cheese" style="width: 100%; height: 230px; object-fit: cover; object-position: 50% 58%; display: block; -webkit-mask-image: linear-gradient(180deg,#000 72%,transparent 100%); mask-image: linear-gradient(180deg,#000 72%,transparent 100%);">
+<div style="padding: 0 22px 22px; margin-top: -18px; position: relative; display: flex; flex-direction: column; gap: 10px;">
+<p style="margin: 0; font-size: 13px; font-weight: 700; color: #f7c873;">Only in the Club this December</p>
+<p class="disp" style="font-size: 34px; color: #fff;">Ube Cheese Ensaymada</p>
+<div style="display: flex; justify-content: space-between; align-items: center; padding-top: 4px;">
+<span class="num" style="font-size: 20px; font-weight: 800;">[PRICE]</span>
+<span class="pill" style="background: var(--butter); color: var(--oven);">Pre-order</span>
+</div>
+</div>
+</a>
+
+<nav aria-label="Shortcuts" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px;">
+<a class="qa" href="ClubShop.dc.html"><span class="i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 5 0 0 1 16 0v1H4z"></path><path d="M5 12l1.5 7h11L19 12"></path></svg></span>Order bread</a>
+<a class="qa" href="ClubShop.dc.html"><span class="i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"></path><path d="M9 8h6M9 12h6"></path></svg></span>My orders</a>
+<a class="qa" href="ClubPlans.dc.html"><span class="i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h18v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="M3 9l2.5-5h13L21 9"></path></svg></span>My plan</a>
+<a class="qa" href="#rewards"><span class="i"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v10M9.5 9.5h3.75a1.75 1.75 0 0 1 0 3.5h-2.5a1.75 1.75 0 0 0 0 3.5H14.5"></path></svg></span>Rewards</a>
+</nav>
+
+<section aria-labelledby="sub-h" style="background: var(--butter); border-radius: 28px; padding: 22px; display: flex; flex-direction: column; gap: 14px;">
+<div style="display: flex; justify-content: space-between; align-items: baseline;"><h2 id="sub-h" class="serif" style="margin: 0; font-size: 24px; font-weight: 800;">Your Gold plan</h2><span style="font-size: 13px; font-weight: 700;">Active</span></div>
+<p style="margin: 0; font-size: 15px; line-height: 1.45;">4 premium bread boxes a month, one every Saturday.</p>
+<x-import component-from-global-scope="Pidols.ProgressBar" value="{{two}}" max="{{four}}" label="2 of 4 boxes received in December" show-value="{{yes}}"></x-import>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; border-top: 1.5px solid rgba(36,18,12,.25); padding-top: 14px;">
+<div><p style="margin: 0; font-size: 12px; color: var(--crust); font-weight: 700;">Next box</p><p style="margin: 2px 0 0; font-weight: 800;">Sat 19 Dec, 7:00 AM</p></div>
+<a class="pill" href="ClubPlans.dc.html" style="height: 40px; background: var(--oven); color: var(--flour);">Manage</a>
+</div>
+</section>
+
+<section aria-labelledby="up-h" style="display: flex; flex-direction: column; gap: 12px;">
+<h2 id="up-h" class="serif" style="margin: 0; font-size: 24px; font-weight: 800;">Coming up</h2>
+<a class="lift" href="ClubTrack.dc.html" aria-label="Track your order for tomorrow, 7:00 AM" style="display: flex; gap: 14px; align-items: center; background: #fff; border-radius: 24px; padding: 12px 16px 12px 12px; box-shadow: 0 1px 0 rgba(36,18,12,.08); text-decoration: none; color: var(--oven);">
+<img src="/_blob/facc13056c8c96f112f85fc3232367c0" alt="" style="width: 76px; height: 76px; flex: none; border-radius: 18px; object-fit: cover;">
+<div style="flex: 1; min-width: 0;">
+<p style="margin: 0; font-weight: 800; font-size: 15px;">Tomorrow, 7:00 AM</p>
+<p style="margin: 3px 0 6px; font-size: 13px; color: var(--crust); line-height: 1.4;">Pandesal 25 pcs × 2, Ensaymada × 4 · Pick up at Sto. Tomas</p>
+<x-import component-from-global-scope="Pidols.StatusPill" status="approved" size="sm">Confirmed</x-import>
+</div>
+<span aria-hidden="true" style="font-size: 22px; color: #8a7466;">›</span>
+</a>
+</section>
+
+<section id="rewards" aria-labelledby="rw-h" style="background: var(--oven); color: var(--flour); border-radius: 28px; padding: 22px; display: flex; flex-direction: column; gap: 6px;">
+<h2 id="rw-h" style="margin: 0; font-size: 14px; font-weight: 700; color: var(--butter);">Pidol's Rewards</h2>
+<p class="disp num" style="font-size: 48px; color: var(--flour);"><x-import component-from-global-scope="Pidols.CountUp" value="{{points}}"></x-import> <span style="font-size: 20px; font-family: var(--font-sans); font-weight: 600; letter-spacing: 0;">points</span></p>
+<p style="margin: 0; font-size: 14px; line-height: 1.45; color: var(--flour-mute);">260 more for a free box of Cinnamon Rolls. [CONFIRM rewards rules]</p>
+</section>
+
+</x-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      nav: [{ id: 'home', label: 'Home', icon: 'layout-dashboard' }, { id: 'shop', label: 'Order', icon: 'croissant' }, { id: 'orders', label: 'Orders', icon: 'receipt', badge: 1 }, { id: 'plan', label: 'Plan', icon: 'package' }, { id: 'me', label: 'Account', icon: 'user' }],
+      two: 2, four: 4, yes: true, points: 1240
+    };
+  }
+}
+</script>
+</body>
+</html>

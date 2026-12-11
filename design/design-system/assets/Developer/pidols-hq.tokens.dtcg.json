@@ -1,0 +1,3093 @@
+{
+  "$description": "Pidol's HQ design tokens (W3C DTCG format). Tiers: primitive -> semantic -> component. Modes (light, dark, bright) live in $extensions.com.pidols.modes on semantic tokens.",
+  "primitive": {
+    "color": {
+      "red": {
+        "50": {
+          "$type": "color",
+          "$value": "#fff4f2"
+        },
+        "100": {
+          "$type": "color",
+          "$value": "#ffe7e3"
+        },
+        "200": {
+          "$type": "color",
+          "$value": "#ffc9c0"
+        },
+        "300": {
+          "$type": "color",
+          "$value": "#fea295"
+        },
+        "400": {
+          "$type": "color",
+          "$value": "#fe6a5b"
+        },
+        "500": {
+          "$type": "color",
+          "$value": "#f01818"
+        },
+        "600": {
+          "$type": "color",
+          "$value": "#cd080d"
+        },
+        "700": {
+          "$type": "color",
+          "$value": "#a9090b"
+        },
+        "800": {
+          "$type": "color",
+          "$value": "#870909"
+        },
+        "900": {
+          "$type": "color",
+          "$value": "#690404"
+        },
+        "950": {
+          "$type": "color",
+          "$value": "#470403"
+        },
+        "$description": "Pidol's Red, sampled from the logo wordmark (red-500 = #f01818). Brand and primary action only; danger reuses it with an icon."
+      },
+      "orange": {
+        "50": {
+          "$type": "color",
+          "$value": "#fff4ee"
+        },
+        "100": {
+          "$type": "color",
+          "$value": "#ffe4d4"
+        },
+        "200": {
+          "$type": "color",
+          "$value": "#fccbad"
+        },
+        "300": {
+          "$type": "color",
+          "$value": "#f6ab7c"
+        },
+        "400": {
+          "$type": "color",
+          "$value": "#ee8233"
+        },
+        "500": {
+          "$type": "color",
+          "$value": "#d36a0f"
+        },
+        "600": {
+          "$type": "color",
+          "$value": "#b35909"
+        },
+        "700": {
+          "$type": "color",
+          "$value": "#924807"
+        },
+        "800": {
+          "$type": "color",
+          "$value": "#733806"
+        },
+        "900": {
+          "$type": "color",
+          "$value": "#552702"
+        },
+        "950": {
+          "$type": "color",
+          "$value": "#3a1801"
+        },
+        "$description": "Bakeshop Orange, sampled from the BAKESHOP lettering (orange-400 = #ee8233). Accent, data-viz slot 1, sequential ramp."
+      },
+      "gold": {
+        "50": {
+          "$type": "color",
+          "$value": "#fbf4e9"
+        },
+        "100": {
+          "$type": "color",
+          "$value": "#f7e6cf"
+        },
+        "200": {
+          "$type": "color",
+          "$value": "#f0d1a5"
+        },
+        "300": {
+          "$type": "color",
+          "$value": "#f8b02c"
+        },
+        "400": {
+          "$type": "color",
+          "$value": "#da9b2a"
+        },
+        "500": {
+          "$type": "color",
+          "$value": "#be8304"
+        },
+        "600": {
+          "$type": "color",
+          "$value": "#a06d00"
+        },
+        "700": {
+          "$type": "color",
+          "$value": "#825801"
+        },
+        "800": {
+          "$type": "color",
+          "$value": "#634305"
+        },
+        "900": {
+          "$type": "color",
+          "$value": "#493002"
+        },
+        "950": {
+          "$type": "color",
+          "$value": "#311f01"
+        },
+        "$description": "Sun Gold, sampled from the logo sun (gold-300 = #f8b02c). Highlights, warning, 'aging' freshness."
+      },
+      "cocoa": {
+        "50": {
+          "$type": "color",
+          "$value": "#fcf5f3"
+        },
+        "100": {
+          "$type": "color",
+          "$value": "#f7e9e5"
+        },
+        "200": {
+          "$type": "color",
+          "$value": "#f0d6cd"
+        },
+        "300": {
+          "$type": "color",
+          "$value": "#e5bdb0"
+        },
+        "400": {
+          "$type": "color",
+          "$value": "#d3a08f"
+        },
+        "500": {
+          "$type": "color",
+          "$value": "#b47d6a"
+        },
+        "600": {
+          "$type": "color",
+          "$value": "#905e4d"
+        },
+        "700": {
+          "$type": "color",
+          "$value": "#6c4133"
+        },
+        "800": {
+          "$type": "color",
+          "$value": "#46281e"
+        },
+        "900": {
+          "$type": "color",
+          "$value": "#341c14"
+        },
+        "950": {
+          "$type": "color",
+          "$value": "#24120c"
+        },
+        "$description": "Cocoa brown, anchored on the logo's hair and outline (cocoa-800 = #46281e). Warm browns for illustration-free brand moments."
+      },
+      "flour": {
+        "0": {
+          "$type": "color",
+          "$value": "#fffdfb"
+        },
+        "25": {
+          "$type": "color",
+          "$value": "#fef9f4"
+        },
+        "50": {
+          "$type": "color",
+          "$value": "#fbf5ee"
+        },
+        "100": {
+          "$type": "color",
+          "$value": "#f4ece5"
+        },
+        "200": {
+          "$type": "color",
+          "$value": "#e6ded5"
+        },
+        "300": {
+          "$type": "color",
+          "$value": "#d1c9c0"
+        },
+        "400": {
+          "$type": "color",
+          "$value": "#ada59b"
+        },
+        "500": {
+          "$type": "color",
+          "$value": "#8c8379"
+        },
+        "600": {
+          "$type": "color",
+          "$value": "#736a61"
+        },
+        "700": {
+          "$type": "color",
+          "$value": "#5b5249"
+        },
+        "800": {
+          "$type": "color",
+          "$value": "#433c34"
+        },
+        "900": {
+          "$type": "color",
+          "$value": "#2f2922"
+        },
+        "925": {
+          "$type": "color",
+          "$value": "#251f19"
+        },
+        "950": {
+          "$type": "color",
+          "$value": "#1d1914"
+        },
+        "975": {
+          "$type": "color",
+          "$value": "#15110d"
+        },
+        "$description": "Flour neutrals: warm greys for surfaces, text and borders in every theme."
+      },
+      "pandan": {
+        "50": {
+          "$type": "color",
+          "$value": "#f0faf2"
+        },
+        "100": {
+          "$type": "color",
+          "$value": "#ddf4e2"
+        },
+        "200": {
+          "$type": "color",
+          "$value": "#bee9c8"
+        },
+        "300": {
+          "$type": "color",
+          "$value": "#96daa8"
+        },
+        "400": {
+          "$type": "color",
+          "$value": "#66c684"
+        },
+        "500": {
+          "$type": "color",
+          "$value": "#38ad64"
+        },
+        "600": {
+          "$type": "color",
+          "$value": "#1a924d"
+        },
+        "700": {
+          "$type": "color",
+          "$value": "#04763a"
+        },
+        "800": {
+          "$type": "color",
+          "$value": "#005a2b"
+        },
+        "900": {
+          "$type": "color",
+          "$value": "#04411e"
+        },
+        "950": {
+          "$type": "color",
+          "$value": "#032b13"
+        },
+        "$description": "Pandan green. Success and 'fresh' freshness state."
+      },
+      "ube": {
+        "50": {
+          "$type": "color",
+          "$value": "#f9f5ff"
+        },
+        "100": {
+          "$type": "color",
+          "$value": "#f2e8fe"
+        },
+        "200": {
+          "$type": "color",
+          "$value": "#e6d3ff"
+        },
+        "300": {
+          "$type": "color",
+          "$value": "#d6b7fb"
+        },
+        "400": {
+          "$type": "color",
+          "$value": "#c198f1"
+        },
+        "500": {
+          "$type": "color",
+          "$value": "#a979dd"
+        },
+        "600": {
+          "$type": "color",
+          "$value": "#8e61be"
+        },
+        "700": {
+          "$type": "color",
+          "$value": "#734b9c"
+        },
+        "800": {
+          "$type": "color",
+          "$value": "#583879"
+        },
+        "900": {
+          "$type": "color",
+          "$value": "#402857"
+        },
+        "950": {
+          "$type": "color",
+          "$value": "#2a1a3b"
+        },
+        "$description": "Ube purple. 'Day-old' freshness state and data-viz slot 4."
+      },
+      "asul": {
+        "50": {
+          "$type": "color",
+          "$value": "#f2f7ff"
+        },
+        "100": {
+          "$type": "color",
+          "$value": "#e2eeff"
+        },
+        "200": {
+          "$type": "color",
+          "$value": "#c7dffe"
+        },
+        "300": {
+          "$type": "color",
+          "$value": "#a4cafd"
+        },
+        "400": {
+          "$type": "color",
+          "$value": "#75b0ff"
+        },
+        "500": {
+          "$type": "color",
+          "$value": "#4b94f3"
+        },
+        "600": {
+          "$type": "color",
+          "$value": "#347ad3"
+        },
+        "700": {
+          "$type": "color",
+          "$value": "#2461ae"
+        },
+        "800": {
+          "$type": "color",
+          "$value": "#184a87"
+        },
+        "900": {
+          "$type": "color",
+          "$value": "#113562"
+        },
+        "950": {
+          "$type": "color",
+          "$value": "#0a2342"
+        },
+        "$description": "Asul blue. Focus ring, links, info status and data-viz slot 2."
+      }
+    },
+    "dimension": {
+      "space": {
+        "0": {
+          "$type": "dimension",
+          "$value": {
+            "value": 0,
+            "unit": "px"
+          },
+          "$description": "No gap."
+        },
+        "px": {
+          "$type": "dimension",
+          "$value": {
+            "value": 1,
+            "unit": "px"
+          },
+          "$description": "Hairline offsets."
+        },
+        "0_5": {
+          "$type": "dimension",
+          "$value": {
+            "value": 2,
+            "unit": "px"
+          },
+          "$description": "Icon-to-badge nudge, focus gap."
+        },
+        "1": {
+          "$type": "dimension",
+          "$value": {
+            "value": 4,
+            "unit": "px"
+          },
+          "$description": "Tight inline gap: icon + label in compact."
+        },
+        "1_5": {
+          "$type": "dimension",
+          "$value": {
+            "value": 6,
+            "unit": "px"
+          },
+          "$description": "Pill padding-y."
+        },
+        "2": {
+          "$type": "dimension",
+          "$value": {
+            "value": 8,
+            "unit": "px"
+          },
+          "$description": "Icon + label gap; compact cell padding."
+        },
+        "3": {
+          "$type": "dimension",
+          "$value": {
+            "value": 12,
+            "unit": "px"
+          },
+          "$description": "Field padding-x; comfortable cell padding."
+        },
+        "4": {
+          "$type": "dimension",
+          "$value": {
+            "value": 16,
+            "unit": "px"
+          },
+          "$description": "Card padding (compact); stack gap in forms."
+        },
+        "5": {
+          "$type": "dimension",
+          "$value": {
+            "value": 20,
+            "unit": "px"
+          },
+          "$description": "Card padding (comfortable)."
+        },
+        "6": {
+          "$type": "dimension",
+          "$value": {
+            "value": 24,
+            "unit": "px"
+          },
+          "$description": "Card padding (touch); section gap."
+        },
+        "8": {
+          "$type": "dimension",
+          "$value": {
+            "value": 32,
+            "unit": "px"
+          },
+          "$description": "Between page sections."
+        },
+        "10": {
+          "$type": "dimension",
+          "$value": {
+            "value": 40,
+            "unit": "px"
+          },
+          "$description": "Page header bottom margin."
+        },
+        "12": {
+          "$type": "dimension",
+          "$value": {
+            "value": 48,
+            "unit": "px"
+          },
+          "$description": "Empty-state padding."
+        },
+        "16": {
+          "$type": "dimension",
+          "$value": {
+            "value": 64,
+            "unit": "px"
+          },
+          "$description": "Hero spacing."
+        },
+        "20": {
+          "$type": "dimension",
+          "$value": {
+            "value": 80,
+            "unit": "px"
+          },
+          "$description": "Print margins (top/bottom)."
+        },
+        "24": {
+          "$type": "dimension",
+          "$value": {
+            "value": 96,
+            "unit": "px"
+          },
+          "$description": "Gap between a marketing section's heading block and its content; mobile section padding."
+        },
+        "32": {
+          "$type": "dimension",
+          "$value": {
+            "value": 128,
+            "unit": "px"
+          },
+          "$description": "Marketing section padding at bp-xl: the white space that separates one idea from the next."
+        }
+      },
+      "radius": {
+        "none": {
+          "$type": "dimension",
+          "$value": {
+            "value": 0,
+            "unit": "px"
+          },
+          "$description": "Tables, print."
+        },
+        "xs": {
+          "$type": "dimension",
+          "$value": {
+            "value": 4,
+            "unit": "px"
+          },
+          "$description": "Checkbox, tags in dense tables."
+        },
+        "sm": {
+          "$type": "dimension",
+          "$value": {
+            "value": 6,
+            "unit": "px"
+          },
+          "$description": "Inputs and buttons in compact density, tooltips."
+        },
+        "md": {
+          "$type": "dimension",
+          "$value": {
+            "value": 8,
+            "unit": "px"
+          },
+          "$description": "Buttons, inputs, menus (default)."
+        },
+        "lg": {
+          "$type": "dimension",
+          "$value": {
+            "value": 12,
+            "unit": "px"
+          },
+          "$description": "Cards, popovers, toasts."
+        },
+        "xl": {
+          "$type": "dimension",
+          "$value": {
+            "value": 16,
+            "unit": "px"
+          },
+          "$description": "Modals, drawers, tablet cards."
+        },
+        "2xl": {
+          "$type": "dimension",
+          "$value": {
+            "value": 24,
+            "unit": "px"
+          },
+          "$description": "Mobile sheets, app cards, brand tiles."
+        },
+        "3xl": {
+          "$type": "dimension",
+          "$value": {
+            "value": 28,
+            "unit": "px"
+          },
+          "$description": "Promo cards, hero banners, the floating app tab bar."
+        },
+        "pill": {
+          "$type": "dimension",
+          "$value": {
+            "value": 9999,
+            "unit": "px"
+          },
+          "$description": "Status pills, switches, avatars, chips."
+        }
+      }
+    },
+    "font": {
+      "family": {
+        "display": {
+          "$type": "fontFamily",
+          "$value": [
+            "Fraunces",
+            "Georgia",
+            "Times New Roman",
+            "serif"
+          ]
+        },
+        "sans": {
+          "$type": "fontFamily",
+          "$value": [
+            "Plus Jakarta Sans",
+            "Segoe UI",
+            "system-ui",
+            "sans-serif"
+          ]
+        },
+        "mono": {
+          "$type": "fontFamily",
+          "$value": [
+            "JetBrains Mono",
+            "ui-monospace",
+            "Menlo",
+            "Consolas",
+            "monospace"
+          ]
+        }
+      }
+    },
+    "duration": {
+      "instant": {
+        "$type": "duration",
+        "$value": {
+          "value": 0,
+          "unit": "ms"
+        },
+        "$description": "Reduced-motion value for every duration."
+      },
+      "fast": {
+        "$type": "duration",
+        "$value": {
+          "value": 120,
+          "unit": "ms"
+        },
+        "$description": "Hover, press, checkbox tick."
+      },
+      "base": {
+        "$type": "duration",
+        "$value": {
+          "value": 200,
+          "unit": "ms"
+        },
+        "$description": "Popovers, tooltips, tab indicator."
+      },
+      "slow": {
+        "$type": "duration",
+        "$value": {
+          "value": 320,
+          "unit": "ms"
+        },
+        "$description": "Drawers, modals, toasts in."
+      },
+      "deliberate": {
+        "$type": "duration",
+        "$value": {
+          "value": 480,
+          "unit": "ms"
+        },
+        "$description": "Sync complete, freshness state change (once)."
+      },
+      "morph": {
+        "$type": "duration",
+        "$value": {
+          "value": 420,
+          "unit": "ms"
+        },
+        "$description": "Selection indicators sliding between options; shared elements moving between screens."
+      },
+      "reveal": {
+        "$type": "duration",
+        "$value": {
+          "value": 900,
+          "unit": "ms"
+        },
+        "$description": "Scroll reveals and the hero headline rise. Once per element."
+      },
+      "count": {
+        "$type": "duration",
+        "$value": {
+          "value": 1400,
+          "unit": "ms"
+        },
+        "$description": "Numbers counting up to their value when they come into view."
+      },
+      "ambient": {
+        "$type": "duration",
+        "$value": {
+          "value": 6500,
+          "unit": "ms"
+        },
+        "$description": "Looping ambient motion: steam, slow photo drift. Off under reduced motion."
+      }
+    },
+    "cubicBezier": {
+      "standard": {
+        "$type": "cubicBezier",
+        "$value": [
+          0.2,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "$description": "Most transitions."
+      },
+      "enter": {
+        "$type": "cubicBezier",
+        "$value": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "$description": "Elements arriving (drawer, toast)."
+      },
+      "exit": {
+        "$type": "cubicBezier",
+        "$value": [
+          0.3,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "$description": "Elements leaving."
+      },
+      "linear": {
+        "$type": "cubicBezier",
+        "$value": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "$description": "Progress and freshness timers only."
+      },
+      "rise": {
+        "$type": "cubicBezier",
+        "$value": [
+          0.2,
+          0.7,
+          0.1,
+          1.0
+        ],
+        "$description": "Reveals, headline rise, hover lift: quick start, soft landing."
+      },
+      "morph": {
+        "$type": "cubicBezier",
+        "$value": [
+          0.65,
+          0.0,
+          0.35,
+          1.0
+        ],
+        "$description": "Indicators and shared elements travelling between two states."
+      }
+    },
+    "shadow": {}
+  },
+  "semantic": {
+    "color": {
+      "bg": {
+        "$type": "color",
+        "$value": "{primitive.color.flour.50}",
+        "$description": "Page background behind cards and the app shell.",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "{primitive.color.flour.50}",
+            "dark": "{primitive.color.flour.975}",
+            "bright": "{primitive.color.flour.0}"
+          }
+        }
+      },
+      "surface": {
+        "$type": "color",
+        "$value": "{primitive.color.flour.0}",
+        "$description": "Cards, tables, inputs, sheets. Default ground for all text tokens.",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "{primitive.color.flour.0}",
+            "dark": "{primitive.color.flour.950}",
+            "bright": "{primitive.color.flour.0}"
+          }
+        }
+      },
+      "surface-sunken": {
+        "$type": "color",
+        "$value": "{primitive.color.flour.100}",
+        "$description": "Table headers, read-only and disabled fields, skeletons, wells.",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "{primitive.color.flour.100}",
+            "dark": "{primitive.color.flour.975}",
+            "bright": "{primitive.color.flour.50}"
+          }
+        }
+      },
+      "surface-raised": {
+        "$type": "color",
+        "$value": "{primitive.color.flour.0}",
+        "$description": "Popovers, menus, modals, drawers (pair with a shadow token).",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "{primitive.color.flour.0}",
+            "dark": "{primitive.color.flour.900}",
+            "bright": "{primitive.color.flour.0}"
+          }
+        }
+      },
+      "surface-inverse": {
+        "$type": "color",
+        "$value": "{primitive.color.flour.900}",
+        "$description": "Tooltips and toasts. Text on it is ink-inverse.",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "{primitive.color.flour.900}",
+            "dark": "{primitive.color.flour.100}",
+            "bright": "{primitive.color.flour.975}"
+          }
+        }
+      },
+      "surface-brand": {
+        "$type": "color",
+        "$value": "{primitive.color.red.600}",
+        "$description": "Brand bands: login hero, print headers. Text on it is on-surface-brand.",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "{primitive.color.red.600}",
+            "dark": "{primitive.color.red.800}",
+            "bright": "{primitive.color.red.700}"
+          }
+        }
+      },
+      "on-surface-brand": {
+        "$type": "color",
+        "$value": "{primitive.color.flour.0}",
+        "$description": "Text and logo lockups on surface-brand.",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "{primitive.color.flour.0}",
+            "dark": "{primitive.color.flour.0}",
+            "bright": "{primitive.color.flour.0}"
+          }
+        }
+      },
+      "ink": {
+        "$type": "color",
+        "$value": "{primitive.color.flour.900}",
+        "$description": "Primary text and icons on bg, surface, surface-sunken and surface-raised.",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "{primitive.color.flour.900}",
+            "dark": "{primitive.color.flour.50}",
+            "bright": "{primitive.color.flour.975}"
+          }
+        }
+      },
+      "ink-muted": {
+        "$type": "color",
+        "$value": "{primitive.color.flour.700}",
+        "$description": "Secondary text, labels, table meta on every surface token.",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "{primitive.color.flour.700}",
+            "dark": "{primitive.color.flour.300}",
+            "bright": "{primitive.color.flour.800}"
+          }
+        }
+      },
+      "ink-subtle": {
+        "$type": "color",
+        "$value": "{primitive.color.flour.600}",
+        "$description": "Placeholders, helper text, axis labels. Still 4.5:1 on surface and surface-sunken.",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "{primitive.color.flour.600}",
+            "dark": "{primitive.color.flour.400}",
+            "bright": "{primitive.color.flour.800}"
+          }
+        }
+      },
+      "ink-disabled": {
+        "$type": "color",
+        "$value": "{primitive.color.flour.400}",
+        "$description": "Disabled labels only (exempt from contrast; never for information).",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "{primitive.color.flour.400}",
+            "dark": "{primitive.color.flour.600}",
+            "bright": "{primitive.color.flour.500}"
+          }
+        }
+      },
+      "ink-inverse": {
+        "$type": "color",
+        "$value": "{primitive.color.flour.0}",
+        "$description": "Text on surface-inverse (tooltips, toasts).",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "{primitive.color.flour.0}",
+            "dark": "{primitive.color.flour.950}",
+            "bright": "{primitive.color.flour.0}"
+          }
+        }
+      },
+      "ink-link": {
+        "$type": "color",
+        "$value": "{primitive.color.asul.700}",
+        "$description": "Inline links, always underlined. On surface and surface-sunken.",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "{primitive.color.asul.700}",
+            "dark": "{primitive.color.asul.300}",
+            "bright": "{primitive.color.asul.800}"
+          }
+        }
+      },
+      "ink-brand": {
+        "$type": "color",
+        "$value": "{primitive.color.red.700}",
+        "$description": "Brand-coloured text (section eyebrows, the active nav label) on surface and bg.",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "{primitive.color.red.700}",
+            "dark": "{primitive.color.red.300}",
+            "bright": "{primitive.color.red.800}"
+          }
+        }
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{primitive.color.flour.200}",
+        "$description": "Card edges, dividers, table rules. Decorative: does not carry meaning.",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "{primitive.color.flour.200}",
+            "dark": "{primitive.color.flour.800}",
+            "bright": "{primitive.color.flour.500}"
+          }
+        }
+      },
+      "border-strong": {
+        "$type": "color",
+        "$value": "{primitive.color.flour.500}",
+        "$description": "Input, checkbox and select outlines: 3:1 on surface in every theme.",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "{primitive.color.flour.500}",
+            "dark": "{primitive.color.flour.500}",
+            "bright": "{primitive.color.flour.800}"
+          }
+        }
+      },
+      "border-subtle": {
+        "$type": "color",
+        "$value": "{primitive.color.flour.100}",
+        "$description": "Zebra rules inside dense tables.",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "{primitive.color.flour.100}",
+            "dark": "{primitive.color.flour.900}",
+            "bright": "{primitive.color.flour.300}"
+          }
+        }
+      },
+      "brand": {
+        "$type": "color",
+        "$value": "{primitive.color.red.500}",
+        "$description": "The logo red at full value: brand marks, cover, large display accents (24px+ only for text).",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "{primitive.color.red.500}",
+            "dark": "{primitive.color.red.400}",
+            "bright": "{primitive.color.red.600}"
+          }
+        }
+      },
+      "action-primary": {
+        "$type": "color",
+        "$value": "{primitive.color.red.600}",
+        "$description": "Primary button fill: one per view.",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "{primitive.color.red.600}",
+            "dark": "{primitive.color.red.400}",
+            "bright": "{primitive.color.red.700}"
+          }
+        }
+      },
+      "action-primary-hover": {
+        "$type": "color",
+        "$value": "{primitive.color.red.700}",
+        "$description": "Primary button hover.",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "{primitive.color.red.700}",
+            "dark": "{primitive.color.red.300}",
+            "bright": "{primitive.color.red.800}"
+          }
+        }
+      },
+      "action-primary-pressed": {
+        "$type": "color",
+        "$value": "{primitive.color.red.800}",
+        "$description": "Primary button pressed.",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "{primitive.color.red.800}",
+            "dark": "{primitive.color.red.200}",
+            "bright": "{primitive.color.red.900}"
+          }
+        }
+      },
+      "on-action-primary": {
+        "$type": "color",
+        "$value": "{primitive.color.flour.0}",
+        "$description": "Label and icon on action-primary, its hover and pressed fills, and surface-brand.",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "{primitive.color.flour.0}",
+            "dark": "{primitive.color.flour.975}",
+            "bright": "{primitive.color.flour.0}"
+          }
+        }
+      },
+      "brand-soft": {
+        "$type": "color",
+        "$value": "{primitive.color.red.50}",
+        "$description": "Selected rows, active nav item, selected chip fill.",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "{primitive.color.red.50}",
+            "dark": "#3a1512",
+            "bright": "{primitive.color.red.100}"
+          }
+        }
+      },
+      "on-brand-soft": {
+        "$type": "color",
+        "$value": "{primitive.color.red.800}",
+        "$description": "Text and icons on brand-soft.",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "{primitive.color.red.800}",
+            "dark": "{primitive.color.red.200}",
+            "bright": "{primitive.color.red.900}"
+          }
+        }
+      },
+      "accent": {
+        "$type": "color",
+        "$value": "{primitive.color.orange.400}",
+        "$description": "Bakeshop orange accent: promo chips, onboarding progress, data-viz slot 1.",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "{primitive.color.orange.400}",
+            "dark": "{primitive.color.orange.400}",
+            "bright": "{primitive.color.orange.300}"
+          }
+        }
+      },
+      "on-accent": {
+        "$type": "color",
+        "$value": "{primitive.color.flour.975}",
+        "$description": "Text on accent.",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "{primitive.color.flour.975}",
+            "dark": "{primitive.color.flour.975}",
+            "bright": "{primitive.color.flour.975}"
+          }
+        }
+      },
+      "highlight": {
+        "$type": "color",
+        "$value": "{primitive.color.gold.300}",
+        "$description": "Sun-gold highlight: 'today' marker, new-item dots, search-match background.",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "{primitive.color.gold.300}",
+            "dark": "{primitive.color.gold.300}",
+            "bright": "{primitive.color.gold.300}"
+          }
+        }
+      },
+      "on-highlight": {
+        "$type": "color",
+        "$value": "{primitive.color.flour.975}",
+        "$description": "Text on highlight.",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "{primitive.color.flour.975}",
+            "dark": "{primitive.color.flour.975}",
+            "bright": "{primitive.color.flour.975}"
+          }
+        }
+      },
+      "focus-ring": {
+        "$type": "color",
+        "$value": "{primitive.color.asul.600}",
+        "$description": "2px keyboard focus ring with a 2px surface gap. 3:1 on every surface.",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "{primitive.color.asul.600}",
+            "dark": "{primitive.color.asul.300}",
+            "bright": "{primitive.color.asul.800}"
+          }
+        }
+      },
+      "state-hover": {
+        "$type": "color",
+        "$value": "rgba(67,40,20,0.06)",
+        "$description": "Hover overlay on rows, ghost buttons, menu items.",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "rgba(67,40,20,0.06)",
+            "dark": "rgba(255,236,214,0.08)",
+            "bright": "rgba(21,17,13,0.10)"
+          }
+        }
+      },
+      "state-pressed": {
+        "$type": "color",
+        "$value": "rgba(67,40,20,0.12)",
+        "$description": "Pressed overlay.",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "rgba(67,40,20,0.12)",
+            "dark": "rgba(255,236,214,0.14)",
+            "bright": "rgba(21,17,13,0.18)"
+          }
+        }
+      },
+      "scrim": {
+        "$type": "color",
+        "$value": "rgba(21,17,13,0.52)",
+        "$description": "Backdrop behind modals and drawers.",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "rgba(21,17,13,0.52)",
+            "dark": "rgba(0,0,0,0.64)",
+            "bright": "rgba(21,17,13,0.64)"
+          }
+        }
+      },
+      "success-fg": {
+        "$type": "color",
+        "$value": "{primitive.color.pandan.700}",
+        "$description": "Success text and icons on surface and success-bg.",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "{primitive.color.pandan.700}",
+            "dark": "{primitive.color.pandan.300}",
+            "bright": "{primitive.color.pandan.800}"
+          }
+        }
+      },
+      "success-bg": {
+        "$type": "color",
+        "$value": "{primitive.color.pandan.50}",
+        "$description": "Success pill, banner and toast fill.",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "{primitive.color.pandan.50}",
+            "dark": "#0f2a19",
+            "bright": "{primitive.color.pandan.100}"
+          }
+        }
+      },
+      "success-border": {
+        "$type": "color",
+        "$value": "{primitive.color.pandan.300}",
+        "$description": "Success banner edge.",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "{primitive.color.pandan.300}",
+            "dark": "{primitive.color.pandan.700}",
+            "bright": "{primitive.color.pandan.700}"
+          }
+        }
+      },
+      "success-solid": {
+        "$type": "color",
+        "$value": "{primitive.color.pandan.700}",
+        "$description": "Solid success fill (progress complete).",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "{primitive.color.pandan.700}",
+            "dark": "{primitive.color.pandan.400}",
+            "bright": "{primitive.color.pandan.800}"
+          }
+        }
+      },
+      "on-success-solid": {
+        "$type": "color",
+        "$value": "{primitive.color.flour.0}",
+        "$description": "Text on success-solid.",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "{primitive.color.flour.0}",
+            "dark": "{primitive.color.flour.975}",
+            "bright": "{primitive.color.flour.0}"
+          }
+        }
+      },
+      "warning-fg": {
+        "$type": "color",
+        "$value": "{primitive.color.gold.800}",
+        "$description": "Warning text and icons on surface and warning-bg.",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "{primitive.color.gold.800}",
+            "dark": "{primitive.color.gold.300}",
+            "bright": "{primitive.color.gold.900}"
+          }
+        }
+      },
+      "warning-bg": {
+        "$type": "color",
+        "$value": "{primitive.color.gold.50}",
+        "$description": "Warning pill, banner and offline fill.",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "{primitive.color.gold.50}",
+            "dark": "#2c2108",
+            "bright": "{primitive.color.gold.100}"
+          }
+        }
+      },
+      "warning-border": {
+        "$type": "color",
+        "$value": "{primitive.color.gold.300}",
+        "$description": "Warning banner edge.",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "{primitive.color.gold.300}",
+            "dark": "{primitive.color.gold.600}",
+            "bright": "{primitive.color.gold.700}"
+          }
+        }
+      },
+      "warning-solid": {
+        "$type": "color",
+        "$value": "{primitive.color.gold.300}",
+        "$description": "Solid warning fill; text on it is on-warning-solid.",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "{primitive.color.gold.300}",
+            "dark": "{primitive.color.gold.300}",
+            "bright": "{primitive.color.gold.400}"
+          }
+        }
+      },
+      "on-warning-solid": {
+        "$type": "color",
+        "$value": "{primitive.color.flour.975}",
+        "$description": "Text on warning-solid.",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "{primitive.color.flour.975}",
+            "dark": "{primitive.color.flour.975}",
+            "bright": "{primitive.color.flour.975}"
+          }
+        }
+      },
+      "danger-fg": {
+        "$type": "color",
+        "$value": "{primitive.color.red.700}",
+        "$description": "Error text, destructive labels, negative deltas on surface and danger-bg.",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "{primitive.color.red.700}",
+            "dark": "{primitive.color.red.300}",
+            "bright": "{primitive.color.red.800}"
+          }
+        }
+      },
+      "danger-bg": {
+        "$type": "color",
+        "$value": "{primitive.color.red.50}",
+        "$description": "Error pill, banner and field-error fill.",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "{primitive.color.red.50}",
+            "dark": "#3a1512",
+            "bright": "{primitive.color.red.100}"
+          }
+        }
+      },
+      "danger-border": {
+        "$type": "color",
+        "$value": "{primitive.color.red.300}",
+        "$description": "Error banner edge and invalid input outline.",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "{primitive.color.red.300}",
+            "dark": "{primitive.color.red.700}",
+            "bright": "{primitive.color.red.700}"
+          }
+        }
+      },
+      "danger-solid": {
+        "$type": "color",
+        "$value": "{primitive.color.red.700}",
+        "$description": "Destructive button fill.",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "{primitive.color.red.700}",
+            "dark": "{primitive.color.red.400}",
+            "bright": "{primitive.color.red.800}"
+          }
+        }
+      },
+      "on-danger-solid": {
+        "$type": "color",
+        "$value": "{primitive.color.flour.0}",
+        "$description": "Text on danger-solid.",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "{primitive.color.flour.0}",
+            "dark": "{primitive.color.flour.975}",
+            "bright": "{primitive.color.flour.0}"
+          }
+        }
+      },
+      "info-fg": {
+        "$type": "color",
+        "$value": "{primitive.color.asul.700}",
+        "$description": "Info text and icons on surface and info-bg.",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "{primitive.color.asul.700}",
+            "dark": "{primitive.color.asul.300}",
+            "bright": "{primitive.color.asul.800}"
+          }
+        }
+      },
+      "info-bg": {
+        "$type": "color",
+        "$value": "{primitive.color.asul.50}",
+        "$description": "Info pill, banner fill.",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "{primitive.color.asul.50}",
+            "dark": "#0f2239",
+            "bright": "{primitive.color.asul.100}"
+          }
+        }
+      },
+      "info-border": {
+        "$type": "color",
+        "$value": "{primitive.color.asul.300}",
+        "$description": "Info banner edge.",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "{primitive.color.asul.300}",
+            "dark": "{primitive.color.asul.700}",
+            "bright": "{primitive.color.asul.700}"
+          }
+        }
+      },
+      "neutral-fg": {
+        "$type": "color",
+        "$value": "{primitive.color.flour.700}",
+        "$description": "Neutral pill text (Draft, Planned) on neutral-bg and surface.",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "{primitive.color.flour.700}",
+            "dark": "{primitive.color.flour.300}",
+            "bright": "{primitive.color.flour.800}"
+          }
+        }
+      },
+      "neutral-bg": {
+        "$type": "color",
+        "$value": "{primitive.color.flour.100}",
+        "$description": "Neutral pill fill.",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "{primitive.color.flour.100}",
+            "dark": "{primitive.color.flour.900}",
+            "bright": "{primitive.color.flour.100}"
+          }
+        }
+      },
+      "inverse-success": {
+        "$type": "color",
+        "$value": "{primitive.color.pandan.300}",
+        "$description": "Success icon on surface-inverse (toasts).",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "{primitive.color.pandan.300}",
+            "dark": "{primitive.color.pandan.700}",
+            "bright": "{primitive.color.pandan.300}"
+          }
+        }
+      },
+      "inverse-danger": {
+        "$type": "color",
+        "$value": "{primitive.color.red.300}",
+        "$description": "Error icon on surface-inverse (toasts).",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "{primitive.color.red.300}",
+            "dark": "{primitive.color.red.700}",
+            "bright": "{primitive.color.red.300}"
+          }
+        }
+      },
+      "inverse-warning": {
+        "$type": "color",
+        "$value": "{primitive.color.gold.300}",
+        "$description": "Warning and offline icon on surface-inverse (toasts).",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "{primitive.color.gold.300}",
+            "dark": "{primitive.color.gold.800}",
+            "bright": "{primitive.color.gold.300}"
+          }
+        }
+      },
+      "inverse-info": {
+        "$type": "color",
+        "$value": "{primitive.color.asul.300}",
+        "$description": "Info icon on surface-inverse (toasts).",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "{primitive.color.asul.300}",
+            "dark": "{primitive.color.asul.700}",
+            "bright": "{primitive.color.asul.300}"
+          }
+        }
+      },
+      "fresh-fg": {
+        "$type": "color",
+        "$value": "{primitive.color.pandan.700}",
+        "$description": "Fresh (inside the freshness window) text and icon on fresh-bg and surface.",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "{primitive.color.pandan.700}",
+            "dark": "{primitive.color.pandan.300}",
+            "bright": "{primitive.color.pandan.800}"
+          }
+        }
+      },
+      "fresh-bg": {
+        "$type": "color",
+        "$value": "{primitive.color.pandan.50}",
+        "$description": "Fresh pill and timer fill.",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "{primitive.color.pandan.50}",
+            "dark": "#0f2a19",
+            "bright": "{primitive.color.pandan.100}"
+          }
+        }
+      },
+      "aging-fg": {
+        "$type": "color",
+        "$value": "{primitive.color.gold.800}",
+        "$description": "Aging (last 25% of the window): text on aging-bg and surface.",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "{primitive.color.gold.800}",
+            "dark": "{primitive.color.gold.300}",
+            "bright": "{primitive.color.gold.900}"
+          }
+        }
+      },
+      "aging-bg": {
+        "$type": "color",
+        "$value": "{primitive.color.gold.50}",
+        "$description": "Aging pill and timer fill.",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "{primitive.color.gold.50}",
+            "dark": "#2c2108",
+            "bright": "{primitive.color.gold.100}"
+          }
+        }
+      },
+      "dayold-fg": {
+        "$type": "color",
+        "$value": "{primitive.color.ube.700}",
+        "$description": "Day-old (past the window, sold at day-old price): text on dayold-bg and surface.",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "{primitive.color.ube.700}",
+            "dark": "{primitive.color.ube.300}",
+            "bright": "{primitive.color.ube.800}"
+          }
+        }
+      },
+      "dayold-bg": {
+        "$type": "color",
+        "$value": "{primitive.color.ube.50}",
+        "$description": "Day-old pill fill.",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "{primitive.color.ube.50}",
+            "dark": "#2a1c3a",
+            "bright": "{primitive.color.ube.100}"
+          }
+        }
+      },
+      "waste-fg": {
+        "$type": "color",
+        "$value": "{primitive.color.red.700}",
+        "$description": "Wastage / bad order: text on waste-bg and surface.",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "{primitive.color.red.700}",
+            "dark": "{primitive.color.red.300}",
+            "bright": "{primitive.color.red.800}"
+          }
+        }
+      },
+      "waste-bg": {
+        "$type": "color",
+        "$value": "{primitive.color.red.50}",
+        "$description": "Wastage pill fill.",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "{primitive.color.red.50}",
+            "dark": "#3a1512",
+            "bright": "{primitive.color.red.100}"
+          }
+        }
+      },
+      "soldout-fg": {
+        "$type": "color",
+        "$value": "{primitive.color.flour.700}",
+        "$description": "Sold out: text on soldout-bg.",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "{primitive.color.flour.700}",
+            "dark": "{primitive.color.flour.300}",
+            "bright": "{primitive.color.flour.800}"
+          }
+        }
+      },
+      "soldout-bg": {
+        "$type": "color",
+        "$value": "{primitive.color.flour.100}",
+        "$description": "Sold-out pill fill.",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "{primitive.color.flour.100}",
+            "dark": "{primitive.color.flour.900}",
+            "bright": "{primitive.color.flour.100}"
+          }
+        }
+      },
+      "proofing-fg": {
+        "$type": "color",
+        "$value": "{primitive.color.cocoa.700}",
+        "$description": "Proofing stage text on proofing-bg.",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "{primitive.color.cocoa.700}",
+            "dark": "{primitive.color.cocoa.300}",
+            "bright": "{primitive.color.cocoa.800}"
+          }
+        }
+      },
+      "proofing-bg": {
+        "$type": "color",
+        "$value": "{primitive.color.cocoa.50}",
+        "$description": "Proofing stage fill (dough rising).",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "{primitive.color.cocoa.50}",
+            "dark": "#2b1b15",
+            "bright": "{primitive.color.cocoa.100}"
+          }
+        }
+      },
+      "baking-fg": {
+        "$type": "color",
+        "$value": "{primitive.color.orange.700}",
+        "$description": "Baking stage text on baking-bg.",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "{primitive.color.orange.700}",
+            "dark": "{primitive.color.orange.300}",
+            "bright": "{primitive.color.orange.800}"
+          }
+        }
+      },
+      "baking-bg": {
+        "$type": "color",
+        "$value": "{primitive.color.orange.50}",
+        "$description": "Baking stage fill (in the oven).",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "{primitive.color.orange.50}",
+            "dark": "#33200f",
+            "bright": "{primitive.color.orange.100}"
+          }
+        }
+      },
+      "surface-oven": {
+        "$type": "color",
+        "$value": "{primitive.color.cocoa.950}",
+        "$description": "Oven brown: the dark brand ground for heroes, story bands, rewards and sales cards, the app tab bar. Text on it: on-surface-oven.",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "{primitive.color.cocoa.950}",
+            "dark": "#170b07",
+            "bright": "{primitive.color.cocoa.950}"
+          }
+        }
+      },
+      "on-surface-oven": {
+        "$type": "color",
+        "$value": "{primitive.color.flour.50}",
+        "$description": "Text and icons on surface-oven.",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "{primitive.color.flour.50}",
+            "dark": "{primitive.color.flour.50}",
+            "bright": "{primitive.color.flour.0}"
+          }
+        }
+      },
+      "on-surface-oven-muted": {
+        "$type": "color",
+        "$value": "#dccbbd",
+        "$description": "Secondary text on surface-oven (9:1).",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "#dccbbd",
+            "dark": "#dccbbd",
+            "bright": "{primitive.color.flour.100}"
+          }
+        }
+      },
+      "oven-accent": {
+        "$type": "color",
+        "$value": "#f0b04f",
+        "$description": "Butter accent on surface-oven: small labels, the active tab, big numbers, the timeline dot.",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "#f0b04f",
+            "dark": "#f0b04f",
+            "bright": "#f8b02c"
+          }
+        }
+      },
+      "surface-butter": {
+        "$type": "color",
+        "$value": "#f0b04f",
+        "$description": "Butter yellow: the bread menu ground, plan and pre-order cards, today's numbers. Food photos are shot on this same yellow so they melt into it.",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "#f0b04f",
+            "dark": "#f0b04f",
+            "bright": "#f0b04f"
+          }
+        }
+      },
+      "on-surface-butter": {
+        "$type": "color",
+        "$value": "{primitive.color.cocoa.950}",
+        "$description": "Text and icons on surface-butter.",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "{primitive.color.cocoa.950}",
+            "dark": "{primitive.color.cocoa.950}",
+            "bright": "{primitive.color.cocoa.950}"
+          }
+        }
+      },
+      "ink-crust": {
+        "$type": "color",
+        "$value": "{primitive.color.cocoa.800}",
+        "$description": "Crust brown secondary text on bg and surface-butter (7:1 on butter).",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "{primitive.color.cocoa.800}",
+            "dark": "{primitive.color.flour.300}",
+            "bright": "{primitive.color.cocoa.900}"
+          }
+        }
+      },
+      "surface-ube": {
+        "$type": "color",
+        "$value": "#5e33a2",
+        "$description": "Ube purple: the Premium Bread Club ground and its exclusive cards. Ube photos are shot on this purple.",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "#5e33a2",
+            "dark": "#5e33a2",
+            "bright": "#4a2585"
+          }
+        }
+      },
+      "on-surface-ube": {
+        "$type": "color",
+        "$value": "{primitive.color.flour.0}",
+        "$description": "Text and icons on surface-ube.",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "{primitive.color.flour.0}",
+            "dark": "{primitive.color.flour.0}",
+            "bright": "{primitive.color.flour.0}"
+          }
+        }
+      },
+      "on-surface-ube-muted": {
+        "$type": "color",
+        "$value": "#e6dcf7",
+        "$description": "Secondary text on surface-ube (6.5:1).",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "#e6dcf7",
+            "dark": "#e6dcf7",
+            "bright": "{primitive.color.flour.0}"
+          }
+        }
+      },
+      "ube-accent": {
+        "$type": "color",
+        "$value": "#f7c873",
+        "$description": "Butter accent for small labels on surface-ube (5.4:1). Plain butter (#f0b04f) on ube is 4.46:1: buttons and 24px+ text only.",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "#f7c873",
+            "dark": "#f7c873",
+            "bright": "#f8cd80"
+          }
+        }
+      },
+      "viz-1": {
+        "$type": "color",
+        "$value": "#d36a0f",
+        "$description": "Categorical slot 1 (orange). Fixed order, never cycled. Light: 3.7:1 on surface.",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "#d36a0f",
+            "dark": "#d8732b",
+            "bright": "#b35909"
+          }
+        }
+      },
+      "viz-2": {
+        "$type": "color",
+        "$value": "#347ad3",
+        "$description": "Categorical slot 2 (asul).",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "#347ad3",
+            "dark": "#4f93ec",
+            "bright": "#2461ae"
+          }
+        }
+      },
+      "viz-3": {
+        "$type": "color",
+        "$value": "#1a924d",
+        "$description": "Categorical slot 3 (pandan).",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "#1a924d",
+            "dark": "#36ac62",
+            "bright": "#04763a"
+          }
+        }
+      },
+      "viz-4": {
+        "$type": "color",
+        "$value": "#8e61be",
+        "$description": "Categorical slot 4 (ube).",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "#8e61be",
+            "dark": "#a878db",
+            "bright": "#734b9c"
+          }
+        }
+      },
+      "viz-5": {
+        "$type": "color",
+        "$value": "#a35a2c",
+        "$description": "Categorical slot 5 (crust brown).",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "#a35a2c",
+            "dark": "#ce7951",
+            "bright": "#874620"
+          }
+        }
+      },
+      "viz-6": {
+        "$type": "color",
+        "$value": "#049298",
+        "$description": "Categorical slot 6 (teal).",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "#049298",
+            "dark": "#0da6ad",
+            "bright": "#03767b"
+          }
+        }
+      },
+      "viz-7": {
+        "$type": "color",
+        "$value": "#c48a12",
+        "$description": "Categorical slot 7 (gold). Light 2.96:1: always direct-label it or offer the table.",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "#c48a12",
+            "dark": "#be8614",
+            "bright": "#8f6200"
+          }
+        }
+      },
+      "viz-8": {
+        "$type": "color",
+        "$value": "#d1528b",
+        "$description": "Categorical slot 8 (rose). Past 8 series fold into 'Other'.",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "#d1528b",
+            "dark": "#d76797",
+            "bright": "#a8346a"
+          }
+        }
+      },
+      "viz-seq-1": {
+        "$type": "color",
+        "$value": "{primitive.color.orange.100}",
+        "$description": "Sequential (magnitude) ramp, step 1 of 7: near zero.",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "{primitive.color.orange.100}",
+            "dark": "{primitive.color.orange.900}",
+            "bright": "{primitive.color.orange.100}"
+          }
+        }
+      },
+      "viz-seq-2": {
+        "$type": "color",
+        "$value": "{primitive.color.orange.200}",
+        "$description": "Sequential step 2.",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "{primitive.color.orange.200}",
+            "dark": "{primitive.color.orange.800}",
+            "bright": "{primitive.color.orange.200}"
+          }
+        }
+      },
+      "viz-seq-3": {
+        "$type": "color",
+        "$value": "{primitive.color.orange.300}",
+        "$description": "Sequential step 3.",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "{primitive.color.orange.300}",
+            "dark": "{primitive.color.orange.700}",
+            "bright": "{primitive.color.orange.300}"
+          }
+        }
+      },
+      "viz-seq-4": {
+        "$type": "color",
+        "$value": "{primitive.color.orange.400}",
+        "$description": "Sequential step 4.",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "{primitive.color.orange.400}",
+            "dark": "{primitive.color.orange.600}",
+            "bright": "{primitive.color.orange.400}"
+          }
+        }
+      },
+      "viz-seq-5": {
+        "$type": "color",
+        "$value": "{primitive.color.orange.600}",
+        "$description": "Sequential step 5.",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "{primitive.color.orange.600}",
+            "dark": "{primitive.color.orange.400}",
+            "bright": "{primitive.color.orange.700}"
+          }
+        }
+      },
+      "viz-seq-6": {
+        "$type": "color",
+        "$value": "{primitive.color.orange.700}",
+        "$description": "Sequential step 6.",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "{primitive.color.orange.700}",
+            "dark": "{primitive.color.orange.300}",
+            "bright": "{primitive.color.orange.800}"
+          }
+        }
+      },
+      "viz-seq-7": {
+        "$type": "color",
+        "$value": "{primitive.color.orange.900}",
+        "$description": "Sequential step 7: the most.",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "{primitive.color.orange.900}",
+            "dark": "{primitive.color.orange.200}",
+            "bright": "{primitive.color.orange.950}"
+          }
+        }
+      },
+      "viz-div-neg-3": {
+        "$type": "color",
+        "$value": "{primitive.color.orange.700}",
+        "$description": "Diverging below-target pole (strong). Orange, never red: red is status.",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "{primitive.color.orange.700}",
+            "dark": "{primitive.color.orange.400}",
+            "bright": "{primitive.color.orange.800}"
+          }
+        }
+      },
+      "viz-div-neg-2": {
+        "$type": "color",
+        "$value": "{primitive.color.orange.400}",
+        "$description": "Diverging below target (medium).",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "{primitive.color.orange.400}",
+            "dark": "{primitive.color.orange.600}",
+            "bright": "{primitive.color.orange.500}"
+          }
+        }
+      },
+      "viz-div-neg-1": {
+        "$type": "color",
+        "$value": "{primitive.color.orange.200}",
+        "$description": "Diverging below target (slight).",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "{primitive.color.orange.200}",
+            "dark": "{primitive.color.orange.800}",
+            "bright": "{primitive.color.orange.200}"
+          }
+        }
+      },
+      "viz-div-mid": {
+        "$type": "color",
+        "$value": "{primitive.color.flour.200}",
+        "$description": "Diverging neutral midpoint (on target). Grey, never a hue.",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "{primitive.color.flour.200}",
+            "dark": "{primitive.color.flour.800}",
+            "bright": "{primitive.color.flour.200}"
+          }
+        }
+      },
+      "viz-div-pos-1": {
+        "$type": "color",
+        "$value": "{primitive.color.asul.200}",
+        "$description": "Diverging above target (slight).",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "{primitive.color.asul.200}",
+            "dark": "{primitive.color.asul.800}",
+            "bright": "{primitive.color.asul.200}"
+          }
+        }
+      },
+      "viz-div-pos-2": {
+        "$type": "color",
+        "$value": "{primitive.color.asul.400}",
+        "$description": "Diverging above target (medium).",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "{primitive.color.asul.400}",
+            "dark": "{primitive.color.asul.600}",
+            "bright": "{primitive.color.asul.500}"
+          }
+        }
+      },
+      "viz-div-pos-3": {
+        "$type": "color",
+        "$value": "{primitive.color.asul.700}",
+        "$description": "Diverging above-target pole (strong).",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "{primitive.color.asul.700}",
+            "dark": "{primitive.color.asul.400}",
+            "bright": "{primitive.color.asul.800}"
+          }
+        }
+      },
+      "viz-target": {
+        "$type": "color",
+        "$value": "{primitive.color.flour.900}",
+        "$description": "Target line (dashed 2px) and target tick.",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "{primitive.color.flour.900}",
+            "dark": "{primitive.color.flour.100}",
+            "bright": "{primitive.color.flour.975}"
+          }
+        }
+      },
+      "viz-comparison": {
+        "$type": "color",
+        "$value": "{primitive.color.flour.500}",
+        "$description": "Last-year / prior-period series: grey, drawn behind the current series.",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "{primitive.color.flour.500}",
+            "dark": "{primitive.color.flour.500}",
+            "bright": "{primitive.color.flour.700}"
+          }
+        }
+      },
+      "viz-grid": {
+        "$type": "color",
+        "$value": "{primitive.color.flour.100}",
+        "$description": "Gridlines: recessive, horizontal only.",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "{primitive.color.flour.100}",
+            "dark": "{primitive.color.flour.900}",
+            "bright": "{primitive.color.flour.300}"
+          }
+        }
+      },
+      "viz-axis": {
+        "$type": "color",
+        "$value": "{primitive.color.flour.300}",
+        "$description": "Axis baseline.",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "{primitive.color.flour.300}",
+            "dark": "{primitive.color.flour.700}",
+            "bright": "{primitive.color.flour.700}"
+          }
+        }
+      }
+    },
+    "typography": {
+      "display-xl": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{primitive.font.family.display}",
+          "fontSize": {
+            "value": 48,
+            "unit": "px"
+          },
+          "lineHeight": 1.0833333333333333,
+          "fontWeight": 600,
+          "letterSpacing": {
+            "value": -0.02,
+            "unit": "em"
+          }
+        },
+        "$description": "Marketing moments and empty-state heroes only."
+      },
+      "display-l": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{primitive.font.family.display}",
+          "fontSize": {
+            "value": 36,
+            "unit": "px"
+          },
+          "lineHeight": 1.1666666666666667,
+          "fontWeight": 600,
+          "letterSpacing": {
+            "value": -0.015,
+            "unit": "em"
+          }
+        },
+        "$description": "Dashboard greeting, print statement titles."
+      },
+      "display-m": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{primitive.font.family.display}",
+          "fontSize": {
+            "value": 28,
+            "unit": "px"
+          },
+          "lineHeight": 1.2142857142857142,
+          "fontWeight": 600,
+          "letterSpacing": {
+            "value": -0.01,
+            "unit": "em"
+          }
+        },
+        "$description": "Page titles."
+      },
+      "display-s": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{primitive.font.family.display}",
+          "fontSize": {
+            "value": 22,
+            "unit": "px"
+          },
+          "lineHeight": 1.2727272727272727,
+          "fontWeight": 600,
+          "letterSpacing": {
+            "value": -0.005,
+            "unit": "em"
+          }
+        },
+        "$description": "Card hero titles, modal titles."
+      },
+      "hero-xl": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{primitive.font.family.display}",
+          "fontSize": {
+            "value": 172,
+            "unit": "px"
+          },
+          "lineHeight": 0.92,
+          "fontWeight": 900,
+          "letterSpacing": {
+            "value": -0.035,
+            "unit": "em"
+          }
+        },
+        "$description": "Website hero headline. One per page, on a photo or surface-oven. Drops to 96px below bp-md."
+      },
+      "hero-l": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{primitive.font.family.display}",
+          "fontSize": {
+            "value": 112,
+            "unit": "px"
+          },
+          "lineHeight": 0.94,
+          "fontWeight": 900,
+          "letterSpacing": {
+            "value": -0.035,
+            "unit": "em"
+          }
+        },
+        "$description": "Marketing section headings, one per section. 60px below bp-md."
+      },
+      "hero-m": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{primitive.font.family.display}",
+          "fontSize": {
+            "value": 72,
+            "unit": "px"
+          },
+          "lineHeight": 0.96,
+          "fontWeight": 900,
+          "letterSpacing": {
+            "value": -0.03,
+            "unit": "em"
+          }
+        },
+        "$description": "Sign-in, sub-page and console greetings."
+      },
+      "hero-s": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{primitive.font.family.display}",
+          "fontSize": {
+            "value": 40,
+            "unit": "px"
+          },
+          "lineHeight": 1.0,
+          "fontWeight": 900,
+          "letterSpacing": {
+            "value": -0.03,
+            "unit": "em"
+          }
+        },
+        "$description": "App screen titles and big numbers on brand cards."
+      },
+      "title-serif": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{primitive.font.family.display}",
+          "fontSize": {
+            "value": 28,
+            "unit": "px"
+          },
+          "lineHeight": 1.1,
+          "fontWeight": 800,
+          "letterSpacing": {
+            "value": -0.015,
+            "unit": "em"
+          }
+        },
+        "$description": "Product, plan and brand card titles."
+      },
+      "heading-l": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{primitive.font.family.sans}",
+          "fontSize": {
+            "value": 20,
+            "unit": "px"
+          },
+          "lineHeight": 1.4,
+          "fontWeight": 700,
+          "letterSpacing": {
+            "value": -0.01,
+            "unit": "em"
+          }
+        },
+        "$description": "Section headings inside a page."
+      },
+      "heading-m": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{primitive.font.family.sans}",
+          "fontSize": {
+            "value": 16,
+            "unit": "px"
+          },
+          "lineHeight": 1.5,
+          "fontWeight": 700,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        "$description": "Card titles, drawer titles."
+      },
+      "heading-s": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{primitive.font.family.sans}",
+          "fontSize": {
+            "value": 14,
+            "unit": "px"
+          },
+          "lineHeight": 1.4285714285714286,
+          "fontWeight": 700,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        "$description": "Group labels, table titles."
+      },
+      "body-l": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{primitive.font.family.sans}",
+          "fontSize": {
+            "value": 16,
+            "unit": "px"
+          },
+          "lineHeight": 1.5,
+          "fontWeight": 400,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        "$description": "Long-form reading: guidelines, audit findings."
+      },
+      "body": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{primitive.font.family.sans}",
+          "fontSize": {
+            "value": 14,
+            "unit": "px"
+          },
+          "lineHeight": 1.4285714285714286,
+          "fontWeight": 400,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        "$description": "Default UI text: tables, forms, menus."
+      },
+      "body-strong": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{primitive.font.family.sans}",
+          "fontSize": {
+            "value": 14,
+            "unit": "px"
+          },
+          "lineHeight": 1.4285714285714286,
+          "fontWeight": 600,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        "$description": "Emphasis inside body; button labels."
+      },
+      "body-s": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{primitive.font.family.sans}",
+          "fontSize": {
+            "value": 13,
+            "unit": "px"
+          },
+          "lineHeight": 1.3846153846153846,
+          "fontWeight": 400,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        "$description": "Compact density body, helper text."
+      },
+      "caption": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{primitive.font.family.sans}",
+          "fontSize": {
+            "value": 12,
+            "unit": "px"
+          },
+          "lineHeight": 1.3333333333333333,
+          "fontWeight": 500,
+          "letterSpacing": {
+            "value": 0.01,
+            "unit": "em"
+          }
+        },
+        "$description": "Meta, timestamps, chart annotations. Never below 12px."
+      },
+      "overline": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{primitive.font.family.sans}",
+          "fontSize": {
+            "value": 11,
+            "unit": "px"
+          },
+          "lineHeight": 1.4545454545454546,
+          "fontWeight": 700,
+          "letterSpacing": {
+            "value": 0.08,
+            "unit": "em"
+          }
+        },
+        "$description": "Uppercase eyebrows above KPI values and sections."
+      },
+      "touch-body": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{primitive.font.family.sans}",
+          "fontSize": {
+            "value": 18,
+            "unit": "px"
+          },
+          "lineHeight": 1.5555555555555556,
+          "fontWeight": 400,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        "$description": "Branch tablet body (touch density)."
+      },
+      "touch-label": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{primitive.font.family.sans}",
+          "fontSize": {
+            "value": 16,
+            "unit": "px"
+          },
+          "lineHeight": 1.5,
+          "fontWeight": 600,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        "$description": "Branch tablet labels and buttons."
+      },
+      "num-hero": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{primitive.font.family.sans}",
+          "fontSize": {
+            "value": 40,
+            "unit": "px"
+          },
+          "lineHeight": 1.1,
+          "fontWeight": 700,
+          "letterSpacing": {
+            "value": -0.02,
+            "unit": "em"
+          }
+        },
+        "$description": "Hero KPI value. Always tabular-nums (class ph-num). Use tabular numerals."
+      },
+      "num-xl": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{primitive.font.family.sans}",
+          "fontSize": {
+            "value": 28,
+            "unit": "px"
+          },
+          "lineHeight": 1.1428571428571428,
+          "fontWeight": 700,
+          "letterSpacing": {
+            "value": -0.015,
+            "unit": "em"
+          }
+        },
+        "$description": "KPI tile value. Use tabular numerals."
+      },
+      "num-l": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{primitive.font.family.sans}",
+          "fontSize": {
+            "value": 20,
+            "unit": "px"
+          },
+          "lineHeight": 1.4,
+          "fontWeight": 600,
+          "letterSpacing": {
+            "value": -0.01,
+            "unit": "em"
+          }
+        },
+        "$description": "Inline totals, statement totals. Use tabular numerals."
+      },
+      "num-m": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{primitive.font.family.sans}",
+          "fontSize": {
+            "value": 14,
+            "unit": "px"
+          },
+          "lineHeight": 1.4285714285714286,
+          "fontWeight": 500,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        "$description": "Table cells. Right-aligned, tabular. Use tabular numerals."
+      },
+      "num-touch": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{primitive.font.family.sans}",
+          "fontSize": {
+            "value": 24,
+            "unit": "px"
+          },
+          "lineHeight": 1.3333333333333333,
+          "fontWeight": 700,
+          "letterSpacing": {
+            "value": -0.01,
+            "unit": "em"
+          }
+        },
+        "$description": "Tablet counters and steppers. Use tabular numerals."
+      },
+      "mono": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{primitive.font.family.mono}",
+          "fontSize": {
+            "value": 13,
+            "unit": "px"
+          },
+          "lineHeight": 1.5384615384615385,
+          "fontWeight": 450,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        "$description": "IDs, SKUs, PO and invoice numbers, audit-log diffs."
+      }
+    },
+    "shadow": {
+      "shadow-1": {
+        "$type": "shadow",
+        "$value": "0 1px 2px rgba(67,40,20,0.06), 0 1px 1px rgba(67,40,20,0.04)",
+        "$description": "Cards at rest.",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "0 1px 2px rgba(67,40,20,0.06), 0 1px 1px rgba(67,40,20,0.04)",
+            "dark": "0 1px 2px rgba(0,0,0,0.40)",
+            "bright": "0 0 0 1px rgba(21,17,13,0.40)"
+          }
+        }
+      },
+      "shadow-2": {
+        "$type": "shadow",
+        "$value": "0 4px 12px rgba(67,40,20,0.10), 0 1px 3px rgba(67,40,20,0.08)",
+        "$description": "Menus, popovers, combobox lists, sticky table header.",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "0 4px 12px rgba(67,40,20,0.10), 0 1px 3px rgba(67,40,20,0.08)",
+            "dark": "0 4px 12px rgba(0,0,0,0.50), 0 0 0 1px rgba(255,236,214,0.06)",
+            "bright": "0 0 0 2px rgba(21,17,13,0.90)"
+          }
+        }
+      },
+      "shadow-3": {
+        "$type": "shadow",
+        "$value": "0 16px 40px rgba(67,40,20,0.16), 0 4px 12px rgba(67,40,20,0.08)",
+        "$description": "Modals, drawers, command palette.",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "0 16px 40px rgba(67,40,20,0.16), 0 4px 12px rgba(67,40,20,0.08)",
+            "dark": "0 16px 40px rgba(0,0,0,0.60), 0 0 0 1px rgba(255,236,214,0.08)",
+            "bright": "0 0 0 2px rgba(21,17,13,1)"
+          }
+        }
+      },
+      "shadow-4": {
+        "$type": "shadow",
+        "$value": "0 24px 56px rgba(67,40,20,0.22)",
+        "$description": "Toasts (float above everything).",
+        "$extensions": {
+          "com.pidols.modes": {
+            "light": "0 24px 56px rgba(67,40,20,0.22)",
+            "dark": "0 24px 56px rgba(0,0,0,0.70), 0 0 0 1px rgba(255,236,214,0.10)",
+            "bright": "0 0 0 2px rgba(21,17,13,1)"
+          }
+        }
+      }
+    },
+    "zIndex": {
+      "z-base": {
+        "$type": "number",
+        "$value": 0,
+        "$description": "Page content."
+      },
+      "z-raised": {
+        "$type": "number",
+        "$value": 10,
+        "$description": "Pinned table columns."
+      },
+      "z-sticky": {
+        "$type": "number",
+        "$value": 100,
+        "$description": "Sticky table header, filter bar."
+      },
+      "z-header": {
+        "$type": "number",
+        "$value": 200,
+        "$description": "App shell header."
+      },
+      "z-drawer": {
+        "$type": "number",
+        "$value": 300,
+        "$description": "Drawers."
+      },
+      "z-overlay": {
+        "$type": "number",
+        "$value": 400,
+        "$description": "Scrim."
+      },
+      "z-modal": {
+        "$type": "number",
+        "$value": 500,
+        "$description": "Modals."
+      },
+      "z-popover": {
+        "$type": "number",
+        "$value": 600,
+        "$description": "Menus, popovers, combobox lists (above modals)."
+      },
+      "z-toast": {
+        "$type": "number",
+        "$value": 700,
+        "$description": "Toasts."
+      },
+      "z-tooltip": {
+        "$type": "number",
+        "$value": 800,
+        "$description": "Tooltips."
+      },
+      "z-command": {
+        "$type": "number",
+        "$value": 900,
+        "$description": "Command palette."
+      }
+    },
+    "breakpoint": {
+      "bp-sm": {
+        "$type": "dimension",
+        "$value": {
+          "value": 480,
+          "unit": "px"
+        },
+        "$description": "Large phones (area manager app)."
+      },
+      "bp-md": {
+        "$type": "dimension",
+        "$value": {
+          "value": 768,
+          "unit": "px"
+        },
+        "$description": "Tablet portrait (branch tablet)."
+      },
+      "bp-lg": {
+        "$type": "dimension",
+        "$value": {
+          "value": 1024,
+          "unit": "px"
+        },
+        "$description": "Tablet landscape / small laptop."
+      },
+      "bp-xl": {
+        "$type": "dimension",
+        "$value": {
+          "value": 1280,
+          "unit": "px"
+        },
+        "$description": "Desktop (HQ, franchisee)."
+      },
+      "bp-2xl": {
+        "$type": "dimension",
+        "$value": {
+          "value": 1536,
+          "unit": "px"
+        },
+        "$description": "Wide desktop: 12-col grid caps at content-max."
+      }
+    },
+    "size": {
+      "control-h-compact": {
+        "$type": "dimension",
+        "$value": {
+          "value": 28,
+          "unit": "px"
+        },
+        "$description": "Control height, compact density (HQ tables)."
+      },
+      "control-h-comfortable": {
+        "$type": "dimension",
+        "$value": {
+          "value": 36,
+          "unit": "px"
+        },
+        "$description": "Control height, comfortable density (default desktop)."
+      },
+      "control-h-touch": {
+        "$type": "dimension",
+        "$value": {
+          "value": 48,
+          "unit": "px"
+        },
+        "$description": "Control height, touch density (branch tablet, mobile)."
+      },
+      "row-h-compact": {
+        "$type": "dimension",
+        "$value": {
+          "value": 32,
+          "unit": "px"
+        },
+        "$description": "Table row, compact."
+      },
+      "row-h-comfortable": {
+        "$type": "dimension",
+        "$value": {
+          "value": 44,
+          "unit": "px"
+        },
+        "$description": "Table row, comfortable."
+      },
+      "row-h-touch": {
+        "$type": "dimension",
+        "$value": {
+          "value": 56,
+          "unit": "px"
+        },
+        "$description": "Table row, touch."
+      },
+      "touch-target-min": {
+        "$type": "dimension",
+        "$value": {
+          "value": 44,
+          "unit": "px"
+        },
+        "$description": "Minimum hit area in every density (WCAG 2.5.8 asks 24px; we hold 44px)."
+      },
+      "icon-sm": {
+        "$type": "dimension",
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        },
+        "$description": "Icons in compact controls and table cells."
+      },
+      "icon-md": {
+        "$type": "dimension",
+        "$value": {
+          "value": 20,
+          "unit": "px"
+        },
+        "$description": "Default icon size."
+      },
+      "icon-lg": {
+        "$type": "dimension",
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        },
+        "$description": "Touch and empty-state icons."
+      },
+      "shell-sidebar": {
+        "$type": "dimension",
+        "$value": {
+          "value": 248,
+          "unit": "px"
+        },
+        "$description": "Side navigation width."
+      },
+      "shell-sidebar-collapsed": {
+        "$type": "dimension",
+        "$value": {
+          "value": 64,
+          "unit": "px"
+        },
+        "$description": "Collapsed rail."
+      },
+      "shell-header": {
+        "$type": "dimension",
+        "$value": {
+          "value": 56,
+          "unit": "px"
+        },
+        "$description": "App header height."
+      },
+      "content-max": {
+        "$type": "dimension",
+        "$value": {
+          "value": 1440,
+          "unit": "px"
+        },
+        "$description": "Max content width."
+      }
+    },
+    "borderWidth": {
+      "border-width-hairline": {
+        "$type": "dimension",
+        "$value": {
+          "value": 1,
+          "unit": "px"
+        },
+        "$description": "Cards, tables, inputs."
+      },
+      "border-width-strong": {
+        "$type": "dimension",
+        "$value": {
+          "value": 2,
+          "unit": "px"
+        },
+        "$description": "Selected cards, bright theme inputs."
+      },
+      "focus-ring-width": {
+        "$type": "dimension",
+        "$value": {
+          "value": 2,
+          "unit": "px"
+        },
+        "$description": "Focus ring."
+      },
+      "focus-ring-offset": {
+        "$type": "dimension",
+        "$value": {
+          "value": 2,
+          "unit": "px"
+        },
+        "$description": "Gap between control and focus ring."
+      }
+    },
+    "grid": {
+      "grid-columns": {
+        "$type": "number",
+        "$value": 12,
+        "$description": "Desktop and tablet-landscape columns (4 on mobile, 8 on tablet portrait)."
+      },
+      "grid-gutter-mobile": {
+        "$type": "dimension",
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        },
+        "$description": "Gutter below bp-md."
+      },
+      "grid-gutter-tablet": {
+        "$type": "dimension",
+        "$value": {
+          "value": 20,
+          "unit": "px"
+        },
+        "$description": "Gutter bp-md to bp-xl."
+      },
+      "grid-gutter-desktop": {
+        "$type": "dimension",
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        },
+        "$description": "Gutter at bp-xl and up."
+      },
+      "grid-margin-mobile": {
+        "$type": "dimension",
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        },
+        "$description": "Page margin below bp-md."
+      },
+      "grid-margin-desktop": {
+        "$type": "dimension",
+        "$value": {
+          "value": 32,
+          "unit": "px"
+        },
+        "$description": "Page margin at bp-xl and up."
+      }
+    },
+    "opacity": {
+      "opacity-disabled": {
+        "$type": "number",
+        "$value": 0.48,
+        "$description": "Disabled icons only; disabled text uses ink-disabled."
+      },
+      "opacity-skeleton": {
+        "$type": "number",
+        "$value": 0.7,
+        "$description": "Skeleton pulse low point."
+      }
+    }
+  },
+  "component": {
+    "color": {
+      "button-primary-bg": {
+        "$type": "color",
+        "$value": "{semantic.color.action-primary}",
+        "$description": "Button variant=primary fill."
+      },
+      "button-primary-bg-hover": {
+        "$type": "color",
+        "$value": "{semantic.color.action-primary-hover}",
+        "$description": "Primary hover."
+      },
+      "button-primary-fg": {
+        "$type": "color",
+        "$value": "{semantic.color.on-action-primary}",
+        "$description": "Primary label."
+      },
+      "button-secondary-bg": {
+        "$type": "color",
+        "$value": "{semantic.color.surface}",
+        "$description": "Button variant=secondary fill."
+      },
+      "button-secondary-border": {
+        "$type": "color",
+        "$value": "{semantic.color.border-strong}",
+        "$description": "Secondary outline."
+      },
+      "button-secondary-fg": {
+        "$type": "color",
+        "$value": "{semantic.color.ink}",
+        "$description": "Secondary label."
+      },
+      "button-ghost-bg-hover": {
+        "$type": "color",
+        "$value": "{semantic.color.state-hover}",
+        "$description": "Ghost and icon button hover."
+      },
+      "button-danger-bg": {
+        "$type": "color",
+        "$value": "{semantic.color.danger-solid}",
+        "$description": "Button variant=danger fill."
+      },
+      "button-danger-fg": {
+        "$type": "color",
+        "$value": "{semantic.color.on-danger-solid}",
+        "$description": "Danger label."
+      },
+      "input-bg": {
+        "$type": "color",
+        "$value": "{semantic.color.surface}",
+        "$description": "TextField, Select, Combobox, DateRange fill."
+      },
+      "input-bg-readonly": {
+        "$type": "color",
+        "$value": "{semantic.color.surface-sunken}",
+        "$description": "Read-only and disabled field fill."
+      },
+      "input-border": {
+        "$type": "color",
+        "$value": "{semantic.color.border-strong}",
+        "$description": "Field outline at rest."
+      },
+      "input-border-hover": {
+        "$type": "color",
+        "$value": "{semantic.color.ink-muted}",
+        "$description": "Field outline on hover."
+      },
+      "input-border-invalid": {
+        "$type": "color",
+        "$value": "{semantic.color.danger-fg}",
+        "$description": "Field outline when invalid (with message + icon)."
+      },
+      "input-fg": {
+        "$type": "color",
+        "$value": "{semantic.color.ink}",
+        "$description": "Entered value."
+      },
+      "input-placeholder": {
+        "$type": "color",
+        "$value": "{semantic.color.ink-subtle}",
+        "$description": "Placeholder text."
+      },
+      "control-checked-bg": {
+        "$type": "color",
+        "$value": "{semantic.color.action-primary}",
+        "$description": "Checked checkbox, radio dot, switch track on."
+      },
+      "control-checked-fg": {
+        "$type": "color",
+        "$value": "{semantic.color.on-action-primary}",
+        "$description": "Check mark on control-checked-bg."
+      },
+      "table-header-bg": {
+        "$type": "color",
+        "$value": "{semantic.color.surface-sunken}",
+        "$description": "DataTable header row and pinned-column header."
+      },
+      "table-row-hover": {
+        "$type": "color",
+        "$value": "{semantic.color.state-hover}",
+        "$description": "DataTable row hover."
+      },
+      "table-row-selected": {
+        "$type": "color",
+        "$value": "{semantic.color.brand-soft}",
+        "$description": "DataTable selected row."
+      },
+      "table-border": {
+        "$type": "color",
+        "$value": "{semantic.color.border}",
+        "$description": "DataTable cell rules."
+      },
+      "nav-bg": {
+        "$type": "color",
+        "$value": "{semantic.color.surface}",
+        "$description": "App shell side navigation."
+      },
+      "nav-item-active-bg": {
+        "$type": "color",
+        "$value": "{semantic.color.brand-soft}",
+        "$description": "Active nav item."
+      },
+      "nav-item-active-fg": {
+        "$type": "color",
+        "$value": "{semantic.color.on-brand-soft}",
+        "$description": "Active nav label and icon."
+      },
+      "kpi-delta-up": {
+        "$type": "color",
+        "$value": "{semantic.color.success-fg}",
+        "$description": "KPI delta when the change is good (with ▲ icon)."
+      },
+      "kpi-delta-down": {
+        "$type": "color",
+        "$value": "{semantic.color.danger-fg}",
+        "$description": "KPI delta when the change is bad (with ▼ icon)."
+      },
+      "tooltip-bg": {
+        "$type": "color",
+        "$value": "{semantic.color.surface-inverse}",
+        "$description": "Tooltip fill."
+      },
+      "tooltip-fg": {
+        "$type": "color",
+        "$value": "{semantic.color.ink-inverse}",
+        "$description": "Tooltip text."
+      },
+      "toast-bg": {
+        "$type": "color",
+        "$value": "{semantic.color.surface-inverse}",
+        "$description": "Toast fill."
+      },
+      "toast-fg": {
+        "$type": "color",
+        "$value": "{semantic.color.ink-inverse}",
+        "$description": "Toast text."
+      },
+      "skeleton-base": {
+        "$type": "color",
+        "$value": "{semantic.color.surface-sunken}",
+        "$description": "Skeleton block."
+      },
+      "sync-offline-bg": {
+        "$type": "color",
+        "$value": "{semantic.color.warning-bg}",
+        "$description": "Offline sync indicator fill."
+      },
+      "sync-offline-fg": {
+        "$type": "color",
+        "$value": "{semantic.color.warning-fg}",
+        "$description": "Offline sync indicator text."
+      },
+      "timer-track": {
+        "$type": "color",
+        "$value": "{semantic.color.surface-sunken}",
+        "$description": "FreshnessTimer remaining-time track."
+      }
+    },
+    "density": {
+      "compact": {
+        "control-height": {
+          "$type": "dimension",
+          "$value": "{semantic.size.control-h-compact}"
+        },
+        "row-height": {
+          "$type": "dimension",
+          "$value": "{semantic.size.row-h-compact}"
+        },
+        "padding-x": {
+          "$type": "dimension",
+          "$value": "{primitive.dimension.space.2}"
+        }
+      },
+      "comfortable": {
+        "control-height": {
+          "$type": "dimension",
+          "$value": "{semantic.size.control-h-comfortable}"
+        },
+        "row-height": {
+          "$type": "dimension",
+          "$value": "{semantic.size.row-h-comfortable}"
+        },
+        "padding-x": {
+          "$type": "dimension",
+          "$value": "{primitive.dimension.space.3}"
+        }
+      },
+      "touch": {
+        "control-height": {
+          "$type": "dimension",
+          "$value": "{semantic.size.control-h-touch}"
+        },
+        "row-height": {
+          "$type": "dimension",
+          "$value": "{semantic.size.row-h-touch}"
+        },
+        "padding-x": {
+          "$type": "dimension",
+          "$value": "{primitive.dimension.space.4}"
+        }
+      }
+    }
+  }
+}

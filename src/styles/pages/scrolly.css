@@ -1,0 +1,102 @@
+/* Pidol's home page: warm scrollytelling.
+   - Everything here is progressive enhancement: browsers without scroll-driven animations, and anyone
+     with "reduce motion" turned on, get the normal static page.
+   - Text never fades: reveals use movement and clip, so contrast stays at full strength (WCAG 1.4.3).
+   - Only the public website moves. The partner app and HQ portal don't import this file. */
+
+/* Static defaults (also the fallback) */
+.pg-main .hero-note { margin: 0; font-size: 15px; font-weight: 700; color: var(--butter); display: flex; align-items: center; gap: 10px; }
+.pg-main .hero-note::before { content: ""; width: 28px; height: 2px; background: currentColor; }
+.pg-main .hero-cue { display: none; }
+.pg-main .item { position: relative; }
+.pg-main .puff { display: none; }
+.pg-main .br-town { display: flex; align-items: center; gap: 8px; }
+.pg-main .br-town .pin { width: 22px; height: 22px; flex: none; fill: var(--red-ink); stroke: none; }
+.pg-main .br-town .pin circle { fill: var(--flour); }
+
+@supports (animation-timeline: view()) {
+@media (prefers-reduced-motion: no-preference) {
+
+  /* ---------- 1. Hero: the oven-to-counter moment ---------- */
+  /* Everywhere: as the hero scrolls away, the bread drifts and zooms a touch (layer 1) behind the copy (layer 2). */
+  .pg-main .hero-img { animation: sc-hero-zoom linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
+  .pg-main .hero-copy { animation: sc-lift linear both; animation-timeline: view(); animation-range: exit 10% exit 100%; }
+
+  /* Tall desktop screens: the hero holds for about one screen of scrolling while the story plays. */
+  @media (min-width: 901px) and (min-height: 860px) {
+    .pg-main .hero-track { height: 175vh; }
+    .pg-main .hero-track .hero { position: sticky; top: 0; height: 100vh; min-height: 0; }
+    .pg-main .hero-track .hero-copy { padding-top: clamp(16px, 5vh, 96px) !important; padding-bottom: 32px !important; animation: none; }
+    .pg-main .hero-track .hl { font-size: min(124px, 11vh) !important; }
+    .pg-main .hero-track .hero-copy { gap: 18px !important; }
+    .pg-main .hero-track .hero-img { animation: sc-hero-zoom linear both; animation-timeline: scroll(root); animation-range: 0px calc(75vh * 1); }
+    .pg-main .hero-track .steam { animation: sc-steam-up linear both; animation-timeline: scroll(root); animation-range: 0px calc(75vh * 1); }
+    .pg-main .hero-track .steam { width: 260px; height: 430px; top: 4%; }
+    .pg-main .hero-track .hero-shade { animation: sc-warm linear both; animation-timeline: scroll(root); animation-range: 0px calc(75vh * 1); }
+    .pg-main .hero-track .hl { animation: sc-settle linear both; animation-timeline: scroll(root); animation-range: 0px calc(75vh * 0.6); transform-origin: 0 100%; }
+    /* the size story: the hostia shrinks, the Pidol's pandesal grows */
+    .pg-main .hero-track .sc-disc--hostia { animation: sc-shrink linear both; animation-timeline: scroll(root); animation-range: calc(75vh * 0.1) calc(75vh * 0.6); }
+    .pg-main .hero-track .sc-disc--pandesal { animation: sc-grow linear both; animation-timeline: scroll(root); animation-range: calc(75vh * 0.1) calc(75vh * 0.6); }
+    .pg-main .hero-track .hero-note { animation: sc-wipe linear both; animation-timeline: scroll(root); animation-range: calc(75vh * 0.25) calc(75vh * 0.6); }
+    .pg-main .hero-track .hero-cue { display: inline-flex; position: absolute; left: 50%; bottom: 28px; translate: -50% 0; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--flour); animation: sc-cue-out linear both; animation-timeline: scroll(root); animation-range: 0px calc(75vh * 0.12); }
+    .pg-main .hero-track .hero-cue svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; animation: sc-bob 1.6s ease-in-out infinite; }
+  }
+
+  /* ---------- 2. Breads: each one rises into place with a puff of steam ---------- */
+  .pg-main .grid.ph-stagger > * { animation: sc-rise linear both; animation-delay: 0s; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+  .pg-main .grid.ph-stagger > :nth-child(even) { animation-range: entry 10% entry 80%; }
+  .pg-main .item .ph { animation: sc-unveil linear both; animation-timeline: view(); animation-range: entry 0% entry 85%; }
+  .pg-main .puff { display: block; position: absolute; top: 4%; left: 50%; width: 110px; height: 180px; translate: -50% 0; z-index: 2; pointer-events: none; filter: blur(6px); opacity: .85; }
+  .pg-main .feat .puff { width: 160px; height: 260px; top: 8%; }
+  .pg-main .puff path { fill: none; stroke: #fff; stroke-width: 9; stroke-linecap: round; stroke-dasharray: 200 600; animation: sc-puff linear both; animation-timeline: view(); animation-range: entry 40% cover 55%; }
+  .pg-main .puff path:nth-child(2) { stroke-width: 7; animation-range: entry 55% cover 60%; }
+  .pg-main .puff path:nth-child(3) { stroke-width: 6; animation-range: entry 70% cover 65%; }
+
+  /* ---------- 3. Our story: layered parallax ---------- */
+  .pg-main .story-photo { animation: sc-drift-slow linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
+  .pg-main .story-photo img { animation: sc-photo-settle linear both; animation-timeline: view(); animation-range: entry 0% cover 50%; transform-origin: 50% 100%; }
+  .pg-main .story figure { animation: sc-drift-fast linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
+  .pg-main .family .founder { animation: sc-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+  .pg-main .family .founder:nth-child(2) { animation-range: entry 12% entry 82%; }
+  .pg-main .family .founder:nth-child(3) { animation-range: entry 24% entry 94%; }
+  .pg-main .family .founder img { animation: sc-pop linear both; animation-timeline: view(); animation-range: entry 20% entry 90%; }
+
+  /* ---------- 4. Bread Club: the copy slides in beside the ube ensaymada ---------- */
+  .pg-main .club-copy { animation: sc-slide-in linear both; animation-timeline: view(); animation-range: entry 5% entry 60%; }
+  .pg-main .club .feat-list li { animation: sc-rise-sm linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+
+  /* ---------- 5. Find a store: pins drop in as the branches appear ---------- */
+  .pg-main .br { animation: sc-rise-sm linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+  .pg-main .br-town .pin { animation: sc-pin-drop linear both; animation-timeline: view(); animation-range: entry 30% entry 100%; transform-origin: 50% 100%; }
+
+  /* Phones: keep it gentle. Smaller parallax, no hero hold (rules above are desktop-only). */
+  @media (max-width: 900px) {
+    .pg-main .story-photo { animation-name: sc-drift-phone; }
+    .pg-main .story figure { animation: none; }
+    .pg-main .club-copy { animation-name: sc-rise-sm; }
+  }
+}
+}
+
+/* Movement only: no opacity on anything with text. Individual transform properties (translate/scale) so hover effects keep working. */
+@keyframes sc-hero-zoom { from { scale: 1; translate: 0 0; } to { scale: 1.14; translate: 0 -3%; } }
+@keyframes sc-steam-up { from { opacity: .45; translate: 0 0; scale: 1; } to { opacity: .95; translate: 0 -16%; scale: 1.3; } }
+@keyframes sc-warm { from { opacity: 1; } to { opacity: .82; } }
+@keyframes sc-settle { from { translate: 0 0; scale: 1; } to { translate: 0 -2vh; scale: .94; } }
+@keyframes sc-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes sc-shrink { from { scale: 1; } to { scale: .4; } }
+@keyframes sc-grow { from { scale: 1; } to { scale: 1.3; } }
+@keyframes sc-cue-out { from { translate: -50% 0; } to { translate: -50% 120px; } }
+@keyframes sc-bob { 50% { transform: translateY(4px); } }
+@keyframes sc-lift { from { translate: 0 0; } to { translate: 0 -18%; } }
+@keyframes sc-rise { from { translate: 0 90px; } to { translate: 0 0; } }
+@keyframes sc-rise-sm { from { translate: 0 36px; } to { translate: 0 0; } }
+@keyframes sc-unveil { from { clip-path: inset(22% 10% 0 10% round 48px); scale: 1.1; } to { clip-path: inset(0 0 0 0 round 0); scale: 1; } }
+@keyframes sc-puff { 0% { stroke-dashoffset: 800; opacity: 0; } 25% { opacity: .9; } 75% { opacity: .5; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes sc-drift-slow { from { translate: 0 80px; } to { translate: 0 -80px; } }
+@keyframes sc-drift-fast { from { translate: 0 40px; } to { translate: 0 -40px; } }
+@keyframes sc-drift-phone { from { translate: 0 28px; } to { translate: 0 -28px; } }
+@keyframes sc-photo-settle { from { scale: 1.12; } to { scale: 1; } }
+@keyframes sc-pop { from { scale: .8; } to { scale: 1; } }
+@keyframes sc-slide-in { from { translate: 120px 0; } to { translate: 0 0; } }
+@keyframes sc-pin-drop { 0% { translate: 0 -28px; scale: .6; } 70% { translate: 0 2px; scale: 1.05; } 100% { translate: 0 0; scale: 1; } }

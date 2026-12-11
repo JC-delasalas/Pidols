@@ -1,0 +1,64 @@
+<!-- @dsCard group="Pages" page height=970 width=1000 subtitle="Area Manager Store Visit / QA Audit · iOS/Android · touch · one hand" -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ScreenStoreVisit — preview</title>
+<style>
+body{margin:0;padding:20px;background:var(--bg)}
+body.is-screen{padding:0}
+.pv{display:grid;gap:20px;align-content:start;align-items:start}
+.pv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;align-items:start}
+.pv-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.pv-demo{display:grid;gap:8px;align-content:start}
+.pv-label{margin:0;font-size:11px;line-height:16px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-subtle)}
+.pv-line{display:grid;grid-template-columns:160px 1fr;gap:12px;align-items:center}
+.pv-note{color:var(--ink-muted);font-size:13px;margin:0;font-weight:400}
+.pv-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.pv-kpis--5{grid-template-columns:repeat(5,minmax(0,1fr))}.pv-kpis--4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.pv-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}.pv-cols--2-1{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}.pv-cols--3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pv-split{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:start}
+.pv-icons{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:2px}
+.pv-icon{display:grid;justify-items:center;gap:6px;padding:12px 4px;border-radius:8px;font-size:11px;color:var(--ink-muted);text-align:center}.pv-icon svg{color:var(--ink)}.pv-icon:hover{background:var(--state-hover)}
+.pv-density{display:grid;gap:12px;padding:16px;border:1px dashed var(--border-strong);border-radius:12px;background:var(--surface);align-content:start}
+.pv-sumline b{white-space:nowrap}.pv-sumline{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--border)}.pv-sumline.is-strong{font-weight:700;font-size:15px;border-bottom:2px solid var(--ink)}
+.pv-shelf{display:grid}.pv-shelfrow{display:grid;grid-template-columns:1fr 220px;gap:16px;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)}.pv-shelfrow:last-child{border:0}
+.pv-shelfrow b{font-size:16px}
+.pv-phone-stage{display:flex;justify-content:center;gap:40px;padding:24px;background:var(--surface-sunken);min-height:900px}
+.pv-phonefig{margin:0;display:grid;gap:12px;justify-items:center}
+.pv-letterhead{align-items:center;gap:12px;padding-bottom:12px;border-bottom:2px solid var(--ink)}
+@media print{.pv-letterhead{display:flex!important}}
+.pv-phone{width:390px;height:844px;overflow:auto;border-radius:44px;border:10px solid var(--surface-inverse);background:var(--bg);box-shadow:var(--shadow-3)}
+.pv-phone .ph-shell--mobile{min-height:100%}
+.pv-q{margin:0 0 12px;line-height:22px}
+.pv-sticky{position:sticky;bottom:0;background:var(--bg);padding:8px 0;flex-wrap:nowrap}
+.pv-auditprog{display:grid;gap:8px}
+.pv-qcard .ph-card__body{padding-top:var(--ph-card-pad)}
+</style>
+</head>
+<body class="is-screen">
+<div id="root"></div>
+<script>
+(() => {
+  const P = window.Pidols;
+  const S = P.sample;
+  const { useState, useEffect, useMemo, useRef } = React;
+  function App() {
+    const [ans, setAns] = useState({ q1: "pass", q2: "fail", q3: "pass", q4: null });
+    const items = [{ id: "q1", text: "Products on display are inside their freshness window", ref: "QA-PQ-01" }, { id: "q2", text: "Day-old items are on the labelled discount tray only", ref: "QA-PQ-02" }, { id: "q3", text: "Pandesal sampled is soft, golden and 28\u201332 g per piece", ref: "QA-PQ-03" }, { id: "q4", text: "Shelf price labels match the 1 Jan 2027 price list", ref: "QA-PQ-04" }];
+    const nav = [{ id: "visits", label: "Visits", icon: "map-pin", badge: 2 }, { id: "branches", label: "Branches", icon: "store" }, { id: "audits", label: "Audits", icon: "clipboard-check" }, { id: "tasks", label: "Tasks", icon: "list-checks", badge: 5 }, { id: "me", label: "Me", icon: "user" }];
+    const Phone = ({ scroll, caption }) => {
+      const ref = useRef(null);
+      useEffect(() => {
+        if (ref.current) ref.current.scrollTop = scroll;
+      }, []);
+      return /* @__PURE__ */ React.createElement("figure", { className: "pv-phonefig" }, /* @__PURE__ */ React.createElement("div", { className: "pv-phone", ref }, screen), /* @__PURE__ */ React.createElement("figcaption", { className: "pv-note" }, caption));
+    };
+    const screen = /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement(P.AppShell, { variant: "mobile", logoSrc: S.logo, title: "QA audit \xB7 STB-01", subtitle: "Sto. Tomas \u2013 Poblacion \xB7 started 9:05 AM", nav, active: "audits", sync: { state: "syncing", pending: 3 } }, /* @__PURE__ */ React.createElement("div", { className: "pv-auditprog" }, /* @__PURE__ */ React.createElement("div", { className: "pv-row", style: { justifyContent: "space-between" } }, /* @__PURE__ */ React.createElement("span", { className: "ph-overline" }, "Section 3 of 5"), /* @__PURE__ */ React.createElement("span", { className: "ph-num pv-note" }, "14 of 22 items")), /* @__PURE__ */ React.createElement(P.ProgressBar, { value: 14, max: 22, label: "14 of 22 items answered" })), /* @__PURE__ */ React.createElement(P.Card, { eyebrow: "Live score", title: "87% \xB7 Passing", subtitle: "Pass mark 80% \xB7 1 critical finding so far", actions: /* @__PURE__ */ React.createElement(P.StatusPill, { status: "needs-action" }) }), /* @__PURE__ */ React.createElement(P.Tabs, { variant: "pill", label: "Sections", tabs: [{ id: "s1", label: "Food safety" }, { id: "s2", label: "Cleanliness" }, { id: "s3", label: "Freshness" }, { id: "s4", label: "Service" }], defaultValue: "s3" }), items.map((it) => /* @__PURE__ */ React.createElement(P.Card, { key: it.id, className: "pv-qcard" }, /* @__PURE__ */ React.createElement("p", { className: "pv-q" }, /* @__PURE__ */ React.createElement("b", null, it.text), /* @__PURE__ */ React.createElement("span", { className: "ph-mono pv-note" }, " ", it.ref)), /* @__PURE__ */ React.createElement(P.SegmentedControl, { size: "touch", label: it.text, value: ans[it.id], onChange: (v) => setAns({ ...ans, [it.id]: v }), options: [{ value: "pass", label: "Pass", icon: "check", tone: "success" }, { value: "fail", label: "Fail", icon: "x", tone: "danger" }, { value: "na", label: "N/A", tone: "neutral" }] }), ans[it.id] === "fail" && /* @__PURE__ */ React.createElement("div", { className: "ph-stack-sm", style: { marginTop: 12 } }, /* @__PURE__ */ React.createElement(P.TextField, { label: "Finding", multiline: true, rows: 2, size: "touch", defaultValue: "4 packs of Spanish Bread (baked yesterday 2 PM) still on the main shelf at 9:10 AM." }), /* @__PURE__ */ React.createElement(P.Button, { variant: "secondary", size: "lg", icon: "camera", fullWidth: true }, "Add photo (1 added)"), /* @__PURE__ */ React.createElement(P.Select, { label: "Corrective action owner", size: "touch", defaultValue: "ana", options: [{ value: "ana", label: "Ana Reyes \xB7 Branch Supervisor" }, { value: "ramon", label: "Ramon Malvar \xB7 Owner" }] }), /* @__PURE__ */ React.createElement(P.TextField, { label: "Fix by", size: "touch", defaultValue: "Sat 12 Dec 2026", icon: "calendar" })))), /* @__PURE__ */ React.createElement(P.Card, { title: "Freshness spot-check", subtitle: "From the branch tablet, 9:12 AM" }, /* @__PURE__ */ React.createElement("div", { className: "ph-stack-sm" }, S.shelf.slice(0, 4).map((x) => /* @__PURE__ */ React.createElement(P.FreshnessTimer, { key: x.id, variant: "bar", showName: true, product: x.name, bakedAt: x.bakedAt, windowMins: x.windowMins, now: new Date(2026, 11, 11, 9, 12) })))), /* @__PURE__ */ React.createElement("div", { className: "pv-row pv-sticky" }, /* @__PURE__ */ React.createElement(P.Button, { variant: "secondary", size: "lg" }, "Save draft"), /* @__PURE__ */ React.createElement(P.Button, { size: "lg", iconRight: "chevron-right", style: { flex: 1 } }, "Next: Service"))));
+    return /* @__PURE__ */ React.createElement("div", { className: "pv-phone-stage" }, /* @__PURE__ */ React.createElement(Phone, { scroll: 0, caption: "Top: progress, live score, section tabs" }), /* @__PURE__ */ React.createElement(Phone, { scroll: 560, caption: "A failed item opens finding, photo, owner and due date" }));
+  }
+  ReactDOM.createRoot(document.getElementById("root")).render(/* @__PURE__ */ React.createElement(App, null));
+})();
+</script>
+</body>
+</html>
