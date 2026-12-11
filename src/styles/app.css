@@ -348,3 +348,63 @@ html:has(.app-frame) { scroll-padding-top: 88px; scroll-padding-bottom: 200px; }
 .poll-row__text > span:first-child { min-width: 0; overflow-wrap: anywhere; font-weight: 600; }
 .poll-row__text > span:last-child { flex: none; color: var(--ink-muted, #5a4038); }
 .poll-mine { color: var(--success-fg); font-weight: 800; }
+/* ------------------------------------------------------------------------------------------
+   Bread Club and Partner apps on tablets and desktops (900 px and up).
+   On phones the apps keep their phone layout. From 900 px the app uses the whole screen:
+   the bottom tab bar becomes a left navigation rail, the top bar spans the content, and the
+   content sits in a centred 12-column grid (max 1120 px) so cards can sit side by side.
+   ------------------------------------------------------------------------------------------ */
+@media (min-width: 900px) {
+  .app-frame { background: var(--bg, #fbf5ee); }
+  .app-frame > .app { max-width: none; }
+  .app-frame .ph-shell--mobile {
+    display: grid; grid-template-columns: 232px minmax(0, 1fr); grid-template-rows: auto 1fr;
+    grid-template-areas: "rail bar" "rail main"; min-height: 100vh;
+    background: linear-gradient(to right, var(--surface-oven, #24120c) 232px, transparent 232px);
+  }
+  .app-frame .ph-shell--mobile > .ph-shell__mbar { grid-area: bar; width: 100%; max-width: 1120px; justify-self: center; padding: 16px 40px; }
+  .app-frame .ph-shell--mobile > main { grid-area: main; }
+  .app-frame .ph-shell--mobile > .ph-shell__tabbar {
+    grid-area: rail; position: sticky; top: 0; bottom: auto; align-self: start; height: 100vh;
+    display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 88px 14px 24px;
+    border-radius: 0; box-shadow: none;
+  }
+  .app-frame .ph-shell--mobile .ph-shell__tab {
+    display: flex; align-items: center; justify-items: start; gap: 14px; min-height: 48px;
+    padding: 0 16px; font-size: 15px; border-radius: 14px;
+  }
+  .app-frame .ph-shell--mobile .ph-shell__tab:hover { background: rgba(251, 245, 238, .08); }
+  .app-frame .ph-shell--mobile .ph-shell__tab.is-active { background: rgba(240, 176, 79, .14); }
+  .app-frame .ph-shell--mobile .ph-shell__tab.is-active::before { top: 12px; bottom: 12px; left: 0; width: 3px; height: auto; border-radius: 0 3px 3px 0; }
+  .app-frame .ph-shell--mobile .ph-shell__tab .ph-badge { position: static; margin-left: auto; }
+  .app-frame .ph-shell--mobile > main.ph-shell__mmain {
+    width: 100%; max-width: 1120px; margin: 0 auto; padding: 8px 40px 48px;
+    grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 28px;
+  }
+  .app-frame .ph-shell--mobile > main.ph-shell__mmain > * { grid-column: 1 / -1; }
+  /* Two cards side by side where a page marks them as a pair. */
+  .app-frame .ph-shell--mobile > main.ph-shell__mmain > .wide-half { grid-column: span 6; }
+  /* Sticky bag bar: keep it to a comfortable width at the bottom of the content. */
+  .app-frame .clx-bagbar { bottom: 24px; max-width: 560px; justify-self: end; width: 100%; }
+  html:has(.app-frame) { scroll-padding-bottom: 120px; }
+}
+@media (min-width: 900px) {
+  /* Production (tablet variant) also uses the full width, content centred. */
+  .app-frame > .tab { max-width: none; }
+  .app-frame .ph-shell--tablet > .ph-shell__tmain { width: 100%; max-width: 1320px; margin: 0 auto; }
+  /* Club menu: promo card side by side, items in two columns. */
+  .pg-clubmenu .cm-promo { flex-direction: row; }
+  .pg-clubmenu .cm-promo__img { width: 50%; aspect-ratio: auto; min-height: 260px; }
+  .pg-clubmenu .cm-promo__text { justify-content: center; padding: 28px 32px; }
+  .pg-clubmenu .cm-nav { margin: 0; }
+  .app-frame .clx-rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 20px; }
+}
+@media (min-width: 1360px) { .app-frame .clx-rows { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* Phones: when everything is saved, show the tick only so the branch date fits on one line.
+   The words stay for screen readers. Offline and error states keep their full label. */
+@media (max-width: 479px) {
+  .app-frame .ph-sync--success { width: 32px; padding: 0; justify-content: center; }
+  .app-frame .ph-sync--success .ph-sync__label {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+  }
+}
