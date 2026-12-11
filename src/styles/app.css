@@ -341,3 +341,10 @@ html:has(.app-frame) { scroll-padding-top: 88px; scroll-padding-bottom: 200px; }
 .foot ul { gap: 0 !important; }
 .foot li > a { display: inline-flex; align-items: center; min-height: 44px; }
 .app-frame a.edit, a.lnk { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* ---------- Poll results: each option's name, count and share are visible, not only in the bar's label ---------- */
+.poll-row { display: grid; gap: 6px; min-width: 0; }
+.poll-row__text { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 14px; line-height: 1.35; }
+.poll-row__text > span:first-child { min-width: 0; overflow-wrap: anywhere; font-weight: 600; }
+.poll-row__text > span:last-child { flex: none; color: var(--ink-muted, #5a4038); }
+.poll-mine { color: var(--success-fg); font-weight: 800; }

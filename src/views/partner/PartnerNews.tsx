@@ -51,8 +51,16 @@ function Poll({ a }: { a: Announcement }) {
             {poll.options.map((o, i) => {
               const n = poll.results[i] || 0, p = total ? Math.round((n / total) * 100) : 0;
               const mine = poll.myVote === i;
-              return <ProgressBar key={o} value={n} max={Math.max(total, 1)} tone={mine ? 'success' : 'brand'} size="sm"
-                label={`${o}${mine ? ' (your vote)' : ''}: ${n} vote${n === 1 ? '' : 's'}, ${p}%`} />;
+              return (
+                <div key={o} className="poll-row">
+                  <div className="poll-row__text" aria-hidden="true">
+                    <span>{o}{mine && <b className="poll-mine"> · Your vote</b>}</span>
+                    <span className="ph-num">{n} vote{n === 1 ? '' : 's'} · {p}%</span>
+                  </div>
+                  <ProgressBar value={n} max={Math.max(total, 1)} tone={mine ? 'success' : 'brand'} size="sm"
+                    label={`${o}${mine ? ' (your vote)' : ''}: ${n} vote${n === 1 ? '' : 's'}, ${p}%`} />
+                </div>
+              );
             })}
             <span className="pb-meta">{total} vote{total === 1 ? '' : 's'} so far</span>
           </div>

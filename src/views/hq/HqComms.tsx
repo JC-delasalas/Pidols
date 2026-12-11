@@ -74,7 +74,7 @@ export default function HqComms() {
                             {a.poll.options.map((o, k) => {
                               const n = a.poll!.results[k] || 0;
                               const share = total ? Math.round((n / total) * 100) : 0;
-                              return <li key={k}><ProgressBar value={share} max={100} size="sm" tone="brand" label={`${o}: ${n} ${n === 1 ? 'vote' : 'votes'}, ${share}%`} showValue /></li>;
+                              return <li key={k} className="poll-row"><div className="poll-row__text" aria-hidden="true"><span>{o}</span><span className="ph-num">{n} {n === 1 ? 'vote' : 'votes'} · {share}%</span></div><ProgressBar value={share} max={100} size="sm" tone="brand" label={`${o}: ${n} ${n === 1 ? 'vote' : 'votes'}, ${share}%`} /></li>;
                             })}
                           </ul>
                         </div>
