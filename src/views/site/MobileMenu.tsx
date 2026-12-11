@@ -8,14 +8,17 @@ const LINKS = [['/menu', 'Menu'], ['#story', 'Our story'], ['#club', 'Bread Club
 export function MobileMenu({ signedIn, home }: { signedIn: boolean; home: string }) {
   const [open, setOpen] = useState(false);
   const btn = useRef<HTMLButtonElement>(null);
+  const box = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!open) return;
     const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') { setOpen(false); btn.current?.focus(); } };
-    addEventListener('keydown', esc);
-    return () => removeEventListener('keydown', esc);
+    // Tapping anywhere outside the menu closes it.
+    const away = (e: PointerEvent) => { if (box.current && !box.current.contains(e.target as Node)) setOpen(false); };
+    addEventListener('keydown', esc); addEventListener('pointerdown', away);
+    return () => { removeEventListener('keydown', esc); removeEventListener('pointerdown', away); };
   }, [open]);
   return (
-    <div className="mnav">
+    <div className="mnav" ref={box}>
       <button ref={btn} type="button" className="mnav__btn" aria-expanded={open} aria-controls="mnav-panel" onClick={() => setOpen(!open)}>
         <svg viewBox="0 0 24 24" aria-hidden="true" width="22" height="22"><path d={open ? 'M6 6l12 12M18 6 6 18' : 'M4 7h16M4 12h16M4 17h16'} /></svg>
         <span>Menu</span>

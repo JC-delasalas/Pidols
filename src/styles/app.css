@@ -90,7 +90,11 @@ button:disabled { cursor: not-allowed; opacity: .6; }
 .mnav__btn { min-width: 44px; min-height: 44px; border-radius: 12px; border: 1px solid rgba(255,255,255,.4); background: transparent; color: inherit; font: inherit; font-weight: 700; padding: 0 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
 .mnav__btn svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; flex: none; }
 .mnav__panel { position: absolute; right: 0; top: calc(100% + 8px); z-index: 50; min-width: 240px; padding: 10px; border-radius: 16px; background: #fff; color: #24120c; box-shadow: 0 16px 40px rgba(0,0,0,.25); display: flex; flex-direction: column; }
-.mnav__panel a { padding: 12px; border-radius: 10px; color: inherit; text-decoration: none; font-weight: 600; }
+.mnav__panel { list-style: none; margin: 0; gap: 2px; }
+.mnav__panel li { list-style: none; }
+/* Block links with a 44px tap area: inline links overlapped, so tapping one opened the next. */
+.mnav__panel a { display: flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 10px; color: inherit; text-decoration: none; font-weight: 600; font-size: 16px; }
+.mnav__panel a:focus-visible { outline: 3px solid #f8b02c; outline-offset: 0; }
 .mnav__panel a:hover { background: #fbf5ee; }
 
 /* Network + updates */
@@ -291,3 +295,5 @@ html:has(.app-frame) { scroll-padding-top: 88px; scroll-padding-bottom: 200px; }
 /* Audit finding 8: wide tables scroll inside their card instead of stretching the HQ page. */
 .ph-shell__content { grid-template-columns: minmax(0, 1fr); }
 .ph-shell__content > *, .hq-pad, .hq-pad > * { min-width: 0; }
+/* Home hides its section links below 900px, so the Menu button must show up to 900px too (tablets had no navigation). */
+@media (max-width: 900px) { .pg-main .mnav { display: block; } }
