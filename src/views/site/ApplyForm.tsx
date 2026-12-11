@@ -4,7 +4,7 @@ import { Button, Checkbox, EmptyState, Select, TextField } from '../../ds';
 import { api, ApiError, type FranchiseApplication } from '../../services';
 
 export interface ApplyFormState { name: string; mobile: string; email: string; packageId: 'counter' | 'store' | 'depot'; city: string; site: 'own' | 'lease' | 'looking'; consent: boolean }
-export const emptyForm: ApplyFormState = { name: '', mobile: '', email: '', packageId: 'store', city: '', site: 'looking', consent: true };
+export const emptyForm: ApplyFormState = { name: '', mobile: '', email: '', packageId: 'store', city: '', site: 'looking', consent: false };
 
 type Errors = Partial<Record<keyof ApplyFormState, string>>;
 const PKG_OPTIONS = [{ value: 'counter', label: 'Counter, ₱299K' }, { value: 'store', label: 'Store, ₱500K' }, { value: 'depot', label: 'Depot, ₱2.5M' }];
@@ -68,6 +68,7 @@ export function ApplyForm({ form, setForm }: { form: ApplyFormState; setForm: (f
       </div>
       <div style={{ marginTop: 24, display: 'flex', flexDirection: 'column', gap: 20 }}>
         <Checkbox name="consent" label="Pidol's may contact me about franchising. I've read the privacy notice." checked={form.consent} onChange={(v: boolean) => set('consent')(v)} error={!!errors.consent} description={errors.consent} />
+        <p className="apply-privacy"><a href="/privacy" target="_blank" rel="noopener">Read the privacy notice<span className="sr-only"> (opens in a new tab)</span></a></p>
         <div><Button type="submit" size="lg" loading={busy}>Send application</Button></div>
       </div>
     </form>

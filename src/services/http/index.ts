@@ -10,7 +10,7 @@ const SESSION_KEY = 'pidols.session';
 const listeners = new Set<() => void>();
 
 function token() {
-  try { return (JSON.parse(localStorage.getItem(SESSION_KEY) || 'null') as Session | null)?.token; } catch { return undefined; }
+  try { return (JSON.parse(localStorage.getItem(SESSION_KEY) || sessionStorage.getItem(SESSION_KEY) || 'null') as Session | null)?.token; } catch { return undefined; }
 }
 
 async function req<T>(method: string, path: string, body?: unknown): Promise<T> {
@@ -37,14 +37,14 @@ const get = <T>(p: string) => req<T>('GET', p);
 const post = <T>(p: string, b?: unknown) => req<T>('POST', p, b ?? {});
 const patch = <T>(p: string, b: unknown) => req<T>('PATCH', p, b);
 const put = <T>(p: string, b: unknown) => req<T>('PUT', p, b);
-const keep = (s: Session) => { localStorage.setItem(SESSION_KEY, JSON.stringify(s)); return s; };
+const keep = (s: Session, remember = true) => { (remember ? localStorage : sessionStorage).setItem(SESSION_KEY, JSON.stringify(s)); return s; };
 
 export const httpApi: Api = {
   mode: 'http',
   subscribe(l) { listeners.add(l); return () => listeners.delete(l); },
   auth: {
     listDemoAccounts: () => get<User[]>('/auth/demo-accounts').catch(() => [] as User[]),
-    signInWithPassword: (email, password) => post<Session>('/auth/password', { email, password }).then(keep),
+    signInWithPassword: (email, password, opts) => post<Session>('/auth/password', { email, password, as: opts?.as }).then((s) => keep(s, opts?.remember !== false)),
     requestOtp: (phone) => post('/auth/otp', { phone }),
     verifyOtp: (phone, code) => post<Session>('/auth/otp/verify', { phone, code }).then(keep),
     signInAsDemo: (userId) => post<Session>('/auth/demo', { userId }).then(keep),
@@ -56,7 +56,7 @@ export const httpApi: Api = {
     velxsyraIssueCode: async () => { throw new ApiError(501, 'Handled by Velxsyra in production.'); },
     exchangeVelxsyraCode: (code, codeVerifier) => post<Session>('/auth/velxsyra/token', { code, codeVerifier, redirectUri: location.origin + '/auth/velxsyra/callback' }).then(keep),
     currentSession: () => get<Session>('/auth/session').catch(() => null),
-    signOut: async () => { await post('/auth/signout').catch(() => undefined); localStorage.removeItem(SESSION_KEY); listeners.forEach((l) => l()); },
+    signOut: async () => { await post('/auth/signout').catch(() => undefined); localStorage.removeItem(SESSION_KEY); sessionStorage.removeItem(SESSION_KEY); listeners.forEach((l) => l()); },
   },
   catalog: {
     products: () => get('/products'),

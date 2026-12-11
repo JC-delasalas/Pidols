@@ -13,7 +13,7 @@ import '../../styles/pages/franchise.css';
 type PkgId = 'counter' | 'store' | 'depot';
 const IDS: PkgId[] = ['counter', 'store', 'depot'];
 const P: Record<PkgId, { kind: string; name: string; short: string; price: string; area: string; best: string; blurb: string; items: string[] }> = {
-  counter: { kind: 'Promo package', name: 'Counter', short: '₱299K', price: '₱299,000', area: '15 to 20 sqm', best: 'Malls, terminals and markets', blurb: 'A compact counter that sells Pidol’s breads supplied by a nearby depot [CONFIRM]. The lightest way to start.',
+  counter: { kind: 'Promo package', name: 'Counter', short: '₱299K', price: '₱299,000', area: '15 to 20 sqm', best: 'Malls, terminals and markets', blurb: 'A compact counter that sells Pidol’s breads supplied by a nearby Pidol’s depot. The lightest way to start.',
     items: ['Lighted outdoor signage', 'Counter table with glass', 'Menu board', 'Shelves with baskets', 'POS with printer', 'Microwave, thermos, ice shaver, utensils, ice box', 'Pull-up banner', 'Apron and Pidol’s uniform'] },
   store: { kind: 'Store type bakeshop', name: 'Store', short: '₱500K', price: '₱500,000', area: '15 to 20 sqm', best: 'Neighbourhood streets and town centres', blurb: 'A full storefront with its own oven, so you bake on site and sell hot pandesal every morning.',
     items: ['Lighted outdoor signage with ACP backboard', 'Counter table with glass', 'Menu board with light', 'Pull-up banner and outdoor roll-up banner', 'Pidol’s uniform and apron', 'Tablet and POS printer', 'Shelves with basket trays', '3 mini bakery shelves', 'Airpot, oven, ice box, ice crusher', 'Wall tarp design', '5-year franchise contract'] },
@@ -21,11 +21,11 @@ const P: Record<PkgId, { kind: string; name: string; short: string; price: strin
     items: ['Use of the Pidol’s Bakeshop name and trademark', 'Store design and perspective layout', 'Set-up of 1 full Pidol’s Municipality Depot', 'Space evaluation and approval', 'Business operation system', 'Baking equipment and utensils', 'Operations, marketing and technical support, staff training', 'Mini bakery shelves', 'Product research and development', 'Store opening assistance'] },
 };
 const faqs = [
-  { q: 'Do I need baking experience?', a: 'No. Every package includes training for you and your crew before you open. [CONFIRM training length]' },
-  { q: 'How long until I can open?', a: 'Usually [N] weeks from the signed agreement to grand opening, depending on your site and permits. [CONFIRM]' },
-  { q: 'Are there royalties or monthly fees?', a: 'Royalty and marketing-fund terms are set in the Franchise Agreement. [CONFIRM rates]' },
-  { q: 'Can OFWs or their families franchise?', a: 'Yes. A family member can run the store while you follow sales and royalties in the Pidol’s partner app. [CONFIRM]' },
-  { q: 'How long is the franchise contract?', a: 'The Store package comes with a 5-year contract. Counter and Depot terms: [CONFIRM].' },
+  { q: 'Do I need baking experience?', a: 'No. Every package includes training for you and your crew before you open. Your consultant gives you the training schedule when you sign.' },
+  { q: 'How long until I can open?', a: 'It depends on your site, fit-out and permits. Your consultant gives you an opening timeline when you sign the agreement.' },
+  { q: 'Are there royalties or monthly fees?', a: 'Royalty and marketing-fund rates are set in the Franchise Agreement. Your consultant walks you through them before you sign.' },
+  { q: 'Can OFWs or their families franchise?', a: 'Yes. A family member can run the store while you follow sales and royalties in the Pidol’s partner app.' },
+  { q: 'How long is the franchise contract?', a: 'The Store package comes with a 5-year contract. Your consultant confirms the Counter and Depot terms with you.' },
 ];
 
 export default function Franchise() {
@@ -108,9 +108,9 @@ export default function Franchise() {
                   <tr><th scope="row">Package price</th><td className="num">₱299,000 promo</td><td className="num">₱500,000</td><td className="num">₱2,500,000</td></tr>
                   <tr><th scope="row">Floor area</th><td>15 to 20 sqm</td><td>15 to 20 sqm</td><td>100 to 120 sqm</td></tr>
                   <tr><th scope="row">Bakes on site</th><td>No oven in the package</td><td>Oven included</td><td>Full baking line that supplies nearby stores</td></tr>
-                  <tr><th scope="row">Territory</th><td className="tbc">[CONFIRM]</td><td className="tbc">[CONFIRM]</td><td>Exclusive in its municipality</td></tr>
-                  <tr><th scope="row">Contract</th><td className="tbc">[CONFIRM]</td><td>5 years</td><td className="tbc">[CONFIRM]</td></tr>
-                  <tr><th scope="row">Royalty and marketing fee</th><td className="tbc">[CONFIRM]</td><td className="tbc">[CONFIRM]</td><td className="tbc">[CONFIRM]</td></tr>
+                  <tr><th scope="row">Territory</th><td className="tbc">Ask your consultant</td><td className="tbc">Ask your consultant</td><td>Exclusive in its municipality</td></tr>
+                  <tr><th scope="row">Contract</th><td className="tbc">Ask your consultant</td><td>5 years</td><td className="tbc">Ask your consultant</td></tr>
+                  <tr><th scope="row">Royalty and marketing fee</th><td className="tbc" colSpan={3}>Set in the Franchise Agreement. Your consultant shares the rates before you sign.</td></tr>
                 </tbody>
               </table>
             </div>
@@ -147,8 +147,8 @@ export default function Franchise() {
           <div className="wrap two" style={{display: 'grid', gridTemplateColumns: 'minmax(0,5fr) minmax(0,7fr)', gap: 64, alignItems: 'start'}}>
             <div style={{display: 'flex', flexDirection: 'column', gap: 24}}>
               <h2 id="ap-h" className="disp big ph-in-view ph-in-view--clip" style={{fontSize: 96, color: '#fff'}}>Tell us where.</h2>
-              <p className="lede" style={{color: '#fff'}}>Leave your details and the town you have in mind. A franchise consultant will call or text you within [N] working days.</p>
-              <p style={{margin: 0, fontSize: 15, lineHeight: '1.6', opacity: '.92'}}>Rather talk first? Message Pidol's Bakeshop Franchise on Facebook, or call our franchise line [CONFIRM number].</p>
+              <p className="lede" style={{color: '#fff'}}>Leave your details and the town you have in mind. A franchise consultant will call or text you.</p>
+              <p style={{margin: 0, fontSize: 15, lineHeight: '1.6', opacity: '.92'}}>Rather talk first? Message Pidol's Bakeshop Franchise on Facebook.</p>
             </div>
             <div style={{background: 'var(--flour)', color: 'var(--oven)', borderRadius: 28, padding: 44}}>
               <ApplyForm form={form} setForm={setForm} />
@@ -172,7 +172,7 @@ export default function Franchise() {
         <footer style={{background: 'var(--oven)', color: 'var(--flour-mute)', padding: '56px 0'}}>
           <div className="wrap" style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 24, flexWrap: 'wrap'}}>
             <Logo variant="badge" size={96} src="/img/logo/mascot-badge-320.webp" href="/" alt="Pidol's Bakeshop home" />
-            <p style={{margin: 0, fontSize: 13, maxWidth: 640}}>© 2026 Pidol's Bakeshop. Package prices and inclusions follow the signed Franchise Agreement.</p>
+            <p style={{margin: 0, fontSize: 13, maxWidth: 640}}>© 2026 Pidol's Bakeshop. Package prices and inclusions follow the signed Franchise Agreement. <a href="/privacy" style={{color: 'inherit', textDecoration: 'underline'}}>Privacy notice</a></p>
             <PoweredByVelxsyra />
           </div>
         </footer>

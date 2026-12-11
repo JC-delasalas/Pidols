@@ -27,7 +27,7 @@ const SEV: Record<FindingSeverity, { label: string; tone: string; icon: string }
 const TYPES: Inspection['type'][] = ['QA audit', 'Mystery shopper', 'Sanitary inspection', 'Fire safety inspection'];
 const pct = (v: number) => Math.round(v * 100) + '%';
 const daysUntil = (d: string) => Math.ceil((+new Date(d) - Date.now()) / DAY);
-const isoIn = (days: number) => new Date(Date.now() + days * DAY).toISOString().slice(0, 10);
+const isoIn = (days: number) => { const d = new Date(Date.now() + days * DAY); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? '' : 's'}`;
 
 function Locked({ id, what }: { id: string; what: string }) {

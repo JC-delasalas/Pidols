@@ -118,8 +118,8 @@ export default function ClubHome() {
         <div className="ch-greet__top">
           <h1 className="disp ch-h1">{greeting()}, {first}.</h1>
           {loyalty ? (
-            <a className="ch-chip" href="/club/rewards" aria-label={`${pts(loyalty.points)} points, ${loyalty.tier} tier. See rewards`}>
-              <Icon name="hand-coins" size={16} /><span className="num">{pts(loyalty.points)} pts</span><span aria-hidden="true">·</span><span>{loyalty.tier}</span>
+            <a className="ch-chip" href="/club/rewards">
+              <Icon name="hand-coins" size={16} /><span className="num">{pts(loyalty.points)} pts</span><span aria-hidden="true">·</span><span>{loyalty.tier}</span><span className="sr-only"> tier. See rewards</span>
             </a>
           ) : <Skeleton width={120} height={36} radius={999} />}
         </div>
@@ -295,7 +295,7 @@ function PromoCarousel({ promos, vouchers, busy, onAction }: { promos: Promo[]; 
         {promos.map((p, n) => {
           const claimed = p.cta.dealId && vouchers?.find((v) => v.id === p.cta.dealId)?.status === 'claimed';
           return (
-            <article key={p.id} className={`ch-promo ch-promo--${p.tone}`} role="group" aria-roledescription="slide" aria-label={`${n + 1} of ${promos.length}: ${p.title}`}>
+            <div key={p.id} className={`ch-promo ch-promo--${p.tone}`} role="group" aria-roledescription="slide" aria-label={`${n + 1} of ${promos.length}: ${p.title}`}>
               <Photo base={p.image} alt={p.alt} className="ch-promo__img" sizes="(max-width: 480px) 90vw, 420px" eager={n === 0} />
               <div className="ch-promo__body">
                 <p className="ch-promo__label">{p.label}</p>
@@ -314,7 +314,7 @@ function PromoCarousel({ promos, vouchers, busy, onAction }: { promos: Promo[]; 
                   {p.endsAt && <span className="ch-promo__ends">Until {dayLabel(p.endsAt)}</span>}
                 </div>
               </div>
-            </article>
+            </div>
           );
         })}
       </div>
@@ -344,7 +344,7 @@ function FreshStrip({ batches, byId, onOpen }: { batches: FreshBatch[]; byId: (i
         );
         return (
           <li key={b.id} className={`ch-fresh__card${n === 0 ? ' is-next' : ''}`}>
-            {p ? <button type="button" className="ch-fresh__btn" onClick={() => onOpen(p)} aria-label={`${b.product}, out at ${time(b.outAt)}, ${untilLabel(b.outAt, now)}. See details`}>{inner}</button> : <div className="ch-fresh__btn">{inner}</div>}
+            {p ? <button type="button" className="ch-fresh__btn" onClick={() => onOpen(p)}>{inner}<span className="sr-only">. See details</span></button> : <div className="ch-fresh__btn">{inner}</div>}
           </li>
         );
       })}

@@ -93,6 +93,8 @@ export interface Order {
   mode: FulfilmentMode;
   slotDate: string; // ISO date (yyyy-mm-dd)
   slotTime: string; // "7:00 AM"
+  /** Delivery address (delivery orders only). */
+  address?: string;
   lines: OrderLine[];
   extras?: string; // free text lines like "Premium Bread Box × 2"
   subtotal: number;
@@ -113,6 +115,8 @@ export interface Cart {
   qty: Record<string, number>;
   /** A voucher from Rewards to use on this order. */
   voucherId?: string;
+  /** Delivery address, required when mode is delivery. */
+  address?: string;
 }
 
 export interface PlanDef {
@@ -225,7 +229,7 @@ export interface BranchToday {
   wastageValue: number;
   wastageDelta: number;
   toPack: number;
-  royalty: { month: string; due: string; amount: number; status: 'due' | 'paid' };
+  royalty: { month: string; due: string; amount: number; status: 'due' | 'paid' | 'overdue' } | null;
 }
 
 export type PipelineStage = 'inquiry' | 'discovery' | 'site' | 'agreement' | 'opening';

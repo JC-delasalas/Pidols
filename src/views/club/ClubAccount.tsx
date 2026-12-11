@@ -140,7 +140,7 @@ export default function ClubAccount() {
         </>}
       </div>
       <div className="group">
-        <a className="row" href="mailto:hello@pidols.ph?subject=Bread%20Club%20help"><svg viewBox="0 0 24 24" aria-hidden="true">{I.help}</svg><span className="t"><b>Help and contact</b><span>Email the Bread Club team</span></span><span className="ch" aria-hidden="true">›</span></a>
+        <a className="row" href="/privacy#pv-contact-us"><svg viewBox="0 0 24 24" aria-hidden="true">{I.help}</svg><span className="t"><b>Help and contact</b><span>Ask at your branch, or see how to reach us</span></span><span className="ch" aria-hidden="true">›</span></a>
         <button type="button" className="row" style={{ color: 'var(--red-ink)' }} onClick={async () => { await signOut(); nav('/signin', { replace: true }); }}>
           <svg viewBox="0 0 24 24" aria-hidden="true" style={{ stroke: 'var(--red-ink)' }}><path d="M15 4h4v16h-4" /><path d="M10 8l-4 4 4 4M6 12h10" /></svg><span className="t"><b>Sign out</b></span>
         </button>

@@ -54,9 +54,9 @@ Open http://localhost:3000/signin and pick one under **Try a demo account**, or 
 
 Things to try: place an order as Maria, sign in as Rico and mark it packed, then go back to Maria's order. Approve the Imus site as Jun (Lorna can see it but can't approve). Switch someone off as Teresa and see they can't sign in.
 
-Franchise flows: as Ramon, open **Stock**, tap "Order what's low", send the order, then approve and dispatch it as Jun in **HQ â†’ Supply orders**, and mark it received as Ramon. Upload the renewed sanitary permit in **More â†’ Permits and audits** and approve it as Jun in **HQ â†’ Compliance**. Record the royalty payment in **More â†’ Royalties and fees** and watch it turn paid in **HQ â†’ Royalties and fees**. Post an announcement with a poll as Jun and answer it as Rico. As Carla, submit opening steps and approve them in **HQ â†’ Openings**. **Reset demo data** on the sign-in page puts everything back.
+Franchise flows: as Ramon, open **Stock**, tap "Order what's low", send the order, then approve and dispatch it as Jun in **HQ → Supply orders**, and mark it received as Ramon. Upload the renewed sanitary permit in **More → Permits and audits** and approve it as Jun in **HQ → Compliance**. Record the royalty payment in **More → Royalties and fees** and watch it turn paid in **HQ → Royalties and fees**. Post an announcement with a poll as Jun and answer it as Rico. As Carla, submit opening steps and approve them in **HQ → Openings**. **Reset demo data** on the sign-in page puts everything back.
 
-Demo data is saved in your browser (localStorage) and resets each day.
+Demo data is saved in your browser (localStorage) and resets each day. Each browser has its own copy: a cross-role demo (Maria orders on a phone, Rico packs on a tablet) only works when both roles use the same browser, for example in two tabs. Signing in as a different role in another tab of the same browser shares the same data.
 
 ## Project layout
 

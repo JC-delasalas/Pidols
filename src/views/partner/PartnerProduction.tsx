@@ -59,7 +59,7 @@ export default function PartnerProduction() {
                 <p style={{ margin: 0, fontSize: 16, color: 'var(--flour-mute)' }}>{ovenName(next.oven)}, in at {time(next.bakeStart)}, out at {time(next.bakeEnd)}. {stageOf(next, now!) === 'proofing' ? 'Proofing now.' : `Proofing starts ${time(next.proofStart)}.`}</p>
                 {operate && <div style={{ paddingTop: 6 }}><Button size="lg" icon="flame" loading={busy} onClick={() => act(() => api.partner.updateBatch(next.id, { status: 'baking' }), `${next.product} is in the oven`)}>Start baking</Button></div>}
               </>
-            ) : <h1 id="next-h" className="disp" style={{ fontSize: 40, color: 'var(--flour)' }}>{batches ? 'Every batch is in or done' : 'Loading…'}</h1>}
+            ) : <h1 id="next-h" className="disp" style={{ fontSize: 40, color: 'var(--flour)' }}>{batches ? (batches.length ? 'Every batch is in or done' : 'Nothing to bake yet') : 'Loading…'}</h1>}
           </div>
           <img src="/img/hero-640.webp" alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: '30% 65%', display: 'block', WebkitMaskImage: 'linear-gradient(90deg,transparent 0,#000 30%)', maskImage: 'linear-gradient(90deg,transparent 0,#000 30%)' }} />
         </section>
@@ -72,7 +72,13 @@ export default function PartnerProduction() {
         <section className="tile" aria-labelledby="board-h" style={{ gridColumn: 'span 12' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 14, gap: 10, flexWrap: 'wrap' }}><h2 id="board-h" className="serif" style={{ margin: 0, fontSize: 24, fontWeight: 800 }}>Bake schedule</h2><p style={{ margin: 0, fontSize: 14, color: 'var(--crust)' }}>Choose a batch to see it</p></div>
           {ovens && batches && now ? (
-            <BakeBoard ovens={ovens} batches={batches.map((x) => ({ ...x, proofStart: new Date(x.proofStart), bakeStart: new Date(x.bakeStart), bakeEnd: new Date(x.bakeEnd) }))} startHour={3} endHour={12} now={now} selected={sel} onSelect={(id: string | { id: string }) => setSel(typeof id === 'string' ? id : id.id)} density="touch" />
+            !ovens.length ? <p style={{ margin: 0 }}>No bake schedule yet. It starts when your branch opens.</p> : (
+              <div className="board-scroll" tabIndex={0} role="region" aria-label="Bake schedule, scroll sideways to see every hour">
+                <div className="board-min">
+                  <BakeBoard ovens={ovens} batches={batches.map((x) => ({ ...x, proofStart: new Date(x.proofStart), bakeStart: new Date(x.bakeStart), bakeEnd: new Date(x.bakeEnd) }))} startHour={3} endHour={12} now={now} selected={sel} onSelect={(id: string | { id: string }) => setSel(typeof id === 'string' ? id : id.id)} density="touch" />
+                </div>
+              </div>
+            )
           ) : <Skeleton lines={4} />}
         </section>
         <section className="tile" aria-labelledby="sel-h" aria-live="polite" style={{ gridColumn: 'span 5', display: 'flex', flexDirection: 'column', gap: 14 }}>

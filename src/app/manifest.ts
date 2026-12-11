@@ -6,7 +6,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "Pidol's Bakeshop",
     short_name: "Pidol's",
     description: 'Order fresh bread with the Premium Bread Club, and run Pidol’s branches and HQ.',
-    start_url: '/?source=pwa',
+    start_url: '/app?source=pwa',
     scope: '/',
     display: 'standalone',
     display_override: ['window-controls-overlay', 'standalone'],
@@ -28,7 +28,7 @@ export default function manifest(): MetadataRoute.Manifest {
       { name: 'HQ portal', short_name: 'HQ', url: '/hq', icons: [{ src: '/icons/icon-192.png', sizes: '192x192' }] },
     ],
     screenshots: [
-      { src: '/screenshots/club-mobile.png', sizes: '390x844', type: 'image/png', form_factor: 'narrow', label: 'Bread Club home' },
+      { src: '/screenshots/club-mobile.png', sizes: '390x844', type: 'image/png', form_factor: 'narrow', label: 'Bread Club home: offers, fresh batches and the menu' },
       { src: '/screenshots/home-wide.png', sizes: '1280x800', type: 'image/png', form_factor: 'wide', label: "Pidol's Bakeshop website" },
     ],
   };

@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from '@/lib/router';
 import { ClubShell } from '../../components/Shells';
 import { useToast } from '../../components/Toasts';
-import { Button, EmptyState, Icon, QuantityStepper, RadioGroup, SegmentedControl, Select, Skeleton, Switch } from '../../ds';
+import { Button, EmptyState, Icon, QuantityStepper, RadioGroup, SegmentedControl, Select, Skeleton, Switch, TextField } from '../../ds';
 import { useApi } from '../../hooks/useApi';
 import { useTitle } from '../../hooks/useTitle';
 import { dayLabel, peso } from '../../lib/format';
@@ -15,7 +15,6 @@ import '../../styles/pages/clubcheckout.css';
 const SLOTS = ['5:30 AM', '6:00 AM', '6:30 AM', '7:00 AM', '7:30 AM', '8:00 AM'];
 const FULL = new Set(['5:30 AM']);
 const MODE_OPTIONS = [{ value: 'pickup', label: 'Pick up', icon: 'store' }, { value: 'delivery', label: 'Delivery', icon: 'truck' }];
-const BRANCHES = [{ value: 'STB-01', label: 'Pidol’s Sto. Tomas, Batangas' }, { value: 'ANG-23', label: 'Pidol’s Angeles, Pampanga' }, { value: 'DVO-20', label: 'Pidol’s Davao' }];
 const METHODS: { id: PaymentMethod; mark: React.ReactNode; markStyle: React.CSSProperties; name: string; sub: string }[] = [
   { id: 'gcash', mark: 'G', markStyle: { background: 'var(--oven)', color: 'var(--butter)' }, name: 'GCash', sub: 'Linked to 0917 ••• 4567' },
   { id: 'maya', mark: 'M', markStyle: { background: 'var(--oven)', color: 'var(--butter)' }, name: 'Maya', sub: 'Pay in the Maya app' },
@@ -37,6 +36,9 @@ export default function ClubCheckout() {
   const [paying, setPaying] = useState(false);
   const [placed, setPlaced] = useState(false);
   const [selected, setSelected] = useState<Product | null>(null);
+  const { data: allBranches } = useApi(() => api.catalog.branches(), []);
+  const [addr, setAddr] = useState<string | null>(null);
+  const [addrErr, setAddrErr] = useState<string | undefined>();
 
   const { cart, lines, products, subtotal, count } = bag;
   const usable = (vouchers || []).filter((v) => v.status === 'claimed');
@@ -75,11 +77,17 @@ export default function ClubCheckout() {
   const mult = loyalty && (loyalty.tier === 'Ka-Pidol' || (loyalty.tier === 'Suki' && weekend)) ? 2 : 1;
   const earn = Math.floor(total / 10) * mult;
   const blocked = vd.reason ? `Your voucher can’t be used yet. ${vd.reason} Or choose “No voucher”.` : '';
-  const label: Record<PaymentMethod, string> = { gcash: `Pay ${peso(total)} with GCash`, maya: `Pay ${peso(total)} with Maya`, card: `Pay ${peso(total)} by card`, cash: `Reserve, pay ${peso(total)} at pickup` };
+  const label: Record<PaymentMethod, string> = { gcash: `Pay ${peso(total)} with GCash`, maya: `Pay ${peso(total)} with Maya`, card: `Pay ${peso(total)} by card`, cash: pick ? `Reserve, pay ${peso(total)} at pickup` : `Pay ${peso(total)} in cash on delivery` };
+  // Every open branch, A to Z, so members outside the first three can order too (audit finding 5).
+  const BRANCHES = (allBranches || []).filter((b) => b.status === 'open' || b.id === c.branchId)
+    .sort((a, b) => a.name.localeCompare(b.name)).map((b) => ({ value: b.id, label: `Pidol’s ${b.name}` }));
   const branchName = BRANCHES.find((b) => b.value === c.branchId)?.label || 'Pidol’s';
+  const address = addr ?? c.address ?? '';
 
   const place = async () => {
     if (blocked) return;
+    if (!pick && !address.trim()) { setAddrErr('Add the address where we should deliver.'); document.getElementById('ck-addr')?.focus(); return; }
+    if (!pick && address !== (c.address ?? '')) bag.update({ address });
     setBusy(true);
     try {
       await flushBag();
@@ -102,7 +110,16 @@ export default function ClubCheckout() {
       <section className="card" aria-labelledby="when-h">
         <h2 id="when-h" className="serif ck-h">How you get it</h2>
         <SegmentedControl tone="brand" size="touch" label="Pick up or delivery" value={c.mode} onChange={(v: Cart['mode']) => update({ mode: v })} options={MODE_OPTIONS} />
-        <Select size="touch" label={pick ? 'Pick up at' : 'Deliver from'} value={c.branchId} onChange={(v: string) => update({ branchId: v })} options={BRANCHES} />
+        <Select size="touch" label={pick ? 'Pick up at' : 'Deliver from'} value={c.branchId} onChange={(v: string) => update({ branchId: v })} options={BRANCHES.length ? BRANCHES : [{ value: c.branchId, label: branchName }]} />
+        {!pick && (
+          <>
+            <TextField id="ck-addr" label="Delivery address" autoComplete="street-address" placeholder="House no., street, barangay, city" value={address}
+              onChange={(e: React.ChangeEvent<HTMLInputElement>) => { setAddr(e.target.value); setAddrErr(undefined); }}
+              onBlur={() => { if (address !== (c.address ?? '')) bag.update({ address }); }}
+              hint="We deliver from the branch you picked above." error={addrErr} />
+            <p className="ck-note">The delivery fee isn’t included in this total. The branch texts you the fee and checks that your address is in range before your order leaves.</p>
+          </>
+        )}
         <div className="ck-slots">
           <h3 id="slot-h" className="ck-h3">{pick ? 'Pickup' : 'Delivery'} time: tomorrow, {dayLabel(tomorrow)}</h3>
           <div role="group" aria-labelledby="slot-h" aria-describedby="slot-note" className="ck-slotgrid">
@@ -184,7 +201,7 @@ export default function ClubCheckout() {
         <div role="group" aria-labelledby="pay-h" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
           {METHODS.map((x) => (
             <button key={x.id} type="button" className="pay" aria-pressed={method === x.id} onClick={() => setMethod(x.id)}>
-              <span className="mark" style={x.markStyle} aria-hidden="true">{x.mark}</span><span className="t"><b>{x.name}</b><span>{x.sub}</span></span><span className="dot" aria-hidden="true" />
+              <span className="mark" style={x.markStyle} aria-hidden="true">{x.mark}</span><span className="t"><b>{x.id === 'cash' && !pick ? 'Cash on delivery' : x.name}</b><span>{x.id === 'cash' && !pick ? 'Pay the rider when your bread arrives' : x.sub}</span></span><span className="dot" aria-hidden="true" />
             </button>
           ))}
         </div>

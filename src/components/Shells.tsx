@@ -7,11 +7,13 @@ import { useApi } from '../hooks/useApi';
 import { api, ROLE_LABEL } from '../services';
 import { useBranchId } from '../views/partner/common';
 import { PoweredByVelxsyra } from './Velxsyra';
+import { SkipLink } from './SkipLink';
 
 const LOGO = '/img/logo/mascot-icon-128.webp';
 
 function useNetSync() {
-  const [online, setOnline] = useState(navigator.onLine);
+  const [online, setOnline] = useState(true);
+  useEffect(() => { setOnline(navigator.onLine); }, []);
   useEffect(() => {
     const a = () => setOnline(true), b = () => setOnline(false);
     addEventListener('online', a); addEventListener('offline', b);
@@ -42,9 +44,10 @@ export function ClubShell({ page, active, title, subtitle, children }: { page: s
     { id: 'rewards', label: 'Rewards', icon: 'hand-coins', badge: ready || undefined },
     { id: 'plan', label: 'Plan', icon: 'package' },
     { id: 'me', label: 'Me', icon: 'user' },
-  ];
+  ].map((n) => ({ ...n, href: CLUB_ROUTES[n.id] }));
   return (
     <div className={`app-frame pg-${page}`}>
+      <SkipLink target="ph-main" />
       <div className="app">
         <AppShell tone="brand" variant="mobile" logoSrc={LOGO} title={title} subtitle={subtitle} nav={items} active={active}
           onNavigate={(id: string) => nav(CLUB_ROUTES[id])}>
@@ -59,8 +62,17 @@ export function ClubShell({ page, active, title, subtitle, children }: { page: s
 /* ---------------- Franchisee + branch team ---------------- */
 const PARTNER_ROUTES: Record<string, string> = { today: '/partner', bake: '/partner/production', club: '/partner/orders', stock: '/partner/stock', more: '/partner/more' };
 
-export function PartnerShell({ page, active, title, subtitle, variant = 'mobile', children }: { page: string; active: string; title: string; subtitle?: string; variant?: 'mobile' | 'tablet'; children: ReactNode }) {
+export function PartnerShell({ page, active, title, subtitle, variant: wanted = 'mobile', children }: { page: string; active: string; title: string; subtitle?: string; variant?: 'mobile' | 'tablet'; children: ReactNode }) {
   const nav = useNavigate();
+  // The tablet layout needs room; on phones it scrolled sideways and lost the bottom tabs (audit finding 8).
+  const [wide, setWide] = useState(false);
+  useEffect(() => {
+    if (wanted !== 'tablet') return;
+    const mq = window.matchMedia('(min-width: 900px)');
+    const on = () => setWide(mq.matches); on();
+    mq.addEventListener('change', on); return () => mq.removeEventListener('change', on);
+  }, [wanted]);
+  const variant = wanted === 'tablet' && wide ? 'tablet' : 'mobile';
   const { session } = useAuth();
   const branchId = useBranchId();
   const { data: orders } = useApi(() => api.partner.clubOrders(branchId), [branchId]);
@@ -74,10 +86,11 @@ export function PartnerShell({ page, active, title, subtitle, variant = 'mobile'
     { id: 'club', label: 'Club orders', icon: 'receipt', badge: toPack || undefined },
     { id: 'stock', label: 'Stock', icon: 'package' },
     { id: 'more', label: 'More', icon: 'menu', badge: moreBadge || undefined },
-  ];
+  ].map((n) => ({ ...n, href: PARTNER_ROUTES[n.id] }));
   const user = session ? { name: session.user.name, role: session.user.title } : undefined;
   return (
     <div className={`app-frame app-frame--${variant} pg-${page}`}>
+      <SkipLink target="ph-main" />
       <div className={variant === 'tablet' ? 'tab ph-motion' : 'app'}>
         <AppShell tone="brand" variant={variant} logoSrc={LOGO} title={title} subtitle={subtitle} nav={items} active={active}
           user={user} sync={sync} onNavigate={(id: string) => nav(PARTNER_ROUTES[id])}>
@@ -112,7 +125,7 @@ export function HqShell({ page, active, heading, children }: { page: string; act
     { label: 'Franchise', items: [{ id: 'pipeline', label: 'Pipeline', icon: 'users', badge: waiting || undefined }, { id: 'onboarding', label: 'Openings', icon: 'list-checks' }, { id: 'royalties', label: 'Royalties and fees', icon: 'hand-coins' }, { id: 'training', label: 'Training', icon: 'chef-hat' }] },
     { label: 'Communication', items: [{ id: 'comms', label: 'Announcements', icon: 'bell' }, { id: 'marketing', label: 'Marketing', icon: 'bookmark' }] },
     { label: 'Admin', items: [{ id: 'audit', label: 'Audit log', icon: 'history' }, { id: 'team', label: 'Team & access', icon: 'shield-check', locked: !can('hq:admin') }] },
-  ];
+  ].map((g) => ({ ...g, items: g.items.map((n) => ({ ...n, href: HQ_ROUTES[n.id] })) }));
   const role = session?.user.role;
   return (
     <div className={`pg-${page} hq-frame`}>

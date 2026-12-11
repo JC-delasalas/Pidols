@@ -88,3 +88,5 @@
 .pg-franchise .sup{grid-template-columns:1fr 1fr}.pg-franchise .steps{grid-template-columns:1fr 1fr}
 .pg-franchise .cmpbox{overflow-x:auto}.pg-franchise .cmp{min-width:680px}
 }
+.apply-privacy{margin:-4px 0 0;font-size:15px}
+.apply-privacy a{color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px}

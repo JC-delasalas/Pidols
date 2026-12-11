@@ -20,3 +20,7 @@
 .pg-partnerproduction .tab .ph-shell__tmain>*{animation:ph-fade-up 620ms cubic-bezier(.2,.7,.1,1) both}
 .pg-partnerproduction .tab .ph-shell__tmain>:nth-child(2){animation-delay:80ms}.pg-partnerproduction .tab .ph-shell__tmain>:nth-child(3){animation-delay:160ms}.pg-partnerproduction .tab .ph-shell__tmain>:nth-child(n+4){animation-delay:240ms}
 @media (prefers-reduced-motion:reduce){.pg-partnerproduction .tab .ph-shell__tmain>*{animation:none}}
+/* Audit finding 8: on phones the schedule scrolls inside its card instead of squashing the hour labels. */
+.pg-partnerproduction .board-scroll{overflow-x:auto;max-width:100%;border-radius:12px}
+.pg-partnerproduction .board-scroll:focus-visible{outline:3px solid #f8b02c;outline-offset:3px}
+.pg-partnerproduction .board-min{min-width:720px}

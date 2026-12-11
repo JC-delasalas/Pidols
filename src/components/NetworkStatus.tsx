@@ -3,7 +3,8 @@ import { useEffect, useState } from 'react';
 
 /** Tells people when they're offline, and that the app keeps working from its offline copy. */
 export function NetworkStatus() {
-  const [online, setOnline] = useState(navigator.onLine);
+  const [online, setOnline] = useState(true);
+  useEffect(() => { setOnline(navigator.onLine); }, []);
   const [back, setBack] = useState(false);
   useEffect(() => {
     const on = () => { setOnline(true); setBack(true); setTimeout(() => setBack(false), 4000); };

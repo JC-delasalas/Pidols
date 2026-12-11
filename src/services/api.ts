@@ -13,7 +13,8 @@ import type {
 export interface AuthApi {
   /** Demo accounts shown on the sign-in page (mock only; the real API may return an empty list). */
   listDemoAccounts(): Promise<User[]>;
-  signInWithPassword(email: string, password: string): Promise<Session>;
+  /** `as` is the role tab the person picked; `remember: false` keeps the session for this tab only. */
+  signInWithPassword(email: string, password: string, opts?: { as?: 'franchisee' | 'branch' | 'hq'; remember?: boolean }): Promise<Session>;
   requestOtp(phone: string): Promise<{ sentTo: string; demoCode?: string }>;
   verifyOtp(phone: string, code: string): Promise<Session>;
   signInAsDemo(userId: string): Promise<Session>;

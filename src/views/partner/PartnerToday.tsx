@@ -122,7 +122,7 @@ export default function PartnerToday() {
             </div>
             <p style={{ margin: 0, fontSize: 14, lineHeight: '1.45' }}>In the oven at {time(next.bakeStart)}, ready {time(next.bakeEnd)}. Batch {next.id}.</p>
             {operate ? (
-              <Button size="lg" icon="flame" fullWidth onClick={async () => { await api.partner.updateBatch(next.id, { status: 'baking' }); toast({ tone: 'success', title: `${next.product} is in the oven`, description: `Out at ${time(next.bakeEnd)}.` }); }}>Start baking</Button>
+              <Button size="lg" icon="flame" fullWidth onClick={async () => { try { await api.partner.updateBatch(next.id, { status: 'baking' }); toast({ tone: 'success', title: `${next.product} is in the oven`, description: `Out at ${time(next.bakeEnd)}.` }); } catch (e) { toast({ tone: 'danger', title: 'Could not start this batch', description: e instanceof Error ? e.message : 'Please try again.' }); } }}>Start baking</Button>
             ) : <p className="locked-note">Only the branch team can start a batch.</p>}
           </>
         )}
@@ -135,10 +135,10 @@ export default function PartnerToday() {
         )) : <Skeleton lines={3} />}
         <a href="/partner/stock" style={{ alignSelf: 'center', fontSize: 14, fontWeight: 700, color: 'var(--red-ink)' }}>Shelf and wastage</a>
       </section>}
-      {finance && today && !preOpening && (
+      {finance && today?.royalty && !preOpening && (
         <section className="card" aria-labelledby="roy-h">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}><h2 id="roy-h" className="serif" style={{ margin: 0, fontSize: 20, fontWeight: 800 }}>{today.royalty.month} royalty</h2><StatusPill status={today.royalty.status} size="sm" /></div>
-          <p style={{ margin: 0, fontSize: 14, color: 'var(--crust)' }}>Statement ready. Due {dayLong(today.royalty.due)}, <b className="num">{pesoWhole(today.royalty.amount)}</b> (5% of net sales, sample figure).</p>
+          <p style={{ margin: 0, fontSize: 14, color: 'var(--crust)' }}>{today.royalty.status === 'paid' ? <>Paid, <b className="num">{pesoWhole(today.royalty.amount)}</b>. Thank you.</> : <>Statement ready. Due {dayLong(today.royalty.due)}, <b className="num">{pesoWhole(today.royalty.amount)}</b> (royalty, marketing fund and tech fee; sample figures).</>}</p>
           <a href="/partner/finance" style={{ alignSelf: 'flex-start', fontSize: 14, fontWeight: 700, color: 'var(--red-ink)' }}>See statement and pay</a>
         </section>
       )}

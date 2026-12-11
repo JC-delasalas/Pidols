@@ -40,7 +40,7 @@ export default function ClubPlans() {
       </div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
         <h1 className="disp" style={{ fontSize: 40 }}>Warm bread, on your schedule.</h1>
-        <p style={{ margin: 0, fontSize: 15, lineHeight: '1.5', color: 'var(--crust)' }}>Each Premium Bread Box holds [N] pieces picked by your branch's head baker. Skip or pause any week.</p>
+        <p style={{ margin: 0, fontSize: 15, lineHeight: '1.5', color: 'var(--crust)' }}>Each Premium Bread Box is a mix of the day's breads picked by your branch's head baker. Skip or pause any week.</p>
       </div>
       {m && m.status !== 'active' && <p className="note-box" role="status">Your plan is {m.status}. {m.status === 'paused' ? 'Resume it any time below.' : 'Pick a plan to start again.'}</p>}
       <SegmentedControl tone="brand" size="touch" label="Billing" value={bill} onChange={(v: Membership['billing']) => setBill(v)} options={BILL_OPTIONS} />
