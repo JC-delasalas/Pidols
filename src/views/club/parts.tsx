@@ -30,6 +30,12 @@ function setCart(cart: Cart, saveNow = false) {
 /** Write any pending bag change now (call before leaving for checkout). */
 export const flushBag = () => { clearTimeout(timer); return state.cart ? api.club.saveCart(state.cart) : Promise.resolve(undefined); };
 /** Reload the bag from the API (after reorder, redeem or checkout). */
+if (typeof window !== 'undefined') {
+  // A change made right before a reload or tab switch is saved now, not lost with the 300 ms timer.
+  const flushNow = () => { if (timer !== undefined && state.cart) { clearTimeout(timer); timer = undefined; api.club.saveCart(state.cart); } };
+  addEventListener('pagehide', flushNow);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushNow(); });
+}
 export const reloadBag = () => { state = { ...state, cart: undefined }; emit(); return load(); };
 
 export function useBag() {
@@ -107,7 +113,7 @@ export function ProductRow({ product, onOpen }: { product: Product; onOpen: (p: 
           <QuantityStepper label={product.name} labelHidden value={inBag} min={0} max={20} unit=""
             onChange={(v: number) => { bag.set(key, v); if (v === 0) refocus(rowRef.current, '.clx-pill-add'); }} />
         ) : (
-          <button type="button" className="clx-pill-add" aria-label={simple ? `Add ${product.name} to bag` : `Choose ${product.name}`}
+          <button type="button" className="clx-pill-add" aria-label={simple ? `Add ${product.name} to bag` : inBag ? `${inBag} in bag, choose more ${product.name}` : `Choose ${product.name}`}
             onClick={() => { if (!simple) return onOpen(product); bag.add(key); toast({ tone: 'success', title: `${product.name} added`, description: 'It’s in your bag.', action: { label: 'View bag', onClick: openBag } }); refocus(rowRef.current, '.ph-stepper button:last-of-type'); }}>
             {simple ? 'Add' : inBag ? `${inBag} in bag` : 'Choose'}
           </button>
@@ -236,13 +242,19 @@ export function BagDrawer() {
       ) : (
         <ul className="clx-baglines">
           {bag.lines.map((l) => (
-            <li key={l.key} className="clx-bagline">
+            <li key={l.key} className="clx-bagline" data-line={l.key}>
               <Photo base={l.product.image} className="clx-bagline__img" sizes="56px" />
               <div className="clx-bagline__main">
                 <p className="clx-bagline__name">{l.name}</p>
                 <p className="clx-bagline__price num">{peso(l.unitPrice)} each</p>
                 <div className="clx-bagline__act">
-                  <QuantityStepper label={l.name} labelHidden value={l.qty} min={0} max={20} unit="" onChange={(v: number) => bag.set(l.key, v)} />
+                  <QuantityStepper label={l.name} labelHidden value={l.qty} min={0} max={20} unit="" onChange={(v: number) => {
+                    if (v > 0) return bag.set(l.key, v);
+                    const li = document.querySelector(`[data-line="${l.key}"]`);
+                    const next = (li?.nextElementSibling || li?.previousElementSibling)?.querySelector<HTMLElement>('.clx-bagline__rm');
+                    bag.set(l.key, 0); toast({ tone: 'info', title: `${l.name} removed` });
+                    requestAnimationFrame(() => (next ?? document.querySelector<HTMLElement>('.ph-drawer'))?.focus());
+                  }} />
                   <button type="button" className="clx-bagline__rm" aria-label={`Remove ${l.name}`} onClick={(e) => {
                     // Keep focus in the bag: move it to the next line's remove button, or to the panel when it was the last.
                     const li = (e.currentTarget as HTMLElement).closest('li');

@@ -120,3 +120,33 @@
   .app-frame.pg-clubmenu .cm-chips { padding-left: var(--gutter); padding-right: var(--gutter); }
   .app-frame.pg-clubplans .ph-shell__mmain > div[style*="margin: 0px -20px"] { margin-left: calc(-1 * var(--gutter)) !important; margin-right: calc(-1 * var(--gutter)) !important; }
 }
+
+/* ---------- Toasts: the app asks for bottom-center, which the design system didn't define,
+   so toasts landed below the page. Above the tab and bag bars on phones; bottom-right is unchanged. ---------- */
+.ph-toaster--bottom-center { left: 50%; transform: translateX(-50%); bottom: calc(16px + env(safe-area-inset-bottom)); }
+@media (max-width: 899px) { body:has(.app-frame .ph-shell__tabbar) .ph-toaster--bottom-center { bottom: calc(136px + env(safe-area-inset-bottom)); } }
+
+/* ---------- 44 px targets the tester found ---------- */
+.ph-drawer .ph-stepper button, .ph-drawer .ph-stepper .ph-btn { min-width: 44px; min-height: 44px; }
+.ph-drawer .ph-stepper { height: 44px; }
+.ph-drawer__head .ph-btn--icon { width: 44px; height: 44px; }
+@media (max-width: 899px) { .app-frame .clx-bagbtn { width: 44px; height: 44px; } }
+.app-frame .clx-add { width: 44px; height: 44px; }
+@media (pointer: coarse) {
+  .hq-frame .ph-btn, .hq-frame .ph-input, .hq-frame th button, .hq-frame .ph-th__sort { min-height: 44px; }
+  .pg-main .tlink, .pg-main a.pin, .pg-franchise a.pin, .demo__reset { display: inline-flex; align-items: center; min-height: 44px; }
+}
+:root .pg-franchise .navcta, :root .pg-franchise a[href="/signin"] { min-height: 44px; }
+
+/* ---------- 320 px: the Menu promo button stays on one line; the FAQ sign fits ---------- */
+.app-frame.pg-clubmenu .cm-promo__cta { white-space: nowrap; }
+@media (max-width: 359px) {
+  .app-frame.pg-clubmenu .cm-promo__img { width: 32%; }
+  .app-frame.pg-clubmenu .cm-promo__cta { font-size: 13px; padding: 0 12px; }
+  :root .pg-franchise .faq { gap: 12px; }
+}
+/* Franchise FAQ: the column may shrink below its longest question, so 320 px phones don't scroll sideways. */
+@media (max-width: 900px) { :root .pg-franchise .two { grid-template-columns: minmax(0, 1fr) !important; } }
+:root .pg-franchise .wrap.two > * { min-width: 0; }
+/* Focused controls scroll clear of the bag and tab bars on phones (WCAG 2.4.11). */
+@media (max-width: 899px) { html:has(.app-frame .ph-shell__tabbar) { scroll-padding-bottom: 150px; } }
