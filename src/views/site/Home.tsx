@@ -150,7 +150,7 @@ export default function Home() {
               </div>
               <ChipGroup label="Show" value={cat} onChange={setCat} options={CHIPS} />
             </div>
-            <ShowMoreChildren className="grid ph-stagger" phone={3} desktop={99} noun="breads" wideQuery="(min-width: 1024px)">
+            <ShowMoreChildren className="grid ph-stagger" phone={4} desktop={99} noun="breads" wideQuery="(min-width: 1024px)">
               {show.breads && (
                 <article className="item feat" style={{gridColumn: '1 / span 7', gridRow: 'span 2'}}>
                   <Puff />

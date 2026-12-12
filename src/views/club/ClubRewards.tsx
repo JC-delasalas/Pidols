@@ -164,7 +164,7 @@ export default function ClubRewards() {
         <h2 id="rw-r" className="serif rw-h2">Rewards you can get</h2>
         <p className="rw-sub">Trade points for bread. It goes to your vouchers, good for 30 days.</p>
         {!rewards || !loy ? <Skeleton lines={5} /> : (
-          <ShowMore items={[...rewards].sort((a, b) => a.points - b.points)} phone={4} desktop={4} noun="rewards">{(vis) => (
+          <ShowMore items={[...rewards].sort((a, b) => a.points - b.points)} phone={4} desktop={8} noun="rewards">{(vis) => (
 <ul className="rw-grid">
             {vis.map((r) => {
               const short = r.points - loy.points;

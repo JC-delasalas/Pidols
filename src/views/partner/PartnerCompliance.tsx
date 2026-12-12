@@ -162,7 +162,7 @@ export default function PartnerCompliance() {
           {!docs ? <Skeleton lines={3} /> : !s.list.length ? (
             <EmptyState compact kind="first-use" icon="file-text" title="Nothing here yet" description="HQ adds the documents this branch needs." />
           ) : (
-            <ShowMore items={s.list} phone={3} desktop={99} noun="documents">{(vis) => (
+            <ShowMore items={s.list} phone={3} desktop={99} minShown={s.list.filter((d) => d.status !== 'valid').length} noun="documents">{(vis) => (
 <ul className="pf-list">{vis.map((d) => <DocRow key={d.id} d={d} operate={operate} onUpload={openUpload} contract={s.contract} />)}</ul>
 )}</ShowMore>
           )}

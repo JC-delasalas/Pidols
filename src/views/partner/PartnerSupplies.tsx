@@ -160,7 +160,7 @@ export default function PartnerSupplies() {
         {!orders ? <Skeleton lines={4} /> : !orders.length ? (
           <EmptyState compact kind="first-use" icon="truck" title="No orders yet" description="Orders you send to the commissary show up here." />
         ) : (
-          <ShowMore items={orders} phone={1} desktop={2} noun="orders">{(vis) => (
+          <ShowMore items={orders} phone={2} desktop={3} noun="orders">{(vis) => (
 <ul className="pf-list">
             {vis.map((o) => (
               <li key={o.id} className="pf-item">

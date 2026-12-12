@@ -72,7 +72,7 @@ export default function PartnerStock() {
           <EmptyState compact kind="done" icon="circle-check" title="All stocked up" description="Every supply is above its reorder point." />
         ) : (
           <>
-            <ShowMore items={restock} phone={3} desktop={6} noun="items">{(vis) => (
+            <ShowMore items={restock} phone={99} desktop={99} noun="items">{(vis) => (
 <ul className="pf-list">
               {vis.map((i) => (
                 <li key={i.id} className="pf-item">

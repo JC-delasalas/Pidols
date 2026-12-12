@@ -4,7 +4,6 @@
 // Expands in place, moves focus to the first newly shown item, and offers "Show fewer".
 import { Children, useEffect, useId, useRef, useState, type ReactNode } from 'react';
 
-const ITEM = 'li, tr, article, [data-sm-item]';
 
 export function useWide(query = '(min-width: 768px)') {
   const [wide, setWide] = useState(false);
@@ -16,11 +15,13 @@ export function useWide(query = '(min-width: 768px)') {
   return wide;
 }
 
-export function ShowMore<T>({ items, phone = 3, desktop = 6, noun = 'items', keepOpen = false, wideQuery, className, children }: {
+export function ShowMore<T>({ items, phone = 3, desktop = 6, minShown = 0, noun = 'items', keepOpen = false, wideQuery, className, children }: {
   items: T[];
   /** How many to show before "Show all" on phones and from 768 px up. */
   phone?: number;
   desktop?: number;
+  /** Never hide fewer than this many (for example every urgent item, sorted first). */
+  minShown?: number;
   /** Plural word for the button: "Show all 7 rewards". */
   noun?: string;
   /** Show everything (for example while a search is active). */
@@ -34,7 +35,7 @@ export function ShowMore<T>({ items, phone = 3, desktop = 6, noun = 'items', kee
   const [open, setOpen] = useState(false);
   const box = useRef<HTMLDivElement>(null);
   const id = 'sm' + useId().replace(/:/g, '');
-  const limit = wide ? desktop : phone;
+  const limit = Math.max(wide ? desktop : phone, minShown);
   const collapsible = !keepOpen && items.length > limit + 1; // never hide a single item behind a button
   const expanded = open || !collapsible;
   const shown = expanded ? items : items.slice(0, limit);
@@ -44,11 +45,13 @@ export function ShowMore<T>({ items, phone = 3, desktop = 6, noun = 'items', kee
     setOpen(opening);
     if (opening) {
       requestAnimationFrame(() => {
-        const all = box.current ? [...box.current.querySelectorAll<HTMLElement>(ITEM)] : [];
+        // The list's own items: direct children of the list element (not nested rows inside an item).
+        const list = box.current?.querySelector('.sm__list > *');
+        const all = list ? ([...list.children] as HTMLElement[]) : [];
         all.slice(limit).forEach((n) => n.classList.add('sm-new'));
         const el = all[limit];
         if (!el) return;
-        const target = el.matches('a,button,input,select,textarea,[tabindex]') ? el : (el.querySelector<HTMLElement>('a,button,input,select,textarea,[tabindex]') ?? el);
+        const target = el.matches('a,button,input,select,textarea,[tabindex]') ? el : (el.querySelector<HTMLElement>('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])') ?? el);
         if (target === el && !el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1');
         target.focus({ preventScroll: false });
       });

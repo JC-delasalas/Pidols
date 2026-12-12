@@ -169,7 +169,7 @@ export default function PartnerNews() {
       <section className="card" aria-labelledby="poll-h">
         <h2 id="poll-h" className="serif pb-h2">Polls</h2>
         {!news ? <Skeleton lines={4} /> : !polls.length ? <p className="pb-sub">No open polls right now.</p> : (
-          <ShowMore items={polls} phone={1} desktop={2} noun="polls">{(vis) => (
+          <ShowMore items={polls} phone={2} desktop={3} noun="polls">{(vis) => (
 <ul className="pb-list">{vis.map((a) => <Poll key={a.id} a={a} />)}</ul>
 )}</ShowMore>
         )}

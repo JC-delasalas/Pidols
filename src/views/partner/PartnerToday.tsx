@@ -93,7 +93,7 @@ export default function PartnerToday() {
       {attention.length > 0 && (
         <section className="card" aria-labelledby="att-h">
           <h2 id="att-h" className="serif" style={{ margin: 0, fontSize: 20, fontWeight: 800 }}>Needs your attention</h2>
-          <ShowMore items={attention} phone={3} desktop={5} noun="alerts">{(vis) => (
+          <ShowMore items={attention} phone={99} desktop={99} noun="alerts">{(vis) => (
 <ul className="list-rows att-list">
             {vis.map((a) => (
               <li key={a.title} className={`att att--${a.tone}`}>
