@@ -14,8 +14,8 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', images: ['/og.jpg'] },
   title: { default: "Pidol's Bakeshop", template: "%s · Pidol's Bakeshop" },
   description: DESC,
-  applicationName: "Pidol's",
-  appleWebApp: { capable: true, title: "Pidol's", statusBarStyle: 'default' },
+  applicationName: "Pidol's Bakeshop",
+  appleWebApp: { capable: true, title: "Pidol's Bakeshop", statusBarStyle: 'default' },
   icons: {
     icon: [{ url: '/icons/favicon-32.png', sizes: '32x32', type: 'image/png' }, { url: '/icons/favicon-48.png', sizes: '48x48', type: 'image/png' }],
     apple: '/icons/apple-touch-icon.png',

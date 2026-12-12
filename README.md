@@ -1,7 +1,7 @@
 # Pidol's Bakeshop
 
 The website, **Premium Bread Club** customer app, **franchise partner app** and **HQ console** for Pidol's Bakeshop,
-as one Next.js 16 + React 19 + TypeScript front-end. It runs today on an in-browser mock API and is ready for a NestJS
+as one app, **Pidol's Bakeshop**, built with Next.js 16 + React 19 + TypeScript front-end. It runs today on an in-browser mock API and is ready for a NestJS
 backend.
 
 **Live:** https://pidols-alpha.vercel.app · **Docs:** [docs/](docs/README.md) · **Security:** [SECURITY.md](SECURITY.md)
@@ -95,8 +95,8 @@ Demo data is saved in your browser (localStorage) and resets each day. Each brow
 
 ## Android app
 
-An Android app (APK, 3.4 MB) opens the site full screen with its own icon: **Download for Android** on the home page,
-footer and sign-in, or https://pidols-alpha.vercel.app/downloads/pidols.apk. It updates with the website. How to rebuild
+An Android app (APK, 3.4 MB) opens the site full screen with its own icon: **Download Pidol's Bakeshop App** on the home page,
+footer and sign-in, or https://pidols-alpha.vercel.app/downloads/pidols-bakeshop.apk. It updates with the website. How to rebuild
 and sign it: [android/README.md](android/README.md).
 
 ## Backend (NestJS)

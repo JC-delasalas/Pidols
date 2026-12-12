@@ -280,7 +280,7 @@ export default function Home() {
                 <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx={12} cy={12} r={9} /><path d="M12 7v10M9.5 9.5h3.75a1.75 1.75 0 0 1 0 3.5h-2.5a1.75 1.75 0 0 0 0 3.5H14.5" /></svg><span><b>Rewards</b>Points on every order.</span></li>
               </ul>
               <div style={{display: 'flex', gap: 14, flexWrap: 'wrap', paddingTop: 8}}>
-                <a className="btn btn-butter" href="/club">Get the Bread Club app</a>
+                <a className="btn btn-butter" href="/club">Open the Pidol's Bakeshop app</a>
                 <a className="btn btn-ghost" href="/club/plans" style={{color: '#fff', boxShadow: 'inset 0 0 0 1.5px rgba(255,255,255,.6)'}}>See bread plans</a>
                 <AndroidDownload tone="dark" />
               </div>

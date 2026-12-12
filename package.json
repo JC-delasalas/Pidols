@@ -1,8 +1,8 @@
 {
-  "name": "pidols-web",
+  "name": "pidols-bakeshop",
   "private": true,
   "version": "1.0.0",
-  "description": "Pidol's Bakeshop website, Premium Bread Club app and franchise partner apps (Next.js front-end with a mock API, ready for a NestJS backend).",
+  "description": "Pidol's Bakeshop: the website and the Pidol's Bakeshop app (Premium Bread Club, partner and HQ) in one Next.js front-end, with a mock API ready for a NestJS backend.",
   "scripts": {
     "dev": "next dev -p 3000",
     "build": "next build",

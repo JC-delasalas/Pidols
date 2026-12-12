@@ -25,6 +25,8 @@ const csp = [
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // The APK was first published as pidols.apk; old links keep working.
+  async redirects() { return [{ source: '/downloads/pidols.apk', destination: '/downloads/pidols-bakeshop.apk', permanent: true }]; },
   async headers() {
     return [
       {

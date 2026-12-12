@@ -175,7 +175,7 @@ function Compose({ allowed }: { allowed: boolean }) {
     setBusy(true);
     try {
       await api.comms.post({ title, body, category, audience, requireAck: ack, pinned, poll: withPoll ? { question, options } : undefined });
-      toast({ tone: 'success', title: 'Announcement posted', description: `${AUD[audience]} see it in the partner app now.` });
+      toast({ tone: 'success', title: 'Announcement posted', description: `${AUD[audience]} see it in Pidol’s Bakeshop now.` });
       setTitle(''); setBody(''); setAck(false); setPinned(false); setWithPoll(false); setQuestion(''); setOptions(['', '']);
     } catch (err) { toast({ tone: 'danger', title: (err as Error).message }); }
     setBusy(false);

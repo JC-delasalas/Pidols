@@ -1,4 +1,4 @@
-# Pidol's Android app
+# Pidol's Bakeshop for Android
 
 The Android app is a **Trusted Web Activity**: a small native shell that opens https://pidols-alpha.vercel.app full
 screen, with the Pidol's icon, splash screen and app shortcuts (Menu, Partner, HQ). Everything inside is the website, so
@@ -6,12 +6,13 @@ the app updates whenever the site does. Only rebuild the APK to change the icon,
 
 | | |
 |---|---|
+| App name | Pidol's Bakeshop |
 | Package | `ph.pidols.app` |
-| Version | 1.0.0 (version code 1) |
-| Download | https://pidols-alpha.vercel.app/downloads/pidols.apk (`public/downloads/pidols.apk`) |
+| Version | 1.0.1 (version code 2) |
+| Download | https://pidols-alpha.vercel.app/downloads/pidols-bakeshop.apk (`public/downloads/pidols-bakeshop.apk`) |
 | Config | [`twa-manifest.json`](twa-manifest.json) (Bubblewrap) |
 | Trust file | `public/.well-known/assetlinks.json` (package + signing certificate SHA-256) |
-| Buttons | "Download for Android" on the home page, footer and sign-in: `src/components/pwa/AndroidDownload.tsx`, switched by `APK` in `src/lib/flags.ts` |
+| Buttons | "Download Pidol's Bakeshop App" on the home page, footer, sign-in and the apps' Me / Account screens: `src/components/pwa/AndroidDownload.tsx`, switched by `APK` in `src/lib/flags.ts` |
 
 ## The signing key
 
@@ -31,10 +32,10 @@ command-line tools with `platforms/android-36` and `build-tools/36.1.0`, and `@b
 4. Align and sign with the SDK build tools:
    ```
    zipalign -p 4 app/build/outputs/apk/release/app-release-unsigned.apk aligned.apk
-   apksigner sign --ks pidols-release.keystore --ks-key-alias pidols --out pidols.apk aligned.apk
-   apksigner verify --print-certs pidols.apk
+   apksigner sign --ks pidols-release.keystore --ks-key-alias pidols --out pidols-bakeshop.apk aligned.apk
+   apksigner verify --print-certs pidols-bakeshop.apk
    ```
-5. Replace `public/downloads/pidols.apk`, update `APK.size` and `APK.version` in `src/lib/flags.ts`, commit and push.
+5. Replace `public/downloads/pidols-bakeshop.apk`, update `APK.size` and `APK.version` in `src/lib/flags.ts`, commit and push.
 
 ## Google Play
 

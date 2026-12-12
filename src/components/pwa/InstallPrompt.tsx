@@ -65,7 +65,7 @@ const PLUS = <svg {...ICON}><rect x="3" y="3" width="18" height="18" rx="4" /><p
 const num = (n: number) => <span className="inst-step__n">{n}</span>;
 
 /** The steps for devices whose browser can't show an install dialog. */
-export function InstallSteps({ mode, open, onClose, appName = "Pidol's" }: { mode: InstallMode; open: boolean; onClose: () => void; appName?: string }) {
+export function InstallSteps({ mode, open, onClose, appName = "Pidol's Bakeshop" }: { mode: InstallMode; open: boolean; onClose: () => void; appName?: string }) {
   if (!open) return null;
   const steps: [ReactNode, ReactNode][] =
     mode === 'ios' ? [
@@ -89,7 +89,7 @@ export function InstallSteps({ mode, open, onClose, appName = "Pidol's" }: { mod
 }
 
 /** A plain "Install the app" button: the browser's dialog where there is one, otherwise the steps. */
-export function InstallButton({ className = 'install-btn', label = 'Install the app' }: { className?: string; label?: string }) {
+export function InstallButton({ className = 'install-btn', label = "Install Pidol's Bakeshop" }: { className?: string; label?: string }) {
   const { mode, canInstall, install } = useInstall();
   const [help, setHelp] = useState(false);
   if (!canInstall) return null;
@@ -115,7 +115,7 @@ export function InstallCard({ title, text }: { title: string; text: string }) {
       <img src="/icons/icon-192.png" alt="" width={48} height={48} className="inst-card__icon" />
       <div className="inst-card__text">
         <h2 id="inst-h" className="inst-card__title">{done ? 'Installed. Salamat!' : title}</h2>
-        <p className="inst-card__sub" role="status">{done ? 'Open Pidol’s from your home screen or app list.' : text}</p>
+        <p className="inst-card__sub" role="status">{done ? 'Open Pidol’s Bakeshop from your home screen or app list.' : text}</p>
       </div>
       {!done && (
         <button type="button" className="inst-card__btn" aria-haspopup={mode === 'prompt' ? undefined : 'dialog'}

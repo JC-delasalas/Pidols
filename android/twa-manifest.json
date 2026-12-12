@@ -2,7 +2,7 @@
   "packageId": "ph.pidols.app",
   "host": "pidols-alpha.vercel.app",
   "name": "Pidol's Bakeshop",
-  "launcherName": "Pidol's",
+  "launcherName": "Pidol's Bakeshop",
   "display": "standalone",
   "themeColor": "#CD080D",
   "themeColorDark": "#24120C",
@@ -20,8 +20,8 @@
     "path": "<path to pidols-release.keystore, kept outside the repo>",
     "alias": "pidols"
   },
-  "appVersionName": "1.0.0",
-  "appVersionCode": 1,
+  "appVersionName": "1.0.1",
+  "appVersionCode": 2,
   "shortcuts": [
     {
       "name": "Menu",
@@ -61,5 +61,6 @@
   "protocolHandlers": [],
   "fileHandlers": [],
   "launchHandlerClientMode": "",
-  "displayOverride": []
+  "displayOverride": [],
+  "appVersion": "1.0.1"
 }

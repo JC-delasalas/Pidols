@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     id: '/',
     name: "Pidol's Bakeshop",
-    short_name: "Pidol's",
+    short_name: "Pidol's Bakeshop",
     description: 'Order fresh bread with the Premium Bread Club, and run Pidol’s branches and HQ.',
     start_url: '/app?source=pwa',
     scope: '/',

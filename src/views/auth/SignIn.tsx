@@ -59,7 +59,7 @@ export default function SignIn() {
             <h1 className="disp" style={{ fontSize: 64 }}>Welcome back,<br />Ka‑Pidol.</h1>
             <p style={{ margin: 0, fontSize: 18, color: 'var(--crust)' }}>Who's signing in?</p>
           </div>
-          <InstallCard title={c ? 'Get the Bread Club app' : 'Get the partner app'}
+          <InstallCard title="Get the Pidol's Bakeshop app"
             text={c ? 'Order in two taps, track your box and keep your points. Free, no app store needed.' : 'Today’s sales, bake plan and Club orders on your phone. Free, no app store needed.'} />
           <AndroidDownload />
           {session && (

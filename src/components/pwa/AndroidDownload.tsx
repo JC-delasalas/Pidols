@@ -1,5 +1,5 @@
 'use client';
-// "Download for Android": the Pidol's APK (a Trusted Web Activity that opens this site full screen).
+// "Download Pidol's Bakeshop App": the Android APK (a Trusted Web Activity that opens this site full screen).
 // Shown on Android phones and on computers (to sideload or send to a phone), never on iPhone/iPad (they can't install
 // APKs) and never inside the installed app itself.
 import { useEffect, useState } from 'react';
@@ -26,9 +26,9 @@ export function AndroidDownload({ tone = 'light', className = '' }: { tone?: 'li
   if (!show) return null;
   return (
     <a className={`apk-dl apk-dl--${tone} ${className}`} href={APK.href} download={APK.fileName}
-      type="application/vnd.android.package-archive" aria-label={`Download the Pidol's app for Android (APK, ${APK.size})`}>
+      type="application/vnd.android.package-archive" aria-label={`Download Pidol's Bakeshop App for Android (APK, ${APK.size})`}>
       {ROBOT}
-      <span className="apk-dl__text"><b>Download for Android</b><small>APK · {APK.size} · version {APK.version}</small></span>
+      <span className="apk-dl__text"><b>Download Pidol&apos;s Bakeshop App</b><small>Android · APK · {APK.size} · version {APK.version}</small></span>
     </a>
   );
 }
