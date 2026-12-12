@@ -61,7 +61,7 @@ the sign-in page restores it. Demo accounts and their passwords are listed in th
 
 - `main` is production: every push deploys to Vercel (https://pidols-alpha.vercel.app).
 - Work on a branch (`feat/…`, `fix/…`, `docs/…`), open a pull request, and let CI pass before merging.
-- Keep both GitHub remotes in step: `Velxsyra/Pidols-Bakeshop` and `JC-delasalas/Pidols` (Vercel deploys from the
+- Keep both GitHub remotes in step: `Velxsyra/Pidols-Bakeshop` and `JC-delasalas/Pidols-Bakeshop` (Vercel deploys from the
   latter). Fast-forward only; never force-push `main`.
 
 ## Checking your change

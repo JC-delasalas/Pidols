@@ -6,7 +6,7 @@
 |---|---|
 | Host | Vercel, project **pidols** in the team *JC Portfolio's projects* |
 | Production URL | https://pidols-alpha.vercel.app |
-| Deploys from | `main` of `github.com/JC-delasalas/Pidols` (Git integration) |
+| Deploys from | `main` of `github.com/JC-delasalas/Pidols-Bakeshop` (Git integration) |
 | Mirror | `github.com/Velxsyra/Pidols-Bakeshop` (`main` kept identical) |
 | Framework preset | Next.js; build `npm run build`; output managed by Vercel; Node 20+ |
 

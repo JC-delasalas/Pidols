@@ -117,7 +117,7 @@ out the mock and every demo account.
 
 ## Deploying
 
-Every push to `main` of `JC-delasalas/Pidols` deploys to Vercel; `Velxsyra/Pidols-Bakeshop` is kept identical.
+Every push to `main` of `JC-delasalas/Pidols-Bakeshop` deploys to Vercel; `Velxsyra/Pidols-Bakeshop` is kept identical.
 See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
 ## Contributing
