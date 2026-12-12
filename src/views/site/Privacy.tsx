@@ -8,11 +8,11 @@ import { Logo } from '@/design-system';
 import '../../styles/pages/privacy.css';
 
 const SECTIONS: { h: string; body: ReactNode }[] = [
-  { h: 'Who we are', body: <p>Pidol’s Bakeshop and its franchised branches (“Pidol’s”, “we”) run this website, the Premium Bread Club app and the partner apps. We act as the personal information controller for the data described here.</p> },
+  { h: 'Who we are', body: <p>Pidol’s Bakeshop and its franchised branches (“Pidol’s”, “we”) run this website and the Pidol’s Bakeshop app (Premium Bread Club for customers, and the partner and HQ tools). We act as the personal information controller for the data described here.</p> },
   { h: 'What we collect', body: <ul>
     <li><b>Bread Club members:</b> your name, mobile number, email if you give it, delivery address, orders, plan, points and vouchers.</li>
     <li><b>Franchise applicants:</b> your name, mobile number, email, preferred package, city and site status.</li>
-    <li><b>Partners and branch teams:</b> your work email, branch, role, training records and the actions you take in the partner apps.</li>
+    <li><b>Partners and branch teams:</b> your work email, branch, role, training records and the actions you take in the Pidol’s Bakeshop app.</li>
     <li><b>Device data:</b> basic technical data your browser sends, and the data this app saves on your device so it works offline.</li>
   </ul> },
   { h: 'Why we use it', body: <ul>

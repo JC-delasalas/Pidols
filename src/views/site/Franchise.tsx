@@ -26,7 +26,7 @@ const faqs = [
   { q: 'Do I need baking experience?', a: 'No. Every package includes training for you and your crew before you open. Your consultant gives you the training schedule when you sign.' },
   { q: 'How long until I can open?', a: 'It depends on your site, fit-out and permits. Your consultant gives you an opening timeline when you sign the agreement.' },
   { q: 'Are there royalties or monthly fees?', a: 'Royalty and marketing-fund rates are set in the Franchise Agreement. Your consultant walks you through them before you sign.' },
-  { q: 'Can OFWs or their families franchise?', a: 'Yes. A family member can run the store while you follow sales and royalties in the Pidol’s partner app.' },
+  { q: 'Can OFWs or their families franchise?', a: 'Yes. A family member can run the store while you follow sales and royalties in the Pidol’s Bakeshop app.' },
   { q: 'How long is the franchise contract?', a: 'The Store package comes with a 5-year contract. Your consultant confirms the Counter and Depot terms with you.' },
 ];
 
@@ -62,7 +62,7 @@ export default function Franchise() {
           </nav>
           <div className="wrap" style={{paddingTop: 110, paddingBottom: 120, display: 'flex', flexDirection: 'column', gap: 28}}>
             <h1 className="disp hl big" style={{fontSize: 132, maxWidth: 760, color: 'var(--flour)', paddingBottom: '.08em'}}><span>Bring</span><span>Pidol's to</span><span>your town.</span></h1>
-            <p className="lede" style={{color: 'var(--flour)'}}>Open a bakeshop with a name every Filipino family knows. Every package comes with equipment, training, and the Pidol's partner app to run your store from day one.</p>
+            <p className="lede" style={{color: 'var(--flour)'}}>Open a bakeshop with a name every Filipino family knows. Every package comes with equipment, training, and the Pidol's Pidol’s Bakeshop app to run your store from day one.</p>
             <div style={{display: 'flex', gap: 14, flexWrap: 'wrap', alignItems: 'center'}}>
               <a className="btn btn-red" href="#apply">Start your application</a>
               <a className="btn btn-ghost" href="#packages">Compare packages</a>
@@ -131,7 +131,7 @@ export default function Franchise() {
               <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 13.9A4 4 0 1 1 8 6.3a4 4 0 0 1 8 0 4 4 0 1 1 2 7.6V20H6z" /><path d="M6 17h12" /></svg><h3 className="serif">Training</h3><p>Baking, operations and crew training before you open, plus refreshers after.</p></div>
               <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9" /><path d="M4 9v11h16V9" /><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0" /><path d="M10 20v-5h4v5" /></svg><h3 className="serif">Store set-up</h3><p>Layout, signage, shelves and equipment, ready to sell on opening day.</p></div>
               <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3z" /><path d="M14 10h4l3 3v3h-7" /><circle cx={7} cy={18} r={2} /><circle cx={17} cy={18} r={2} /></svg><h3 className="serif">Supply</h3><p>Dough, premix and fillings from the commissary or your area depot.</p></div>
-              <div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x={7} y={2} width={10} height={20} rx={2} /><path d="M11 18h2" /></svg><h3 className="serif">Partner app</h3><p>Bake plans, Bread Club pre-orders and royalty statements in one app. <a href="/partner" style={{fontWeight: 700}}>See it</a></p></div>
+              <div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x={7} y={2} width={10} height={20} rx={2} /><path d="M11 18h2" /></svg><h3 className="serif">The Pidol's Bakeshop app</h3><p>Bake plans, Bread Club pre-orders and royalty statements in one app. <a href="/partner" style={{fontWeight: 700}}>See it</a></p></div>
             </div>
           </div>
         </section>

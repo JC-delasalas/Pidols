@@ -91,7 +91,7 @@ const FLAVORS = ['Black', 'Vanilla Latte', 'Cappuccino', 'Hazelnut Latte', 'Viet
 const SIZES = [['₱40', '16 oz'], ['₱55', '22 oz'], ['₱75', '32 oz']];
 
 const FOOTER_COLUMNS = [
-  { title: 'Visit', links: [{ label: 'Find a store', href: '/#stores' }, { label: 'Full menu', href: '/menu' }, { label: 'Bread Club app', href: '/club' }] },
+  { title: 'Visit', links: [{ label: 'Find a store', href: '/#stores' }, { label: 'Full menu', href: '/menu' }, { label: "Pidol's Bakeshop app", href: '/club' }] },
   { title: 'Franchise', links: [{ label: 'Packages', href: '/franchise' }, { label: 'Apply', href: '/franchise#apply' }, { label: 'Partner sign in', href: '/signin' }] },
   { title: "Pidol's", links: [{ label: 'Our story', href: '/#story' }, { label: 'Our brands', href: '/#brands' }, { label: 'Facebook', href: 'https://www.facebook.com/search/top?q=Pidol%27s%20Bakeshop' }] },
 ];

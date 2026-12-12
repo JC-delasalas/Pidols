@@ -34,7 +34,7 @@ export default function SignIn() {
   const [params] = useSearchParams();
   const [kind, setKind] = useState<Kind>(params.get('as') === 'partner' ? 'partner' : 'customer');
   const c = kind === 'customer';
-  useTitle(c ? 'Sign in to the Bread Club' : 'Partner sign in');
+  useTitle(c ? 'Sign in' : 'Partner sign in');
   const { session } = useAuth();
   const nav = useNavigate();
 

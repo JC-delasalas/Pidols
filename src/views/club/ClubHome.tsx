@@ -57,7 +57,7 @@ function Head({ id, title, eyebrow, href, linkText = 'See all', linkHint }: { id
 }
 
 export default function ClubHome() {
-  useTitle('Bread Club home');
+  useTitle('Home');
   const { session } = useAuth();
   const toast = useToast();
   const bag = useBag();
@@ -112,7 +112,7 @@ export default function ClubHome() {
   }
 
   return (
-    <ClubShell page="clubhome2" active="home" title="Premium Bread Club" subtitle={`${branchShort(branchId)} branch`}>
+    <ClubShell page="clubhome2" active="home" title="Pidol's Bakeshop" subtitle={`${branchShort(branchId)} branch`}>
       {/* 1. Greeting */}
       <header className="ch-greet">
         <div className="ch-greet__top">

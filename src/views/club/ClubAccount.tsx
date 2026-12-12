@@ -62,7 +62,7 @@ export default function ClubAccount() {
   };
 
   return (
-    <ClubShell page="clubaccount" active="me" title="Me" subtitle="Premium Bread Club">
+    <ClubShell page="clubaccount" active="me" title="Me" subtitle="Pidol's Bakeshop">
       <section aria-labelledby="me-h" style={{ background: 'var(--oven)', color: 'var(--flour)', borderRadius: 28, padding: 20, display: 'flex', flexDirection: 'column', gap: 16 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
           <span style={{ width: 64, height: 64, flex: 'none', borderRadius: '50%', background: 'var(--butter)', color: 'var(--oven)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'var(--font-display)', fontWeight: 900, fontSize: 26 }} aria-hidden="true">{initials}</span>

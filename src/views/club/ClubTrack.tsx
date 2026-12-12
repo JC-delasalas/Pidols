@@ -100,7 +100,7 @@ export function ClubOrders() {
   useTitle('My orders');
   const { data: orders } = useApi(() => api.club.myOrders(), []);
   return (
-    <ClubShell page="clubtrack" active="me" title="My orders" subtitle="Premium Bread Club">
+    <ClubShell page="clubtrack" active="me" title="My orders" subtitle="Pidol's Bakeshop">
       <h1 className="disp" style={{ fontSize: 38, paddingTop: 6 }}>Your orders</h1>
       {!orders ? <Skeleton lines={6} /> : !orders.length ? (
         <EmptyState kind="first-use" title="No orders yet" description="Reserve a warm batch and it shows up here." action={<Button href="/club/menu">Order bread</Button>} />

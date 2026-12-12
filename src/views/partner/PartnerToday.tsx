@@ -68,7 +68,7 @@ export default function PartnerToday() {
   ].filter(Boolean) as { href: string; icon: string; tone: string; title: string; sub: string }[];
 
   return (
-    <PartnerShell page="partnertoday" active="today" title={town} subtitle={now ? `${shortDay(now)}, morning shift` : 'Morning shift'}>
+    <PartnerShell page="partnertoday" active="today" title="Pidol's Bakeshop" subtitle={`${town} · ${now ? `${shortDay(now)}, morning shift` : 'morning shift'}`}>
       {preOpening ? (
         <section aria-labelledby="open-h" style={{ background: 'var(--oven)', color: 'var(--flour)', borderRadius: 28, padding: 20, display: 'flex', flexDirection: 'column', gap: 12 }}>
           <h1 id="open-h" className="disp" style={{ fontSize: 40, color: 'var(--flour)' }}>{daysToOpen != null ? `${daysToOpen} days to opening` : 'Getting ready to open'}</h1>

@@ -48,7 +48,7 @@ export default function PartnerAccount() {
       </section>
       <section className="card" aria-labelledby="ap-h">
         <h2 id="ap-h" className="serif" style={{ margin: 0, fontSize: 20, fontWeight: 800 }}>This device</h2>
-        <p style={{ margin: 0, fontSize: 14 }}>Install the app on the branch tablet so the team can keep working when the internet drops.</p>
+        <p style={{ margin: 0, fontSize: 14 }}>Install Pidol’s Bakeshop on the branch tablet so the team can keep working when the internet drops.</p>
         <InstallCard text="Today’s sales, bake plan and Club orders on your phone. Free, no app store needed." />
         <Button variant="danger" icon="log-out" onClick={async () => { await signOut(); nav('/signin', { replace: true }); }}>Sign out</Button>
       </section>

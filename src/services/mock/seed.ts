@@ -35,7 +35,7 @@ export interface DB extends FranchiseDB {
   pipelineBase: { inquiry: number; discovery: number; site: number; agreement: number; opening: number };
 }
 
-export const DB_VERSION = 7;
+export const DB_VERSION = 8;
 export const DEMO_PASSWORD = 'pidols-demo';
 export const DEMO_OTP = '123456';
 

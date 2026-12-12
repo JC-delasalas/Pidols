@@ -133,7 +133,7 @@ export function HqShell({ page, active, heading, children }: { page: string; act
   return (
     <div className={`pg-${page} hq-frame`}>
       <div className="hq ph-motion">
-        <AppShell tone="brand" variant="desktop" brand="Pidol's HQ" logoSrc={LOGO} nav={nav} active={active}
+        <AppShell tone="brand" variant="desktop" brand="Pidol's Bakeshop HQ" logoSrc={LOGO} nav={nav} active={active}
           user={session ? { name: session.user.name, role: session.user.title } : undefined} sync={sync}
           onNavigate={(id: string) => navTo(HQ_ROUTES[id])}
           onCommand={() => navTo('/hq/branches')}

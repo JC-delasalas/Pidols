@@ -146,7 +146,7 @@ export default function Home() {
               <div style={{display: 'flex', flexDirection: 'column', gap: 18}}>
                 <p className="sec-eyebrow"><span className="sec-num" aria-hidden="true">01</span><span lang="fil">Bagong luto</span><span className="sec-en">Today’s breads</span></p>
                 <h2 id="breads-h" className="disp big ph-in-view ph-in-view--clip" style={{fontSize: 112}}>At the counter today</h2>
-                <p className="lede" style={{color: 'var(--crust)'}}>Baked at the branch, sold by the bag. Pick up at the counter, or reserve a batch in the Bread Club app.</p>
+                <p className="lede" style={{color: 'var(--crust)'}}>Baked at the branch, sold by the bag. Pick up at the counter, or reserve a batch in the Pidol's Bakeshop app.</p>
               </div>
               <ChipGroup label="Show" value={cat} onChange={setCat} options={CHIPS} />
             </div>
@@ -317,7 +317,7 @@ export default function Home() {
             </div>
             <div>
               <a className="brand-row" href="#breads"><h3 className="serif">Pidol's Bakeshop</h3><p>Pandesal, ensaymada and classic breads, baked at every branch.</p><span className="tlink">You're here</span></a>
-              <a className="brand-row" href="/club"><h3 className="serif">Premium Bread Club</h3><p>The app for bread plans, pre-orders, exclusives and rewards.</p><span className="tlink">Open the app</span></a>
+              <a className="brand-row" href="/club"><h3 className="serif">Premium Bread Club</h3><p>Bread plans, pre-orders, exclusives and rewards, in the Pidol's Bakeshop app.</p><span className="tlink">Open the app</span></a>
               {/* Krispy Papi row removed until Pidol's confirms it belongs to the group (audit finding 2). */}
               <div className="brand-row"><h3 className="serif">Pidol's Banayad Whisky</h3><p>A smooth whisky inspired by the 1995 film Father en Son. For adults 18 and over.</p></div>
             </div>
@@ -348,7 +348,7 @@ export default function Home() {
                 <div style={{display: 'inline-flex', alignSelf: 'flex-start'}}><Logo variant="badge" size="footer" src="/img/logo/mascot-badge-320.webp" href="/" alt="Pidol's Bakeshop home" /></div>
                 <p className="serif" style={{margin: 0, fontSize: 26, lineHeight: '1.25', color: 'var(--flour)', maxWidth: '16em'}}>Mainit pa. Every morning, in every branch.</p>
               </div>
-              <div><h2 className="foot-h">Visit</h2><ul><li><a href="#stores">Find a store</a></li><li><a href="/menu">Full menu</a></li><li><a href="/club">Bread Club app</a></li></ul></div>
+              <div><h2 className="foot-h">Visit</h2><ul><li><a href="#stores">Find a store</a></li><li><a href="/menu">Full menu</a></li><li><a href="/club">Pidol's Bakeshop app</a></li></ul></div>
               <div><h2 className="foot-h">Franchise</h2><ul><li><a href="/franchise">Packages</a></li><li><a href="/franchise">Apply</a></li><li><a href="/signin">Partner sign in</a></li></ul></div>
               <div><h2 className="foot-h">Pidol's</h2><ul><li><a href="#story">Our story</a></li><li><a href="#brands">Our brands</a></li><li><a href="https://www.facebook.com/search/top?q=Pidol%27s%20Bakeshop" target="_blank" rel="noopener noreferrer">Facebook<span className="sr-only"> (opens in a new tab)</span></a></li></ul></div>
             </div>
