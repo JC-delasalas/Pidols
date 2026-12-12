@@ -83,7 +83,7 @@ export function ClubTrack() {
         </div>
       </section>
       <section className="card" aria-labelledby="sum-h">
-        <h2 id="sum-h" className="serif" style={{ margin: 0, fontSize: 20, fontWeight: 800 }}>In your bag</h2>
+        <h2 id="sum-h" className="serif" style={{ margin: 0, fontSize: 20, fontWeight: 800 }}>What you ordered</h2>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8, fontSize: 15 }}>
           {o.lines.map((l) => <div key={l.productId} style={{ display: 'flex', justifyContent: 'space-between', gap: 12 }}><span>{l.name} × {l.qty}</span><span className="num">{peso(l.qty * l.unitPrice)}</span></div>)}
           {o.extras && <div style={{ display: 'flex', justifyContent: 'space-between' }}><span>{o.extras}</span><span className="num">Plan</span></div>}

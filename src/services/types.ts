@@ -79,6 +79,8 @@ export type OrderStatus = 'placed' | 'confirmed' | 'baking' | 'ready' | 'picked_
 
 export interface OrderLine {
   productId: string;
+  /** Bag key, `${productId}:${variantId}` when a flavour or size was chosen, so "Order again" keeps it. */
+  key?: string;
   name: string;
   qty: number;
   unitPrice: number;

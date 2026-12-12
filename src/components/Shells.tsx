@@ -8,6 +8,7 @@ import { api, ROLE_LABEL } from '../services';
 import { useBranchId } from '../views/partner/common';
 import { PoweredByVelxsyra } from './Velxsyra';
 import { SkipLink } from './SkipLink';
+import { BagButton } from '../views/club/parts';
 
 const LOGO = '/img/logo/mascot-icon-128.webp';
 
@@ -33,7 +34,7 @@ function AppFooter() {
 /* ---------------- Customer: Premium Bread Club ---------------- */
 const CLUB_ROUTES: Record<string, string> = { home: '/club', menu: '/club/menu', rewards: '/club/rewards', plan: '/club/plans', me: '/club/account' };
 
-export function ClubShell({ page, active, title, subtitle, children }: { page: string; active: keyof typeof CLUB_ROUTES; title: string; subtitle?: string; children: ReactNode }) {
+export function ClubShell({ page, active, title, subtitle, children }: { page: string; active?: keyof typeof CLUB_ROUTES; title: string; subtitle?: string; children: ReactNode }) {
   const nav = useNavigate();
   const { data: vouchers } = useApi(() => api.club.vouchers(), []);
   const ready = (vouchers || []).filter((v) => v.status === 'claimed').length;
@@ -50,7 +51,7 @@ export function ClubShell({ page, active, title, subtitle, children }: { page: s
       <SkipLink target="ph-main" />
       <div className="app">
         <AppShell tone="brand" variant="mobile" logoSrc={LOGO} title={title} subtitle={subtitle} nav={items} active={active}
-          onNavigate={(id: string) => nav(CLUB_ROUTES[id])}>
+          header={page === 'clubbag' ? undefined : <BagButton />} onNavigate={(id: string) => nav(CLUB_ROUTES[id])}>
           {children}
           <AppFooter />
         </AppShell>

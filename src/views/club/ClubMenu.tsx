@@ -142,7 +142,7 @@ export default function ClubMenu() {
               <h2 id="exclusive-h" className="serif cm-promo__title" data-jump tabIndex={-1}>{exclusive.name}</h2>
               <p className="cm-promo__body">Only in the Bread Club this December.</p>
               <button type="button" className="cm-promo__cta" onClick={() => setSelected(exclusive)}>
-                Pre-order · <span className="num">{peso(exclusive.price)}</span><span className="sr-only"> for {exclusive.name}</span>
+                Add to bag · <span className="num">{peso(exclusive.price)}</span><span className="sr-only"> for {exclusive.name}</span>
               </button>
             </div>
           </div>
@@ -167,6 +167,6 @@ export default function ClubMenu() {
     </div>
 
     <ProductSheet product={selected} onClose={() => setSelected(null)} />
-    <BagBar label="Checkout" />
+    <BagBar />
   </>);
 }

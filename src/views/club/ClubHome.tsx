@@ -10,7 +10,7 @@ import { useApi } from '@/hooks/useApi';
 import { useTitle } from '@/hooks/useTitle';
 import { dayLabel, peso, relDay, time } from '@/lib/format';
 import { api, SECTIONS, TIERS, type Cart, type FreshBatch, type Loyalty, type Order, type Product, type Promo, type RewardItem, type Voucher } from '@/services';
-import { BagBar, Photo, ProductSheet, ProductTile, flushBag, reloadBag, useBag } from './parts';
+import { Photo, ProductSheet, ProductTile, flushBag, reloadBag, useBag } from './parts';
 import { STATUS_PILL } from './status';
 import '@/styles/pages/clubhome2.css';
 
@@ -245,7 +245,6 @@ export default function ClubHome() {
 
       <ProductSheet product={selected} onClose={() => setSelected(null)} />
       {changing && bag.cart && <WhereModal cart={bag.cart} onChange={bag.update} onClose={() => setChanging(false)} />}
-      <BagBar />
     </ClubShell>
   );
 }

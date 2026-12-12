@@ -244,7 +244,7 @@ const rawMockApi: Api = {
       if (!bag.length) throw new ApiError(400, 'Add at least one item to your bag first.');
       if (cart.mode === 'delivery' && !(cart.address || '').trim()) throw new ApiError(400, 'Add your delivery address first.');
       if (db.branches.find((b) => b.id === cart.branchId)?.status !== 'open') throw new ApiError(400, 'That branch isn’t taking orders yet. Please pick another branch.');
-      const lines = bag.map((l) => ({ productId: l.product.id, name: l.name, qty: l.qty, unitPrice: l.unitPrice }));
+      const lines = bag.map((l) => ({ productId: l.product.id, key: l.key, name: l.name, qty: l.qty, unitPrice: l.unitPrice }));
       const subtotal = bag.reduce((a, l) => a + l.total, 0);
       const vouchers = db.userVouchers[u.id] || (db.userVouchers[u.id] = []);
       const voucher = cart.voucherId ? vouchers.find((v) => v.id === cart.voucherId) : undefined;
@@ -343,7 +343,14 @@ const rawMockApi: Api = {
       if (!o) throw new ApiError(404, 'Order not found.');
       const cart = db.carts[u.id] || { mode: o.mode, branchId: o.branchId, slotTime: o.slotTime, qty: {} };
       const qty = { ...cart.qty };
-      for (const l of o.lines) if (db.products.some((p) => p.id === l.productId)) qty[l.productId] = (qty[l.productId] || 0) + l.qty;
+      for (const l of o.lines) {
+        const p = db.products.find((x) => x.id === l.productId);
+        if (!p) continue;
+        // Older orders have no key: find the flavour or size from the line's name.
+        const v = !l.key && p.variants?.find((x) => l.name.endsWith(x.label));
+        const k = l.key || (v ? `${p.id}:${v.id}` : p.id);
+        qty[k] = (qty[k] || 0) + l.qty;
+      }
       db.carts[u.id] = { ...cart, qty }; commit(); return db.carts[u.id];
     }),
     myOrders: () => wrap(() => {

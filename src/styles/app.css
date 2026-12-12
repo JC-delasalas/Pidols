@@ -349,12 +349,12 @@ html:has(.app-frame) { scroll-padding-top: 88px; scroll-padding-bottom: 200px; }
 .poll-row__text > span:last-child { flex: none; color: var(--ink-muted, #5a4038); }
 .poll-mine { color: var(--success-fg); font-weight: 800; }
 /* ------------------------------------------------------------------------------------------
-   Bread Club and Partner apps on tablets and desktops (900 px and up).
+   Bread Club and Partner apps on tablets and desktops (768 px and up).
    On phones the apps keep their phone layout. From 900 px the app uses the whole screen:
    the bottom tab bar becomes a left navigation rail, the top bar spans the content, and the
    content sits in a centred 12-column grid (max 1120 px) so cards can sit side by side.
    ------------------------------------------------------------------------------------------ */
-@media (min-width: 900px) {
+@media (min-width: 768px) {
   .app-frame { background: var(--bg, #fbf5ee); }
   .app-frame > .app { max-width: none; }
   .app-frame .ph-shell--mobile {
@@ -388,7 +388,7 @@ html:has(.app-frame) { scroll-padding-top: 88px; scroll-padding-bottom: 200px; }
   .app-frame .clx-bagbar { bottom: 24px; max-width: 560px; justify-self: end; width: 100%; }
   html:has(.app-frame) { scroll-padding-bottom: 120px; }
 }
-@media (min-width: 900px) {
+@media (min-width: 768px) {
   /* Production (tablet variant) also uses the full width, content centred. */
   .app-frame > .tab { max-width: none; }
   .app-frame .ph-shell--tablet > .ph-shell__tmain { width: 100%; max-width: 1320px; margin: 0 auto; }
@@ -408,3 +408,127 @@ html:has(.app-frame) { scroll-padding-top: 88px; scroll-padding-bottom: 200px; }
     position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
   }
 }
+
+/* ==========================================================================================
+   Compact density for the Bread Club, Partner and HQ apps (atomic design, 2026-12-12)
+   Tokens -> atoms -> molecules -> organisms -> templates. Phones get a 16 px grid and a
+   smaller type scale; tap targets stay at least 44 px (hit areas grow around smaller visuals).
+   ========================================================================================== */
+
+/* ---- Tokens ---- */
+.app-frame, .hq-frame {
+  --fs-title: 24px; --fs-h2: 18px; --fs-h3: 16px; --fs-body: 15px; --fs-small: 13px; --fs-caption: 12px;
+  --fs-figure: 34px;           /* big numbers: sales, points, amounts due */
+  --sp-page: 16px; --sp-section: 16px; --sp-card: 16px; --radius-card: 20px;
+}
+@media (min-width: 768px) { .app-frame, .hq-frame { --fs-title: 28px; --fs-h2: 20px; --fs-figure: 40px; --sp-section: 20px; --sp-card: 20px; } }
+@media (min-width: 1280px) { .app-frame, .hq-frame { --fs-title: 32px; --fs-figure: 44px; --sp-section: 24px; } }
+/* The phone shell used "touch" density (48 px controls, 24 px card padding, 16 px text). */
+.app-frame [data-density="touch"] { --ph-control-h: 44px; --ph-row-h: 52px; --ph-pad-x: 12px; --ph-gap: 12px; --ph-card-pad: var(--sp-card); --ph-font: 15px; }
+@media (min-width: 768px) { .app-frame [data-density="touch"] { --ph-control-h: 40px; --ph-row-h: 48px; --ph-font: 14px; } }
+
+/* ---- Atoms ---- */
+.app-frame .ph-shell__mmain h1.disp, .hq-frame .ph-shell__content h1.disp { font-size: var(--fs-title) !important; line-height: 1.12 !important; padding-top: 0 !important; }
+.app-frame .ph-shell__mmain h2.serif, .app-frame .ph-shell__mmain .ck-h, .app-frame .pb-h2 { font-size: var(--fs-h2); }
+.pg-clubhome2 .app .ch-h1 { font-size: var(--fs-title); }
+.app-frame .ph-input--touch, .app-frame .ph-input--touch .ph-input__control { min-height: 44px; height: 42px; font-size: 16px; }
+@media (min-width: 768px) { .app-frame .ph-input--touch, .app-frame .ph-input--touch .ph-input__control { min-height: 40px; height: 38px; font-size: 15px; } }
+.app-frame .ph-seg--touch { padding: 3px; }
+.app-frame .ph-seg--touch .ph-seg__opt { height: 38px; font-size: 14px; }
+@media (min-width: 768px) { .app-frame .ph-seg--brand.ph-seg--touch { width: auto; max-width: 420px; display: inline-flex; align-self: flex-start; } }
+.app-frame .ph-stepper { height: 40px; }
+.app-frame .ph-stepper__btn { width: 40px; }
+.app-frame .ph-stepper__input { font-size: 15px; }
+/* Filter chips: 34 px pill, 44 px hit area. */
+.pg-clubmenu .app .cm-chip { position: relative; min-height: 34px; padding: 0 14px; font-size: 13px; }
+.pg-clubmenu .app .cm-chip::after { content: ""; position: absolute; inset: -5px 0; }
+.pg-clubmenu .app .cm-nav { padding: 8px 0; }
+.pg-clubmenu .app .cm-h1 { font-size: var(--fs-title); }
+/* Search: the placeholder says what it is; the label stays for screen readers. */
+.pg-clubmenu .app .cm-search .ph-field__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---- Molecules ---- */
+.app-frame .ph-shell__mmain .card { padding: var(--sp-card); border-radius: var(--radius-card); gap: 10px; }
+.app-frame .pb-hero, .app-frame .pf-hero { padding: var(--sp-card); border-radius: var(--radius-card); gap: 8px; }
+.app-frame .pb-hero h1, .app-frame .pf-hero h1 { font-size: 22px !important; }
+.app-frame .pb-hero .pb-big, .app-frame .pb-big { font-size: var(--fs-figure); }   /* was beaten by .pb-hero p (15 px) */
+/* Menu rows: 64 px photo, tighter row, one-line description. */
+.app-frame .clx-rows { gap: 8px; }
+.app-frame .clx-row { padding: 8px; gap: 8px; border-radius: 18px; }
+.app-frame .clx-row__img { width: 64px; height: 64px; border-radius: 12px; }
+.app-frame .clx-row__text p, .app-frame .clx-row__text small { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+/* Rewards points: the number was caught by the 15 px rule meant for the "points" word. */
+.pg-clubrewards .app .rw-pts span:last-child { font-size: inherit; }
+.pg-clubrewards .app .rw-pts > span:last-child { font-size: 15px; }
+.pg-clubrewards .app .rw-pts .disp, .pg-clubrewards .app .rw-pts .disp * { font-size: var(--fs-figure); }
+/* Attention list and hub tiles. */
+.app-frame .att-list a { min-height: 60px; padding-top: 10px; padding-bottom: 10px; }
+.app-frame .hub a { min-height: 88px; padding: 14px; }
+/* Partner orders card. */
+.pg-partnerorders .ord { padding: 14px; gap: 8px; }
+
+/* ---- Organisms ---- */
+/* App bar: 56 px, 40 px logo. */
+.app-frame .ph-shell--brand .ph-shell__mbar { min-height: 56px; padding: 8px var(--sp-page); gap: 10px; }
+.app-frame .ph-shell__mname { font-size: 17px; }
+.app-frame .ph-shell__msub { font-size: 12px; }
+/* Club home promo: 120 px photo, 20 px title. */
+.pg-clubhome2 .app .ch-promo { border-radius: var(--radius-card); }
+.pg-clubhome2 .app .ch-promo__img { height: 120px; }
+.pg-clubhome2 .app .ch-promo__body { padding: 12px 16px 16px; gap: 4px; }
+.pg-clubhome2 .app .ch-promo__title { font-size: 20px; }
+.pg-clubhome2 .app .ch-where { min-height: 48px; }
+.pg-clubhome2 .app .ch-promos__track { margin: 0 calc(-1 * var(--sp-page)); padding: 2px var(--sp-page) 8px; scroll-padding: 0 var(--sp-page); }
+/* Menu promo: photo beside the text on every width, about 140 px tall on phones. */
+.pg-clubmenu .app .cm-promo { flex-direction: row; border-radius: var(--radius-card); }
+.pg-clubmenu .app .cm-promo__img { width: 40%; aspect-ratio: auto; min-height: 140px; }
+.pg-clubmenu .app .cm-promo__text { justify-content: center; padding: 12px 14px; gap: 4px; }
+.pg-clubmenu .app .cm-promo__title { font-size: 18px; }
+.pg-clubmenu .app .cm-promo__body { font-size: 13px; }
+@media (min-width: 768px) { .pg-clubmenu .app .cm-promo__img { min-height: 220px; } .pg-clubmenu .app .cm-promo__title { font-size: 24px; } .pg-clubmenu .app .cm-promo__text { padding: 24px 28px; } }
+/* Bag bar: 52 px, only on the menu. */
+.app-frame .clx-bagbar { padding: 6px 6px 6px 16px; }
+.app-frame .clx-bagbar__go { min-height: 40px; font-size: 14px; }
+/* Bag button in the app bar, on every Club page. */
+.clx-bagbtn { position: relative; flex: none; margin-left: auto; display: inline-flex; align-items: center; gap: 6px; min-width: 44px; min-height: 44px; padding: 0 12px; border-radius: 999px; background: var(--oven, #24120c); color: var(--butter, #f0b04f); font-weight: 800; font-size: 14px; text-decoration: none; }
+.clx-bagbtn:focus-visible { outline: 3px solid #f8b02c; outline-offset: 2px; }
+.clx-bagbtn__n { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: var(--butter, #f0b04f); color: var(--oven, #24120c); font-size: 12px; display: inline-grid; place-items: center; }
+@media (max-width: 380px) { .clx-bagbtn__label { display: none; } }
+.ph-shell__mbar .ph-sync + .clx-bagbtn { margin-left: 8px; }
+/* HQ below 900 px: the nav becomes one scrolling row instead of filling the first screen. */
+@media (max-width: 899px) {
+  .hq-frame .ph-shell__nav { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 4px; padding-bottom: 4px; }
+  .hq-frame .ph-shell__group, .hq-frame .ph-shell__group ul { display: contents; }
+  .hq-frame .ph-shell__grouplabel { display: none; }
+  .hq-frame .ph-shell__item { flex: none; white-space: nowrap; min-height: 40px; }
+  .hq-frame .ph-shell__side { padding: 8px 12px; }
+}
+/* Partner Today sales figure. */
+.pg-partnertoday .ph-shell__mmain .disp[style*="font-size"] { font-size: var(--fs-figure) !important; }
+
+/* ---- Templates ---- */
+.app-frame .ph-shell--brand .ph-shell__mmain { padding: 8px var(--sp-page) 24px; gap: var(--sp-section); }
+@media (min-width: 768px) {
+  .app-frame .ph-shell--mobile { grid-template-columns: 200px minmax(0, 1fr); background: linear-gradient(to right, var(--surface-oven, #24120c) 200px, transparent 200px); }
+  .app-frame .ph-shell--mobile > .ph-shell__tabbar { padding-top: 72px; }
+  .app-frame .ph-shell--mobile > .ph-shell__mbar { padding: 12px 28px; }
+  .app-frame .ph-shell--mobile > main.ph-shell__mmain { padding: 8px 28px 40px; }
+  .app-frame .clx-rows { grid-template-columns: minmax(0, 1fr); }
+}
+@media (min-width: 1024px) {
+  .app-frame .ph-shell--mobile { grid-template-columns: 232px minmax(0, 1fr); background: linear-gradient(to right, var(--surface-oven, #24120c) 232px, transparent 232px); }
+  .app-frame .ph-shell--mobile > .ph-shell__mbar { padding: 12px 40px; }
+  .app-frame .ph-shell--mobile > main.ph-shell__mmain { padding: 8px 40px 48px; }
+  .app-frame .clx-rows { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1360px) { .app-frame .clx-rows { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* Bag page: items and summary side by side from 1024 px. */
+.pg-clubbag .bag-grid { display: grid; gap: var(--sp-section); align-items: start; }
+.pg-clubbag .bag-sum { display: flex; flex-direction: column; gap: 12px; }
+.pg-clubbag .bag-keep { align-self: center; }
+.pg-clubbag .bag-empty-acts { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.pg-clubbag .bag-go { display: none; }
+@media (max-width: 767px) { .pg-clubbag .bag-sum > .ph-btn { display: none; } .pg-clubbag .bag-go { display: block; position: sticky; bottom: 88px; z-index: 3; } .pg-clubbag .bag-go .ph-btn { box-shadow: 0 12px 28px -12px rgba(36,18,12,.6); } }
+@media (min-width: 1024px) { .pg-clubbag .bag-grid { grid-template-columns: minmax(0, 1fr) 360px; } .pg-clubbag .bag-sum { position: sticky; top: 88px; } }
+/* Checkout: the form in one column, at most 720 px, on large screens. */
+@media (min-width: 1024px) { .pg-clubcheckout .ph-shell__mmain > * { max-width: 720px; } }
