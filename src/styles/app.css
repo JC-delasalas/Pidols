@@ -493,7 +493,7 @@ html:has(.app-frame) { scroll-padding-top: 88px; scroll-padding-bottom: 200px; }
 .clx-bagbtn { position: relative; flex: none; margin-left: auto; display: inline-flex; align-items: center; gap: 6px; min-width: 44px; min-height: 44px; padding: 0 12px; border-radius: 999px; background: var(--oven, #24120c); color: var(--butter, #f0b04f); font-weight: 800; font-size: 14px; text-decoration: none; }
 .clx-bagbtn:focus-visible { outline: 3px solid #f8b02c; outline-offset: 2px; }
 .clx-bagbtn__n { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: var(--butter, #f0b04f); color: var(--oven, #24120c); font-size: 12px; display: inline-grid; place-items: center; }
-@media (max-width: 380px) { .clx-bagbtn__label { display: none; } }
+@media (max-width: 380px) { .clx-bagbtn__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
 .ph-shell__mbar .ph-sync + .clx-bagbtn { margin-left: 8px; }
 /* HQ below 900 px: the nav becomes one scrolling row instead of filling the first screen. */
 @media (max-width: 899px) {
@@ -532,3 +532,9 @@ html:has(.app-frame) { scroll-padding-top: 88px; scroll-padding-bottom: 200px; }
 @media (min-width: 1024px) { .pg-clubbag .bag-grid { grid-template-columns: minmax(0, 1fr) 360px; } .pg-clubbag .bag-sum { position: sticky; top: 88px; } }
 /* Checkout: the form in one column, at most 720 px, on large screens. */
 @media (min-width: 1024px) { .pg-clubcheckout .ph-shell__mmain > * { max-width: 720px; } }
+/* Nothing hides under the floating bars at the end of a page. */
+.pg-clubmenu .app .ph-shell__mmain { padding-bottom: 96px; }
+@media (max-width: 767px) { .pg-clubbag .bag-keep { margin-bottom: 64px; } }
+@media (min-width: 768px) { .pg-clubmenu .app .ph-shell__mmain { padding-bottom: 88px; } }
+/* Long labels in the 200 px side menu stay on one line. */
+@media (min-width: 768px) and (max-width: 1023px) { .app-frame .ph-shell--mobile .ph-shell__tab { gap: 10px; padding: 0 12px; font-size: 14px; white-space: nowrap; } }

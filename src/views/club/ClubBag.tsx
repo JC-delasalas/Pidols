@@ -32,7 +32,7 @@ export default function ClubBag() {
   if (!lines.length) return shell(
     <section className="card">
       <EmptyState kind="first-use" title="Your bag is empty" description="Add breads from the menu, or repeat one of your past orders."
-        action={<div className="bag-empty-acts"><Button href="/club/menu">See the menu</Button><Button variant="secondary" href="/club/orders">Order again</Button></div>} />
+        action={<div className="bag-empty-acts"><Button href="/club/menu">See the menu</Button><Button variant="secondary" href="/club#again-h">Order again</Button></div>} />
     </section>,
   );
 

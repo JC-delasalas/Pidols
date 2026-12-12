@@ -52,6 +52,8 @@ export function ClubShell({ page, active, title, subtitle, children }: { page: s
       <div className="app">
         <AppShell tone="brand" variant="mobile" logoSrc={LOGO} title={title} subtitle={subtitle} nav={items} active={active}
           header={page === 'clubbag' ? undefined : <BagButton />} onNavigate={(id: string) => nav(CLUB_ROUTES[id])}>
+          {/* Pages put focus on main, after the app bar: this lets keyboard users reach the bag in one Tab. */}
+          {page !== 'clubbag' && <a className="skip-link" href="/club/bag" onClick={(e) => { e.preventDefault(); nav('/club/bag'); }}>Go to your bag</a>}
           {children}
           <AppFooter />
         </AppShell>

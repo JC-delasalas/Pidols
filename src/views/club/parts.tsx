@@ -155,14 +155,14 @@ export function ProductSheet({ product, onClose }: { product: Product | null; on
 export function BagButton() {
   const bag = useBag();
   const nav = useNavigate();
-  const label = bag.count ? `Your bag, ${bag.count} ${bag.count === 1 ? 'item' : 'items'}, ${peso(bag.subtotal)}` : 'Your bag, empty';
   return (
-    <a href="/club/bag" className="clx-bagbtn" aria-label={label} onClick={async (e) => { e.preventDefault(); await flushBag(); nav('/club/bag'); }}>
+    <a href="/club/bag" className="clx-bagbtn" onClick={async (e) => { e.preventDefault(); await flushBag(); nav('/club/bag'); }}>
       <svg viewBox="0 0 24 24" width={22} height={22} fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <path d="M6 7h12l1 13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1L6 7Z" /><path d="M9 10V6a3 3 0 0 1 6 0v4" />
       </svg>
-      <span className="clx-bagbtn__label" aria-hidden="true">Bag</span>
-      {bag.count > 0 && <span className="clx-bagbtn__n num" aria-hidden="true">{bag.count}</span>}
+      <span className="clx-bagbtn__label">Bag</span>
+      {bag.count > 0 && <span className="clx-bagbtn__n num">{bag.count}</span>}
+      <span className="sr-only">{bag.count ? ` ${bag.count === 1 ? 'item' : 'items'}, ${peso(bag.subtotal)}` : ', empty'}</span>
     </a>
   );
 }

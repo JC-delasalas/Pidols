@@ -85,7 +85,7 @@ export function ClubTrack() {
       <section className="card" aria-labelledby="sum-h">
         <h2 id="sum-h" className="serif" style={{ margin: 0, fontSize: 20, fontWeight: 800 }}>What you ordered</h2>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8, fontSize: 15 }}>
-          {o.lines.map((l) => <div key={l.productId} style={{ display: 'flex', justifyContent: 'space-between', gap: 12 }}><span>{l.name} × {l.qty}</span><span className="num">{peso(l.qty * l.unitPrice)}</span></div>)}
+          {o.lines.map((l, i) => <div key={l.key ?? `${l.productId}-${i}`} style={{ display: 'flex', justifyContent: 'space-between', gap: 12 }}><span>{l.name} × {l.qty}</span><span className="num">{peso(l.qty * l.unitPrice)}</span></div>)}
           {o.extras && <div style={{ display: 'flex', justifyContent: 'space-between' }}><span>{o.extras}</span><span className="num">Plan</span></div>}
           {o.pointsUsed > 0 && <div style={{ display: 'flex', justifyContent: 'space-between', color: '#1f6b3a' }}><span>Points, {o.pointsUsed}</span><span className="num">−{peso(o.discount)}</span></div>}
           <div style={{ display: 'flex', justifyContent: 'space-between', borderTop: '1.5px solid rgba(36,18,12,.14)', paddingTop: 10, fontWeight: 800 }}><span>{o.method === 'cash' ? 'To pay at pickup' : 'Paid with ' + METHOD[o.method]}</span><span className="num">{peso(o.total)}</span></div>
