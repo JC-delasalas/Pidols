@@ -96,7 +96,7 @@ Demo data is saved in your browser (localStorage) and resets each day. Each brow
 ## Android app
 
 An Android app (APK, 3.4 MB) opens the site full screen with its own icon: **Download Pidol's Bakeshop App** on the home page,
-footer and sign-in, or https://pidols-alpha.vercel.app/downloads/pidols-bakeshop.apk. It updates with the website. How to rebuild
+footer and the Me / Account screens, or https://pidols-alpha.vercel.app/downloads/pidols-bakeshop.apk. It updates with the website. How to rebuild
 and sign it: [android/README.md](android/README.md).
 
 ## Backend (NestJS)

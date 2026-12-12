@@ -12,7 +12,7 @@ the app updates whenever the site does. Only rebuild the APK to change the icon,
 | Download | https://pidols-alpha.vercel.app/downloads/pidols-bakeshop.apk (`public/downloads/pidols-bakeshop.apk`) |
 | Config | [`twa-manifest.json`](twa-manifest.json) (Bubblewrap) |
 | Trust file | `public/.well-known/assetlinks.json` (package + signing certificate SHA-256) |
-| Buttons | "Download Pidol's Bakeshop App" on the home page, footer, sign-in and the apps' Me / Account screens: `src/components/pwa/AndroidDownload.tsx`, switched by `APK` in `src/lib/flags.ts` |
+| Buttons | "Download Pidol's Bakeshop App" on the home page, footer and the apps' Me / Account screens: `src/components/pwa/AndroidDownload.tsx`, switched by `APK` in `src/lib/flags.ts` |
 
 ## The signing key
 
