@@ -20,6 +20,7 @@
  "sections": {},
  "groups": [
   "Logos",
+  "Banners",
   "Photography",
   "Payment",
   "Icons",
@@ -497,6 +498,126 @@
      "type": "image/png"
     }
    }
+  },
+  "Banners": {
+   "name": "Banners",
+   "tile": "l",
+   "order": [
+    "banner-desktop.webp",
+    "banner-tablet.webp",
+    "banner-mobile.webp",
+    "banner-mobile-front.webp",
+    "pidols-banner-web-desktop.jpg",
+    "pidols-banner-web-tablet.jpg",
+    "pidols-banner-web-mobile.jpg",
+    "pidols-banner-story.jpg",
+    "pidols-banner-og-image.jpg",
+    "pidols-banner-facebook-cover.jpg",
+    "pidols-banner-x-header.jpg",
+    "pidols-banner-linkedin-cover.jpg",
+    "pidols-banner-web-desktop-logo-only.jpg",
+    "pidols-banner-web-mobile-logo-only.jpg",
+    "pidols-banner-facebook-cover-logo-only.jpg",
+    "pidols-banner-x-header-logo-only.jpg"
+   ],
+   "files": {
+    "banner-desktop.webp": {
+     "name": "banner-desktop.webp",
+     "blob": "0457bb7825a13190bcb3204664711f54",
+     "size": 242728,
+     "type": "image/webp"
+    },
+    "banner-tablet.webp": {
+     "name": "banner-tablet.webp",
+     "blob": "586f8f216f344817f2e8b27c097334dc",
+     "size": 135212,
+     "type": "image/webp"
+    },
+    "banner-mobile.webp": {
+     "name": "banner-mobile.webp",
+     "blob": "a14eaf2e23754c02f6d825d2ddb1247c",
+     "size": 156640,
+     "type": "image/webp"
+    },
+    "banner-mobile-front.webp": {
+     "name": "banner-mobile-front.webp",
+     "blob": "22a39c5a867d58d68f14730a07cfaef6",
+     "size": 180060,
+     "type": "image/webp"
+    },
+    "pidols-banner-web-desktop.jpg": {
+     "name": "pidols-banner-web-desktop.jpg",
+     "blob": "14ee107f084a457b91add8ac5445295e",
+     "size": 451935,
+     "type": "image/jpeg"
+    },
+    "pidols-banner-web-tablet.jpg": {
+     "name": "pidols-banner-web-tablet.jpg",
+     "blob": "b1f871a420acab7bd597318604e83dff",
+     "size": 299277,
+     "type": "image/jpeg"
+    },
+    "pidols-banner-web-mobile.jpg": {
+     "name": "pidols-banner-web-mobile.jpg",
+     "blob": "4f1c1928fd1c1d20f5b27bb4061d31b2",
+     "size": 308471,
+     "type": "image/jpeg"
+    },
+    "pidols-banner-story.jpg": {
+     "name": "pidols-banner-story.jpg",
+     "blob": "236bf3ec11b45c81ef6b3f9fc4e6a5a4",
+     "size": 421451,
+     "type": "image/jpeg"
+    },
+    "pidols-banner-og-image.jpg": {
+     "name": "pidols-banner-og-image.jpg",
+     "blob": "caa6c264dd33acbc9e305cc1e45d017a",
+     "size": 183928,
+     "type": "image/jpeg"
+    },
+    "pidols-banner-facebook-cover.jpg": {
+     "name": "pidols-banner-facebook-cover.jpg",
+     "blob": "7ac85ac4386809fc6e923f7a6eb3e9ac",
+     "size": 244116,
+     "type": "image/jpeg"
+    },
+    "pidols-banner-x-header.jpg": {
+     "name": "pidols-banner-x-header.jpg",
+     "blob": "76052608369882eb91d3ee86c8d8c7ef",
+     "size": 193661,
+     "type": "image/jpeg"
+    },
+    "pidols-banner-linkedin-cover.jpg": {
+     "name": "pidols-banner-linkedin-cover.jpg",
+     "blob": "2201fbcbec48bed8878976c689940851",
+     "size": 163275,
+     "type": "image/jpeg"
+    },
+    "pidols-banner-web-desktop-logo-only.jpg": {
+     "name": "pidols-banner-web-desktop-logo-only.jpg",
+     "blob": "7bd22dc830e4428f870c870a2ffc4da5",
+     "size": 437767,
+     "type": "image/jpeg"
+    },
+    "pidols-banner-web-mobile-logo-only.jpg": {
+     "name": "pidols-banner-web-mobile-logo-only.jpg",
+     "blob": "057c00e0d36d15704cd8565fef091021",
+     "size": 298435,
+     "type": "image/jpeg"
+    },
+    "pidols-banner-facebook-cover-logo-only.jpg": {
+     "name": "pidols-banner-facebook-cover-logo-only.jpg",
+     "blob": "4cd8e6b0d91d8366dc603c21e5001e13",
+     "size": 233508,
+     "type": "image/jpeg"
+    },
+    "pidols-banner-x-header-logo-only.jpg": {
+     "name": "pidols-banner-x-header-logo-only.jpg",
+     "blob": "b80514f28db58f374a9999145954e186",
+     "size": 185540,
+     "type": "image/jpeg"
+    }
+   }
   }
  },
  "blobs": {},
@@ -505,8 +626,8 @@
  },
  "lastChange": {
   "by": "John Cedrick de las Alas",
-  "at": "2026-12-11T09:45:00Z",
+  "at": "2026-12-12T09:40:00Z",
   "via": "Claude (chat)",
-  "note": "PaymentOption shows the GCash, Maya, Visa and Mastercard logos; new Payment asset group"
+  "note": "BrandBanner organism and the banner set: website covers for desktop, tablet and phone plus Facebook, X, LinkedIn, story and link-preview sizes, all with the main mascot logo"
  }
 }

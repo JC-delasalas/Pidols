@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import { OG_IMAGE } from '@/lib/seo';
 import { Suspense, type ReactNode } from 'react';
 import { Providers } from './providers';
 import '@/styles/ds.css';
@@ -10,14 +11,14 @@ const DESC = "Fresh pandesal and Filipino breads from Pidol's Bakeshop. Order ah
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
-  openGraph: { type: 'website', siteName: "Pidol's Bakeshop", locale: 'en_PH', images: [{ url: '/og.jpg', width: 1200, height: 630, alt: "Pidol's pandesal in a paper bag, with the Pidol's mascot" }] },
-  twitter: { card: 'summary_large_image', images: ['/og.jpg'] },
+  openGraph: { type: 'website', siteName: "Pidol's Bakeshop", locale: 'en_PH', images: [OG_IMAGE] },
+  twitter: { card: 'summary_large_image', images: [OG_IMAGE] },
   title: { default: "Pidol's Bakeshop", template: "%s · Pidol's Bakeshop" },
   description: DESC,
   applicationName: "Pidol's Bakeshop",
   appleWebApp: { capable: true, title: "Pidol's Bakeshop", statusBarStyle: 'default' },
   icons: {
-    icon: [{ url: '/icons/favicon-32.png', sizes: '32x32', type: 'image/png' }, { url: '/icons/favicon-48.png', sizes: '48x48', type: 'image/png' }],
+    icon: [{ url: '/favicon.ico', sizes: '16x16 32x32 48x48' }, { url: '/favicon-16x16.png', sizes: '16x16', type: 'image/png' }, { url: '/favicon-32x32.png', sizes: '32x32', type: 'image/png' }, { url: '/icons/favicon-48.png', sizes: '48x48', type: 'image/png' }],
     apple: '/icons/apple-touch-icon.png',
   },
   formatDetection: { telephone: false },

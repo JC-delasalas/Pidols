@@ -1,5 +1,5 @@
 /* Pidol's service worker: offline app shell, cached static assets, and an update prompt. */
-const VERSION = 'pidols-v5';
+const VERSION = 'pidols-v6';
 const SHELL = `${VERSION}-shell`;
 const STATIC = `${VERSION}-static`;
 const PAGES = `${VERSION}-pages`;

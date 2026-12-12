@@ -28,7 +28,7 @@ export default function manifest(): MetadataRoute.Manifest {
       { name: 'HQ portal', short_name: 'HQ', url: '/hq', icons: [{ src: '/icons/icon-192.png', sizes: '192x192' }] },
     ],
     screenshots: [
-      { src: '/screenshots/club-mobile.png', sizes: '390x844', type: 'image/png', form_factor: 'narrow', label: 'Bread Club home: offers, fresh batches and the menu' },
+      { src: '/screenshots/club-mobile.png', sizes: '390x844', type: 'image/png', form_factor: 'narrow', label: "Pidol's Bakeshop app: offers, fresh batches and the menu" },
       { src: '/screenshots/home-wide.png', sizes: '1280x800', type: 'image/png', form_factor: 'wide', label: "Pidol's Bakeshop website" },
     ],
   };

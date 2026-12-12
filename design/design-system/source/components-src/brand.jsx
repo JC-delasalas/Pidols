@@ -159,6 +159,32 @@ export function PaymentOption({ logo, logoSrc, secondLogoSrc, logoTone = 'light'
   );
 }
 
+const BANNER_BLANK = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
+/** The brand cover: one bakery scene art-directed for every screen, with the full mascot logo.
+ *  desktop 3:1 and tablet 2:1: the mascot stands in front of the counter. mobile 4:5: he stands behind the bread
+ *  (images.mobileFront is the bread cut out, laid over him). layout: auto (by screen width: <600 mobile, <1024 tablet)
+ *  or a fixed desktop | tablet | mobile. Composes the Logo atom (mascot) and the Display atom. */
+export function BrandBanner({ images = {}, mascotSrc, mascotAlt = "Pidol, the Pidol's Bakeshop mascot, making an OK sign with both hands",
+  headline = 'Mainit pa.', sub, layout = 'auto', motion = true, as: Tag = 'section', className, ...rest }) {
+  const fixed = layout !== 'auto';
+  const one = fixed && (layout === 'mobile' ? images.mobile : layout === 'tablet' ? images.tablet : images.desktop);
+  return (
+    <Tag className={cx('ph-cover', `ph-cover--${layout}`, motion && 'ph-cover--motion', className)} {...rest}>
+      <div className="ph-cover__frame">
+        {fixed ? <img className="ph-cover__scene" src={one} alt="" />
+          : <picture className="ph-cover__scene"><source media="(max-width: 599px)" srcSet={images.mobile} /><source media="(max-width: 1023px)" srcSet={images.tablet} /><img src={images.desktop} alt="" /></picture>}
+        <Logo className="ph-cover__mascot" variant="mascot" size={100} src={mascotSrc} alt={mascotAlt} style={{ height: undefined }} />
+        {images.mobileFront && (fixed ? (layout === 'mobile' && <img className="ph-cover__front" src={images.mobileFront} alt="" />)
+          : <picture className="ph-cover__front"><source media="(max-width: 599px)" srcSet={images.mobileFront} /><img src={BANNER_BLANK} alt="" /></picture>)}
+        <div className="ph-cover__copy">
+          <Display className={cx('ph-cover__title', headline.length > 12 && 'ph-cover__title--long')} level="m" tone="ink" lines={[headline]} animate={motion} />
+          {sub && <p className="ph-cover__sub">{sub}</p>}
+        </div>
+      </div>
+    </Tag>
+  );
+}
+
 /** One big number on a brand card, counting up, with up to three comparisons under it. */
 export function HeroStat({ label, value, format, comparisons = [], tone = 'oven', className }) {
   return (
