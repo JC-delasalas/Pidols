@@ -597,3 +597,14 @@ html:has(.app-frame) { scroll-padding-top: 88px; scroll-padding-bottom: 200px; }
   body:has(.app-frame .ph-shell__tabbar) .ph-toaster--bottom-center { top: calc(60px + env(safe-area-inset-top)); bottom: auto; }
   html:has(.app-frame .ph-shell__tabbar) { scroll-padding-bottom: 150px; }
 }
+
+/* Franchise header on small phones: the sign-in link moves into the Menu (it is already there),
+   the badge shrinks, and "Apply now" stays on one line inside the screen. */
+@media (max-width: 480px) {
+  .pg-franchise .navl.signin.hide-sm { display: none !important; }
+  .pg-franchise .btn.btn-red { white-space: nowrap; padding: 0 16px !important; }
+  .pg-franchise .navlogo-slot { margin: -6px 0 -24px !important; }
+  .pg-franchise .navlogo-slot .ph-logo, .pg-franchise .navlogo-slot img { width: 76px !important; height: auto !important; }
+  .pg-franchise header.hero nav.wrap { gap: 10px !important; }
+  .pg-franchise header.hero nav.wrap > div:last-child { gap: 8px !important; }
+}

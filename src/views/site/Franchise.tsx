@@ -54,7 +54,7 @@ export default function Franchise() {
             <div style={{display: 'flex', gap: 20, alignItems: 'center'}}>
               <MobileMenu signedIn={!!session} home={session ? homeFor(session.user.role) : '/signin'} signInLabel="Partner sign in"
                 links={[['/', 'Home'], ['/menu', 'Menu'], ['#packages', 'Packages'], ['#support', 'What you get'], ['#steps', 'How it works'], ['#faq', 'Questions']]} />
-              {session ? <a className="navl signin" href={homeFor(session.user.role)}>Open my app</a> : <a className="navl signin" href="/signin">Partner sign in</a>}
+              {session ? <a className="navl signin" href={homeFor(session.user.role)}>Open my app</a> : <a className="navl signin hide-sm" href="/signin">Partner sign in</a>}
               <a className="btn btn-red" href="#apply" style={{height: 48, padding: '0 22px', fontSize: 15}}>Apply now</a>
             </div>
           </nav>

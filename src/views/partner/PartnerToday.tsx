@@ -10,8 +10,10 @@ import { dayLong, pesoWhole, time } from '@/lib/format';
 import { api } from '@/services';
 import { BranchSwitcher } from './BranchSwitcher';
 import { imgFor, shortDay, stageOf, stagePill, useBranchId, useClock } from './common';
-import '@/styles/pages/partnertoday.css';
-import { ShowMore } from '@/components/ShowMore';
+import '@/styles/pages/partnertoday.css';
+
+
+const TONE_RANK: Record<string, number> = { alert: 0, warn: 1, info: 2 };
 
 export default function PartnerToday() {
   useTitle('Today');
@@ -93,8 +95,9 @@ export default function PartnerToday() {
       {attention.length > 0 && (
         <section className="card" aria-labelledby="att-h">
           <h2 id="att-h" className="serif" style={{ margin: 0, fontSize: 20, fontWeight: 800 }}>Needs your attention</h2>
-          <ShowMore as="ul" className="list-rows att-list" initial={5} noun="items">
-            {attention.map((a) => (
+          {/* A triage list: never collapsed, most urgent first. */}
+          <ul className="list-rows att-list">
+            {[...attention].sort((a, b) => (TONE_RANK[a.tone] ?? 3) - (TONE_RANK[b.tone] ?? 3)).map((a) => (
               <li key={a.title} className={`att att--${a.tone}`}>
                 <a href={a.href}>
                   <span className="att__ico" aria-hidden="true"><Icon name={a.icon} size={20} /></span>
@@ -103,7 +106,7 @@ export default function PartnerToday() {
                 </a>
               </li>
             ))}
-          </ShowMore>
+          </ul>
         </section>
       )}
       {!preOpening && <a className="card" href="/partner/orders" style={{ background: 'var(--butter)' }}>
