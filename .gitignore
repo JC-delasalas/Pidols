@@ -12,3 +12,7 @@ next-env.d.ts
 *.keystore
 *.jks
 KEYSTORE-PASSWORD*
+
+# Fonts the banner tool builds on its first run
+design/tools/banners/fonts/
+__pycache__/

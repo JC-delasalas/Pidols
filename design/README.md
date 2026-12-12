@@ -13,7 +13,8 @@ Design work for Pidol's Bakeshop: the **Pidol's HQ** design system, the public w
 | `design-system/` | The Pidol's HQ design system: tokens (`tokens.json`), docs `00`–`09` (principles, atomic structure, brand and motion included), component bundle (`components/bundle.js`, `bundle.css`, `index.d.ts`), a preview page and README for each component, fonts, and developer exports in `assets/Developer/` (CSS variables, W3C DTCG tokens, Tailwind preset). |
 | `design-system/source/` | Source for the above: React components (`components-src/`), preview sources (`previews-src/`), Python generators for tokens, exports, previews and READMEs (`generators/`), and `build.sh` to rebuild the bundle with esbuild. |
 | `canvas/` | The design canvas: `canvas.json` (index and layout) and one `.dc.html` file per screen. `canvas/ASSETS.md` maps uploaded pictures to files in `assets/`. |
-| `assets/` | 35 food and store photos (`photos/`), the logos including the new brand mascot (`logo/`), and a phone-width render of the Home page. |
+| `assets/` | 35 food and store photos (`photos/`), the logos including the new brand mascot (`logo/`), the brand banner in every size (`banners/`: website desktop, tablet and phone, link preview, Facebook, X, LinkedIn, story), payment logos (`payment/`), and a phone-width render of the Home page. |
+| `tools/banners/` | Rebuilds the banner set from the scene and the main logo (`python3 tools/banners/compose.py`). |
 
 ## Screens
 

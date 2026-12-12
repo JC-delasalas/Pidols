@@ -26,6 +26,7 @@ This repo holds the approved designs for Pidol's Bakeshop: the **Pidol's HQ** de
 | Menu items and prices | `canvas/Menu.dc.html`: the data is in `renderVals()` at the bottom of the file |
 | Which `/_blob/<id>` in a screen is which file | `canvas/ASSETS.md` |
 | Logos and how to use them | `assets/logo/`, `design-system/assets/Logos/README.md` |
+| Brand banner / cover photo, every size | `assets/banners/`, `design-system/components/BrandBanner/README.md`, `design-system/components/BannerExports/README.md`; rebuild with `tools/banners/` |
 | Photos and how to use them | `assets/photos/`, `design-system/assets/Photography/README.md`, `design-system/components/ProductLibrary/README.md` (all 35 with their Manila Depot prices; in code `sample.photos.<camelCaseName>`) |
 
 ## Screens
@@ -81,6 +82,14 @@ The brand mascot (December 2026) is the logo. Use the file that fits the size:
 - Every canvas screen uses it: the website navs and the SignIn panel mount `Pidols.Logo` (badge), the Home and Menu footers mount the `Pidols.SiteFooter` organism, all app screens pass the icon to `AppShell`, and the Home hero has the full mascot standing on its bottom edge (640 px, 300 px on phones).
 - `pidols-logo-cutout.png` and `pidols-logo-original.png` are the **retired** illustrated lockup. No screen uses them; don't bring them back.
 - Don't recolour or flip it, and never crop it to a head shot.
+
+## Brand banner
+
+The cover photo is one bakery scene with the full main logo (the mascot), art-directed per screen:
+
+- **On the website and in the apps**, use the `BrandBanner` organism. It loads one scene per screen with `<picture>` (`banner-desktop.webp` 3:1 at 1024 px and up, `banner-tablet.webp` 2:1 at 600–1023 px, `banner-mobile.webp` 4:5 under 600 px), places the mascot through the `Logo` atom and sets the headline ("Mainit pa.") as live text with the `Display` atom. On phones the bread (`banner-mobile-front.webp`) is laid over the mascot so he stands behind the counter. Rebuild it as one component in code with the same layers and percentages (see its README); don't flatten it into one image.
+- **For fixed images** (link previews, social covers, stories, print), use the ready-made files in `assets/banners/`: `pidols-banner-og-image.jpg` for `og:image`, plus Facebook, X, LinkedIn, story and website sizes, each with a `-logo-only` twin.
+- Never crop the mascot to a head shot, recolour it or put words on the food or on him. To change the scene or a size, edit `tools/banners/specs.json` and run `tools/banners/compose.py`.
 
 ## Payment logos
 
