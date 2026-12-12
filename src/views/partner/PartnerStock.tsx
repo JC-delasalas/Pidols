@@ -13,7 +13,8 @@ import { BranchSwitcher } from './BranchSwitcher';
 import { useBranchId, useClock } from './common';
 import { StockPill } from './PartnerSupplies';
 import '@/styles/pages/partnertoday.css';
-import '@/styles/pages/partnerfranchise.css';
+import '@/styles/pages/partnerfranchise.css';
+import { ShowMore } from '@/components/ShowMore';
 
 const daysLeftText = (i: InventoryLine) => (i.onHand <= 0 ? 'None left' : i.dailyUse <= 0 ? 'Barely used' : i.daysLeft < 1 ? 'Runs out today' : `About ${i.daysLeft} ${i.daysLeft === 1 ? 'day' : 'days'} left`);
 const countedWhen = (iso: string) => (new Date(iso).toDateString() === new Date().toDateString() ? `today, ${time(iso)}` : `${dayLabel(iso)}, ${time(iso)}`);
@@ -86,7 +87,7 @@ export default function PartnerStock() {
           options={[{ value: 'all', label: 'All' }, { value: 'core', label: 'Core' }, { value: 'low', label: 'Low' }]} />
         <p className="pf-sub" role="status">{inv ? `Showing ${shown.length} ${shown.length === 1 ? 'item' : 'items'}` : 'Loading…'}</p>
         {!inv ? <Skeleton lines={5} /> : (
-          <ul className="pf-list">
+          <ShowMore as="ul" className="pf-list" initial={8} noun="items">
             {shown.map((i) => (
               <li key={i.id} className="pf-item">
                 <div className="pf-row pf-row--between">
@@ -99,7 +100,7 @@ export default function PartnerStock() {
                 </div>
               </li>
             ))}
-          </ul>
+          </ShowMore>
         )}
         {!operate && <p className="locked-note">Only the branch team or franchisee can record a stock count.</p>}
       </section>

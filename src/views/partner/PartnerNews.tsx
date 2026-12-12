@@ -10,7 +10,8 @@ import { dayLong } from '@/lib/format';
 import { api, type Announcement, type Feedback } from '@/services';
 import { useBranchId } from './common';
 import '@/styles/pages/partnertoday.css';
-import '@/styles/pages/partnerbiz.css';
+import '@/styles/pages/partnerbiz.css';
+import { ShowMore } from '@/components/ShowMore';
 
 const TOPICS: Feedback['topic'][] = ['Product', 'Supply', 'Systems', 'Marketing', 'Other'];
 
@@ -130,7 +131,7 @@ export default function PartnerNews() {
       <section className="card" aria-labelledby="ann-h">
         <h2 id="ann-h" className="serif pb-h2">Announcements</h2>
         {!news ? <Skeleton lines={6} /> : !news.length ? <EmptyState compact icon="bell" title="No announcements yet" /> : (
-          <ul className="list-rows">
+          <ShowMore as="ul" className="list-rows" initial={3} noun="announcements" below={900}>
             {news.map((a) => {
               const isOpen = open === a.id;
               return (
@@ -159,7 +160,7 @@ export default function PartnerNews() {
                 </li>
               );
             })}
-          </ul>
+          </ShowMore>
         )}
       </section>
 

@@ -9,7 +9,8 @@ import { useTitle } from '@/hooks/useTitle';
 import { dayLong } from '@/lib/format';
 import { api, type LibraryCategory, type LibraryDoc } from '@/services';
 import '@/styles/pages/partnertoday.css';
-import '@/styles/pages/partnerfranchise.css';
+import '@/styles/pages/partnerfranchise.css';
+import { ShowMore } from '@/components/ShowMore';
 
 const CATEGORIES: LibraryCategory[] = ['Operations', 'Recipes and specs', 'Food safety', 'Brand', 'Templates', 'Policies'];
 
@@ -78,7 +79,7 @@ export default function PartnerLibrary() {
           <EmptyState compact kind="no-results" title="No documents match" description="Try another word or pick All."
             action={<Button variant="secondary" onClick={() => { setQ(''); setCat('all'); }}>Clear search</Button>} />
         ) : (
-          <ul className="pf-list">{shown.map((d) => <DocCard key={d.id} d={d} onDownload={download} />)}</ul>
+          <ShowMore as="ul" className="pf-list" initial={5} noun="documents">{shown.map((d) => <DocCard key={d.id} d={d} onDownload={download} />)}</ShowMore>
         )}
       </section>
     </PartnerShell>

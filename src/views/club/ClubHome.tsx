@@ -383,7 +383,7 @@ function Deals({ vouchers, busy, onClaim }: { vouchers: Voucher[]; busy: string 
             {v.status === 'claimed' && <span className="ch-deal__ready"><Icon name="circle-check" size={16} />Ready to use at checkout</span>}
           </span>
           {v.status === 'available' && (
-            <button type="button" className="ch-btn ch-btn--ink ch-deal__claim" disabled={busy === v.id} onClick={() => onClaim(v.id)}>
+            <button type="button" className="ch-btn ch-btn--line ch-deal__claim" disabled={busy === v.id} onClick={() => onClaim(v.id)}>
               {busy === v.id ? 'Claiming…' : 'Claim'}<span className="sr-only"> {v.title}</span>
             </button>
           )}

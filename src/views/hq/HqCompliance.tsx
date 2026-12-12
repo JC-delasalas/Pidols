@@ -10,7 +10,8 @@ import { useTitle } from '@/hooks/useTitle';
 import { dayLong } from '@/lib/format';
 import { api, type BranchCompliance, type ComplianceDoc, type FindingSeverity, type Inspection } from '@/services';
 import '@/styles/pages/partnerportal.css';
-import '@/styles/pages/hqcomply.css';
+import '@/styles/pages/hqcomply.css';
+import { ShowMore, useShowMore } from '@/components/ShowMore';
 
 const DAY = 864e5;
 const FLAG: Record<BranchCompliance['flag'], { label: string; tone: string; icon: string }> = {
@@ -57,6 +58,9 @@ export default function HqCompliance() {
     .sort((a, b) => +new Date(a.expiresAt!) - +new Date(b.expiresAt!));
   const agreements = (docs || []).filter((d) => d.kind === 'contract' && d.name === 'Franchise agreement')
     .sort((a, b) => +new Date(a.expiresAt || 0) - +new Date(b.expiresAt || 0));
+  // Long tables start short: the flagged branches and the agreements ending soonest first, then "Show all".
+  const rowsSM = useShowMore(rows, 8, 'branches', 'cx-branch-tbl');
+  const agSM = useShowMore(agreements, 6, 'agreements', 'cx-agree-tbl');
   const count = (f: BranchCompliance['flag']) => (net || []).filter((b) => b.flag === f).length;
   const critical = (net || []).reduce((a, b) => a + b.criticalOpen, 0);
 
@@ -93,14 +97,14 @@ export default function HqCompliance() {
             <div><h2 id="cx-net" className="serif">Branches</h2><p className="muted">Problems first. A branch is non-compliant with a critical finding, an expired permit, or more than one missing document.</p></div>
             <SegmentedControl tone="brand" label="Show" value={flag} onChange={setFlag} options={[{ value: 'all', label: 'All' }, { value: 'non-compliant', label: 'Non-compliant' }, { value: 'watch', label: 'Watch' }, { value: 'ok', label: 'OK' }]} />
           </div>
-          <p role="status" aria-live="polite" className="small" style={{ margin: 0 }}>{net ? `Showing ${rows.length} of ${net.length} ${net.length === 1 ? 'branch' : 'branches'}` : ''}</p>
+          <p role="status" aria-live="polite" className="small" style={{ margin: 0 }}>{net ? `Showing ${rowsSM.rows.length} of ${net.length} ${net.length === 1 ? 'branch' : 'branches'}` : ''}</p>
           {!net ? <Skeleton lines={6} /> : !rows.length ? <EmptyState kind="no-results" compact icon="filter" title="No branches with that flag" description="Pick another filter to see more." /> : (
-            <div className="tbl-wrap" tabIndex={0} role="region" aria-label="Branch compliance table, scrolls sideways">
-              <table className="tbl">
+            <><div className="tbl-wrap" tabIndex={0} role="region" aria-label="Branch compliance table, scrolls sideways">
+              <table className="tbl" id="cx-branch-tbl">
                 <caption className="sr-only">Branch compliance</caption>
                 <thead><tr><th scope="col">Branch</th><th scope="col">Flag</th><th scope="col">Last audit</th><th scope="col">Open findings</th><th scope="col">Documents</th></tr></thead>
                 <tbody>
-                  {rows.map((b) => {
+                  {rowsSM.rows.map((b) => {
                     const f = FLAG[b.flag];
                     const docBits = [b.expired && `${b.expired} expired`, b.missing && `${b.missing} missing`, b.expiring && `${b.expiring} expiring`, b.inReview && `${b.inReview} in review`].filter(Boolean);
                     return (
@@ -116,6 +120,8 @@ export default function HqCompliance() {
                 </tbody>
               </table>
             </div>
+            {rowsSM.toggle}
+            </>
           )}
         </section>
 
@@ -149,7 +155,7 @@ export default function HqCompliance() {
           <section className="tile span-5" aria-labelledby="cx-exp">
             <div className="sec-head"><div><h2 id="cx-exp" className="serif">Expiring in 45 days</h2><p className="muted">Remind the branch to renew before the date.</p></div></div>
             {!docs ? <Skeleton lines={4} /> : !expiring.length ? <EmptyState kind="done" compact icon="calendar" title="Nothing expiring soon" /> : (
-              <ul className="list-rows">
+              <ShowMore as="ul" className="list-rows" initial={12} noun="documents">
                 {expiring.map((d) => {
                   const left = daysUntil(d.expiresAt!);
                   return (
@@ -159,7 +165,7 @@ export default function HqCompliance() {
                     </li>
                   );
                 })}
-              </ul>
+              </ShowMore>
             )}
           </section>
         </div>
@@ -167,7 +173,7 @@ export default function HqCompliance() {
         <section className="tile" aria-labelledby="cx-ins">
           <div className="sec-head"><div><h2 id="cx-ins" className="serif">Recent inspections</h2><p className="muted">Audits, mystery shoppers and government inspections, newest first.</p></div></div>
           {!ins ? <Skeleton lines={5} /> : !ins.length ? <EmptyState kind="first-use" compact icon="clipboard-check" title="No inspections yet" /> : (
-            <ul className="cards">
+            <ShowMore as="ul" className="cards" initial={3} noun="inspections">
               {ins.slice(0, 9).map((i) => {
                 const open = i.findings.filter((f) => f.status === 'open').length;
                 return (
@@ -192,19 +198,19 @@ export default function HqCompliance() {
                   </li>
                 );
               })}
-            </ul>
+            </ShowMore>
           )}
         </section>
 
         <section className="tile" aria-labelledby="cx-fa">
           <div className="sec-head"><div><h2 id="cx-fa" className="serif">Franchise agreements</h2><p className="muted">Start renewal talks when less than a year is left.</p></div></div>
           {!docs ? <Skeleton lines={4} /> : !agreements.length ? <EmptyState kind="first-use" compact icon="file-text" title="No agreements on file" /> : (
-            <div className="tbl-wrap" tabIndex={0} role="region" aria-label="Franchise agreements table, scrolls sideways">
-              <table className="tbl">
+            <><div className="tbl-wrap" tabIndex={0} role="region" aria-label="Franchise agreements table, scrolls sideways">
+              <table className="tbl" id="cx-agree-tbl">
                 <caption className="sr-only">Franchise agreements</caption>
                 <thead><tr><th scope="col">Branch</th><th scope="col">Agreement</th><th scope="col">Start</th><th scope="col">End</th><th scope="col">Years left</th><th scope="col">Status</th></tr></thead>
                 <tbody>
-                  {agreements.map((d) => {
+                  {agSM.rows.map((d) => {
                     const years = d.expiresAt ? (+new Date(d.expiresAt) - Date.now()) / (365.25 * DAY) : null;
                     return (
                       <tr key={d.id}>
@@ -223,6 +229,8 @@ export default function HqCompliance() {
                 </tbody>
               </table>
             </div>
+            {agSM.toggle}
+            </>
           )}
         </section>
       </div>

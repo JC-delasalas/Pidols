@@ -23,7 +23,7 @@ export default function ClubBag() {
 
   const shell = (body: React.ReactNode) => (
     <ClubShell page="clubbag" title="Your bag" subtitle={count ? `${count} ${count === 1 ? 'item' : 'items'}` : 'Nothing in it yet'}>
-      <h1 className="disp bag-h1">Your bag</h1>
+      <h1 className="disp bag-h1" tabIndex={-1}>Your bag</h1>
       {body}
     </ClubShell>
   );
@@ -63,7 +63,13 @@ export default function ClubBag() {
                 <small className="num">{peso(l.unitPrice)} each · <b>{peso(l.total)}</b></small>
                 <div className="ck-act">
                   <QuantityStepper label={l.name} labelHidden value={l.qty} min={1} max={20} unit="" onChange={(v: number) => bag.set(l.key, v)} />
-                  <button type="button" className="ck-remove" aria-label={`Remove ${l.name}`} onClick={() => remove(l.key, l.name, l.qty)}>
+                  <button type="button" className="ck-remove" aria-label={`Remove ${l.name}`} onClick={(e) => {
+                    // Focus moves to the next line's Remove (or the heading when the bag empties), not to the page top.
+                    const li = (e.currentTarget as HTMLElement).closest('li');
+                    const next = (li?.nextElementSibling || li?.previousElementSibling)?.querySelector<HTMLElement>('.ck-remove');
+                    remove(l.key, l.name, l.qty);
+                    requestAnimationFrame(() => (next ?? document.querySelector<HTMLElement>('main h1'))?.focus());
+                  }}>
                     <Icon name="trash-2" size={18} />
                   </button>
                 </div>

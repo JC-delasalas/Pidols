@@ -9,6 +9,7 @@ import { peso } from '../../lib/format';
 import { api, SECTIONS, type Product } from '../../services';
 import { BagBar, Photo, ProductRow, ProductSheet, useBag } from './parts';
 import '../../styles/pages/clubmenu.css';
+import { ShowMore } from '@/components/ShowMore';
 
 const BRANCH_SHORT: Record<string, string> = { 'STB-01': 'Pidol’s Sto. Tomas', 'ANG-23': 'Pidol’s Angeles', 'DVO-20': 'Pidol’s Davao' };
 type Group = { id: string; label: string; short: string; items: Product[] };
@@ -154,9 +155,9 @@ export default function ClubMenu() {
           <h2 id={`${g.id}-h`} className="serif cm-sec__h" data-jump tabIndex={-1}>
             {g.label} <span className="cm-sec__n">{g.items.length} {g.items.length === 1 ? 'item' : 'items'}</span>
           </h2>
-          <ul className="clx-rows">
+          <ShowMore as="ul" className="clx-rows" initial={6} noun="items" below={900}>
             {g.items.map((p) => <ProductRow key={p.id} product={p} onOpen={setSelected} />)}
-          </ul>
+          </ShowMore>
         </section>
       ))}
 

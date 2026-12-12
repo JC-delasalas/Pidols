@@ -5,6 +5,7 @@ import { useNavigate } from '@/lib/router';
 import { ClubShell } from '../../components/Shells';
 import { useToast } from '../../components/Toasts';
 import { Button, CountUp, EmptyState, Icon, Modal, ProgressBar, Skeleton, StatusPill } from '../../ds';
+import { ShowMore } from '@/components/ShowMore';
 import { useApi } from '../../hooks/useApi';
 import { useTitle } from '../../hooks/useTitle';
 import { dayLabel } from '../../lib/format';
@@ -133,14 +134,14 @@ export default function ClubRewards() {
         {!vouchers ? <Skeleton lines={3} /> : !ready.length ? (
           <EmptyState compact kind="first-use" icon="receipt" title="No vouchers yet" description="Redeem a reward or claim a deal below and it lands here." />
         ) : (
-          <ul className="rw-tickets">
+          <ShowMore as="ul" className="rw-tickets" initial={2} noun="vouchers">
             {ready.map((v) => (
               <Ticket key={v.id} v={v}>
                 <span style={{ fontSize: 13, color: 'var(--crust)' }}>{bag.cart?.voucherId === v.id ? 'In your bag' : ''}</span>
                 <Button size="sm" variant="ink" onClick={() => applyVoucher(v)} disabled={!bag.ready} aria-label={`Use now: ${v.title}`}>Use now</Button>
               </Ticket>
             ))}
-          </ul>
+          </ShowMore>
         )}
         {past.length > 0 && (
           <details className="rw-past">
@@ -163,7 +164,7 @@ export default function ClubRewards() {
         <h2 id="rw-r" className="serif rw-h2">Rewards you can get</h2>
         <p className="rw-sub">Trade points for bread. It goes to your vouchers, good for 30 days.</p>
         {!rewards || !loy ? <Skeleton lines={5} /> : (
-          <ul className="rw-grid">
+          <ShowMore as="ul" className="rw-grid" initial={4} noun="rewards">
             {rewards.map((r) => {
               const short = r.points - loy.points;
               return (
@@ -179,7 +180,7 @@ export default function ClubRewards() {
                 </li>
               );
             })}
-          </ul>
+          </ShowMore>
         )}
       </section>
 
@@ -188,14 +189,14 @@ export default function ClubRewards() {
         <section className="rw-sec" aria-labelledby="rw-d">
           <h2 id="rw-d" className="serif rw-h2">Deals to claim</h2>
           {!vouchers ? <Skeleton lines={3} /> : (
-            <ul className="rw-tickets">
+            <ShowMore as="ul" className="rw-tickets" initial={2} noun="deals">
               {deals.map((v) => (
                 <Ticket key={v.id} v={v}>
                   <span />
                   <Button size="sm" variant="secondary" loading={busy === v.id} onClick={() => claim(v)} aria-label={`Claim ${v.title}`}>Claim</Button>
                 </Ticket>
               ))}
-            </ul>
+            </ShowMore>
           )}
         </section>
       )}
@@ -217,7 +218,7 @@ export default function ClubRewards() {
         {!loy ? <Skeleton lines={4} /> : !loy.history.length ? (
           <p style={{ margin: 0, fontSize: 14, color: 'var(--crust)' }}>Your points show up here after your first order.</p>
         ) : (
-          <ul className="rw-hist">
+          <ShowMore as="ul" className="rw-hist" initial={3} noun="entries">
             {loy.history.map((h) => (
               <li key={h.id}>
                 <span className="l"><b>{h.label}</b><span>{dayLabel(h.at)}</span></span>
@@ -226,7 +227,7 @@ export default function ClubRewards() {
                 </span>
               </li>
             ))}
-          </ul>
+          </ShowMore>
         )}
       </section>
 

@@ -1,6 +1,6 @@
 'use client';
 // Shared Bread Club pieces: one bag store for every screen, product cards, the product sheet and the bag bar.
-import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { useNavigate } from '@/lib/router';
 import { Button, Icon, Modal, QuantityStepper, RadioGroup } from '@/ds';
 import { useToast } from '@/components/Toasts';
@@ -27,6 +27,12 @@ function setCart(cart: Cart, saveNow = false) {
   timer = window.setTimeout(save, 300);
 }
 /** Write any pending bag change now (call before leaving for checkout). */
+if (typeof window !== 'undefined') {
+  // A change made right before a reload or tab switch is saved now, not lost with the 300 ms timer.
+  const flushNow = () => { if (timer !== undefined && state.cart) { clearTimeout(timer); timer = undefined; api.club.saveCart(state.cart); } };
+  addEventListener('pagehide', flushNow);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushNow(); });
+}
 export const flushBag = () => { clearTimeout(timer); return state.cart ? api.club.saveCart(state.cart) : Promise.resolve(undefined); };
 /** Reload the bag from the API (after reorder, redeem or checkout). */
 export const reloadBag = () => { state = { ...state, cart: undefined }; emit(); return load(); };
@@ -80,14 +86,20 @@ export function ProductTile({ product, onOpen }: { product: Product; onOpen: (p:
   );
 }
 
+/** After a control swaps (Add ↔ stepper), put focus on its replacement so keyboard users stay in place. */
+function refocus(row: HTMLElement | null, sel: string) { requestAnimationFrame(() => row?.querySelector<HTMLElement>(sel)?.focus()); }
+
 /** Menu row: photo, name, unit and price, with an Add button or a stepper once it's in the bag. */
 export function ProductRow({ product, onOpen }: { product: Product; onOpen: (p: Product) => void }) {
   const bag = useBag();
   const simple = !product.variants || product.variants.length === 1;
   const key = cartKey(product.id, product.variants?.[0].id);
+  const toast = useToast();
+  const nav = useNavigate();
+  const rowRef = useRef<HTMLLIElement>(null);
   const inBag = simple ? bag.qtyOf(key) : Object.entries(bag.cart?.qty || {}).filter(([k]) => k.startsWith(product.id + ':')).reduce((a, [, q]) => a + q, 0);
   return (
-    <li className={`clx-row${product.clubOnly ? ' is-club' : ''}`}>
+    <li ref={rowRef} className={`clx-row${product.clubOnly ? ' is-club' : ''}`}>
       <button type="button" className="clx-row__open" onClick={() => onOpen(product)}>
         <Photo base={product.image} className="clx-row__img" sizes="96px" />
         <span className="clx-row__text">
@@ -98,9 +110,11 @@ export function ProductRow({ product, onOpen }: { product: Product; onOpen: (p: 
       </button>
       <div className="clx-row__act">
         {simple && inBag > 0 ? (
-          <QuantityStepper label={product.name} labelHidden value={inBag} min={0} max={20} onChange={(v: number) => bag.set(key, v)} unit="" />
+          <QuantityStepper label={product.name} labelHidden value={inBag} min={0} max={20} unit=""
+            onChange={(v: number) => { bag.set(key, v); if (v === 0) refocus(rowRef.current, '.clx-pill-add'); }} />
         ) : (
-          <button type="button" className="clx-pill-add" onClick={() => (simple ? bag.add(key) : onOpen(product))} aria-label={simple ? `Add ${product.name} to bag` : `Choose ${product.name}`}>
+          <button type="button" className="clx-pill-add" aria-label={simple ? `Add ${product.name} to bag` : inBag ? `${inBag} in bag, choose more ${product.name}` : `Choose ${product.name}`}
+            onClick={() => { if (!simple) return onOpen(product); bag.add(key); toast({ tone: 'success', title: `${product.name} added`, description: 'It’s in your bag.', action: { label: 'View bag', onClick: () => { flushBag(); nav('/club/bag'); } } }); refocus(rowRef.current, '.ph-stepper button:last-of-type'); }}>
             {simple ? 'Add' : inBag ? `${inBag} in bag` : 'Choose'}
           </button>
         )}

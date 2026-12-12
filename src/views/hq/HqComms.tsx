@@ -11,6 +11,7 @@ import { dayLong, time } from '@/lib/format';
 import { api, type Announcement, type Feedback } from '@/services';
 import '@/styles/pages/partnerportal.css';
 import '@/styles/pages/hqcomply.css';
+import { ShowMore } from '@/components/ShowMore';
 
 const CATS: Announcement['category'][] = ['Policy', 'Product', 'Operations', 'Marketing', 'Recognition'];
 const AUD: Record<Announcement['audience'], string> = { all: 'Everyone', franchisee: 'Franchisees', branch_staff: 'Branch teams' };
@@ -46,7 +47,7 @@ export default function HqComms() {
           <section className="tile span-7" aria-labelledby="cm-posted">
             <h2 id="cm-posted" className="serif" style={{ margin: 0, fontSize: 24, fontWeight: 800 }}>Posted</h2>
             {!posts ? <Skeleton lines={8} /> : !posts.length ? <EmptyState kind="first-use" compact icon="bell" title="Nothing posted yet" description="Your first announcement will show here." /> : (
-              <ul className="list-rows">
+              <ShowMore as="ul" className="list-rows" initial={3} noun="posts" below={900}>
                 {posts.map((a) => {
                   const total = a.poll ? a.poll.results.reduce((x, y) => x + y, 0) : 0;
                   return (
@@ -82,7 +83,7 @@ export default function HqComms() {
                     </li>
                   );
                 })}
-              </ul>
+              </ShowMore>
             )}
           </section>
         </div>
@@ -140,7 +141,7 @@ function FeedbackCard({ f, allowed }: { f: Feedback; allowed: boolean }) {
       {f.status !== 'replied' && (allowed ? (
         <div className="form-grid" style={{ marginTop: 'auto' }}>
           <TextField label={`Reply to ${f.fromName}`} multiline rows={3} value={reply} error={err} onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) => setReply(e.target.value)} />
-          <div><Button size="sm" icon="check" loading={busy} onClick={send}>Send reply</Button></div>
+          <div><Button size="sm" variant="secondary" icon="check" loading={busy} onClick={send}>Send reply</Button></div>
         </div>
       ) : (
         <div style={{ marginTop: 'auto' }}><Button size="sm" variant="secondary" disabled aria-describedby="why-reply">Reply</Button></div>

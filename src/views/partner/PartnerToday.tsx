@@ -10,7 +10,8 @@ import { dayLong, pesoWhole, time } from '@/lib/format';
 import { api } from '@/services';
 import { BranchSwitcher } from './BranchSwitcher';
 import { imgFor, shortDay, stageOf, stagePill, useBranchId, useClock } from './common';
-import '@/styles/pages/partnertoday.css';
+import '@/styles/pages/partnertoday.css';
+import { ShowMore } from '@/components/ShowMore';
 
 export default function PartnerToday() {
   useTitle('Today');
@@ -92,7 +93,7 @@ export default function PartnerToday() {
       {attention.length > 0 && (
         <section className="card" aria-labelledby="att-h">
           <h2 id="att-h" className="serif" style={{ margin: 0, fontSize: 20, fontWeight: 800 }}>Needs your attention</h2>
-          <ul className="list-rows att-list">
+          <ShowMore as="ul" className="list-rows att-list" initial={5} noun="items">
             {attention.map((a) => (
               <li key={a.title} className={`att att--${a.tone}`}>
                 <a href={a.href}>
@@ -102,7 +103,7 @@ export default function PartnerToday() {
                 </a>
               </li>
             ))}
-          </ul>
+          </ShowMore>
         </section>
       )}
       {!preOpening && <a className="card" href="/partner/orders" style={{ background: 'var(--butter)' }}>

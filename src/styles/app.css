@@ -538,3 +538,62 @@ html:has(.app-frame) { scroll-padding-top: 88px; scroll-padding-bottom: 200px; }
 @media (min-width: 768px) { .pg-clubmenu .app .ph-shell__mmain { padding-bottom: 88px; } }
 /* Long labels in the 200 px side menu stay on one line. */
 @media (min-width: 768px) and (max-width: 1023px) { .app-frame .ph-shell--mobile .ph-shell__tab { gap: 10px; padding: 0 12px; font-size: 14px; white-space: nowrap; } }
+
+/* ---------- Show all: progressive disclosure with a peek ---------- */
+.sm { display: grid; gap: 8px; min-width: 0; }
+/* The last visible item fades into the ground, a hint that more sits below. */
+.sm.is-peek > :first-child { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 40px), rgba(0,0,0,.6) 100%); mask-image: linear-gradient(to bottom, #000 calc(100% - 40px), rgba(0,0,0,.6) 100%); }
+.sm__toggle { all: unset; box-sizing: border-box; justify-self: center; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 18px; border-radius: 999px; font-size: 14px; font-weight: 700; color: var(--oven, #24120c); background: #fff; box-shadow: inset 0 0 0 1.5px rgba(36,18,12,.16); cursor: pointer; transition: box-shadow 160ms, transform 160ms; }
+.sm__toggle:hover { box-shadow: inset 0 0 0 1.5px var(--oven, #24120c); }
+.sm__toggle:active { transform: scale(.98); }
+.sm__toggle:focus-visible { outline: 3px solid #f8b02c; outline-offset: 2px; }
+.sm__toggle[aria-expanded="true"] .sm__chev { transform: rotate(180deg); }
+.sm__chev { transition: transform 200ms; }
+.sm--dark .sm__toggle { color: var(--flour, #fbf5ee); background: rgba(251,245,238,.08); box-shadow: inset 0 0 0 1.5px rgba(251,245,238,.3); }
+/* Newly revealed items rise in. */
+.sm .sm-new { animation: sm-in 260ms cubic-bezier(.2,.7,.1,1) both; }
+@keyframes sm-in { from { opacity: 0; transform: translateY(6px); } }
+.sm > :first-child > :focus { outline: none; }
+.sm > :first-child > :focus-visible { outline: 3px solid #f8b02c; outline-offset: 2px; border-radius: 12px; }
+@media (prefers-reduced-motion: reduce) { .sm .sm-new, .sm__chev, .sm__toggle { animation: none; transition: none; } }
+
+/* ---------- Audit fixes: one red per screen, density, adaptive composition ---------- */
+/* Club home deals: an outline Claim, so the screen isn't a stack of black pills. */
+.pg-clubhome2 .ch-btn--line { background: transparent; color: var(--oven); box-shadow: inset 0 0 0 1.5px var(--oven); }
+.pg-clubhome2 .ch-btn--line:hover { background: rgba(36,18,12,.06); }
+/* Rewards: 3 columns on tablets, 4 on desktop, photos at 4:3 cropped where the food sits. */
+@media (min-width: 700px) { .app-frame.pg-clubrewards .rw-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .app-frame.pg-clubrewards .rw-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.app-frame.pg-clubrewards .rw-item img { aspect-ratio: 4 / 3; object-position: 62% 50%; }
+/* HQ on phones and tablets: the four KPIs as a 2 × 2 grid, not a single column. */
+@media (max-width: 999px) {
+  .hq-frame .bento { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .hq-frame .bento > .span-3 { grid-column: span 1 !important; }
+  .hq-frame .bento > :not(.span-3) { grid-column: 1 / -1 !important; }
+}
+
+/* ---------- Toasts: the app asks for bottom-center, which the design system didn't define,
+   so every toast landed below the end of the page. Above the tab and bag bars on phones. ---------- */
+.ph-toaster--bottom-center { left: 50%; transform: translateX(-50%); bottom: calc(16px + env(safe-area-inset-bottom)); }
+@media (max-width: 767px) { body:has(.app-frame .ph-shell__tabbar) .ph-toaster--bottom-center { bottom: calc(136px + env(safe-area-inset-bottom)); } }
+
+/* ---------- 44 px targets on touch screens ---------- */
+@media (pointer: coarse) {
+  .hq-frame .ph-btn, .hq-frame .ph-input, .hq-frame th button { min-height: 44px; }
+  .pg-main .tlink, .pg-main a.pin, .pg-franchise a.pin, .demo__reset { display: inline-flex; align-items: center; min-height: 44px; }
+  .ph-seg__opt, .ph-btn--sm { min-height: 44px; }
+}
+/* Franchise FAQ column may shrink below its longest question, so 320 px phones don't scroll sideways. */
+@media (max-width: 900px) { :root .pg-franchise .two { grid-template-columns: minmax(0, 1fr) !important; } :root .pg-franchise .two > * { min-width: 0; } }
+
+/* Touch: the input itself is 44 px (not just its wrapper); chips, HQ nav items and steppers too. */
+@media (pointer: coarse) {
+  .hq-frame .ph-input__control, .hq-frame select, .ph-site input.ph-input__control { min-height: 44px; }
+  .hq-frame .ph-shell__item, .ph-chip, .ph-chips button { min-height: 44px; }
+  .ph-stepper button { min-width: 44px; min-height: 44px; }
+}
+/* Phones in the apps: toasts drop from under the app bar, clear of the steppers and bars at the bottom. */
+@media (max-width: 767px) {
+  body:has(.app-frame .ph-shell__tabbar) .ph-toaster--bottom-center { top: calc(60px + env(safe-area-inset-top)); bottom: auto; }
+  html:has(.app-frame .ph-shell__tabbar) { scroll-padding-bottom: 150px; }
+}

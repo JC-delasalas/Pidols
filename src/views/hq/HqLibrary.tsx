@@ -10,7 +10,8 @@ import { useTitle } from '@/hooks/useTitle';
 import { dayLong } from '@/lib/format';
 import { api, type LibraryCategory, type LibraryDoc } from '@/services';
 import '@/styles/pages/partnerportal.css';
-import '@/styles/pages/hqcomply.css';
+import '@/styles/pages/hqcomply.css';
+import { ShowMore } from '@/components/ShowMore';
 
 const CATS: LibraryCategory[] = ['Operations', 'Recipes and specs', 'Food safety', 'Brand', 'Templates', 'Policies'];
 const AUD: Record<LibraryDoc['audience'], string> = { all: 'Everyone', franchisee: 'Franchisees' };
@@ -61,7 +62,7 @@ export default function HqLibrary() {
         <section className="tile" aria-labelledby="lib-h">
           <h2 id="lib-h" className="serif" style={{ margin: 0, fontSize: 24, fontWeight: 800 }}>Documents</h2>
           {!docs ? <Skeleton lines={8} /> : !rows.length ? <EmptyState kind="no-results" compact icon="search" title="No documents match" description="Try another word or category." /> : (
-            <ul className="cards">
+            <ShowMore as="ul" className="cards" initial={6} noun="documents">
               {rows.map((d) => {
                 const rate = Math.round((d.ackRate || 0) * 100);
                 return (
@@ -92,7 +93,7 @@ export default function HqLibrary() {
                   </li>
                 );
               })}
-            </ul>
+            </ShowMore>
           )}
         </section>
       </div>

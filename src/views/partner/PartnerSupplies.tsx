@@ -13,7 +13,8 @@ import { api, type InventoryLine, type SupplyCategory, type SupplyOrder } from '
 import { BranchSwitcher } from './BranchSwitcher';
 import { useBranchId } from './common';
 import '@/styles/pages/partnertoday.css';
-import '@/styles/pages/partnerfranchise.css';
+import '@/styles/pages/partnerfranchise.css';
+import { ShowMore } from '@/components/ShowMore';
 
 export const CATEGORY: Record<SupplyCategory, string> = { dry: 'Dry goods', dairy: 'Dairy and fats', fillings: 'Fillings', packaging: 'Packaging', cleaning: 'Cleaning' };
 const CATS = Object.keys(CATEGORY) as SupplyCategory[];
@@ -157,7 +158,7 @@ export default function PartnerSupplies() {
         {!orders ? <Skeleton lines={4} /> : !orders.length ? (
           <EmptyState compact kind="first-use" icon="truck" title="No orders yet" description="Orders you send to the commissary show up here." />
         ) : (
-          <ul className="pf-list">
+          <ShowMore as="ul" className="pf-list" initial={2} noun="orders">
             {orders.map((o) => (
               <li key={o.id} className="pf-item">
                 <div className="pf-row pf-row--between">
@@ -185,7 +186,7 @@ export default function PartnerSupplies() {
                   : <p className="locked-note">The branch team marks deliveries as received.</p>)}
               </li>
             ))}
-          </ul>
+          </ShowMore>
         )}
       </section>
     </PartnerShell>

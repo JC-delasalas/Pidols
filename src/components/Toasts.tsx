@@ -3,7 +3,7 @@ import { createContext, useCallback, useContext, useState, type ReactNode } from
 import { Toast, Toaster } from '../ds';
 
 type Tone = 'neutral' | 'success' | 'warning' | 'danger' | 'info';
-interface Item { id: number; tone: Tone; title: string; description?: string }
+interface Item { id: number; tone: Tone; title: string; description?: string; action?: { label: string; onClick: () => void } }
 const Ctx = createContext<(t: Omit<Item, 'id'>) => void>(() => undefined);
 let n = 0;
 
@@ -19,7 +19,8 @@ export function ToastProvider({ children }: { children: ReactNode }) {
     <Ctx.Provider value={push}>
       {children}
       <Toaster position="bottom-center">
-        {items.map((t) => <Toast key={t.id} tone={t.tone} title={t.title} description={t.description} onDismiss={() => dismiss(t.id)} />)}
+        {items.map((t) => <Toast key={t.id} tone={t.tone} title={t.title} description={t.description} onDismiss={() => dismiss(t.id)}
+          action={t.action ? { label: t.action.label, onClick: () => { dismiss(t.id); t.action!.onClick(); } } : undefined} />)}
       </Toaster>
     </Ctx.Provider>
   );
