@@ -8,6 +8,18 @@ export const sample = {
   logo: '/_blob/e272c6aecf69ab6df7bc0c6d5aac1099',
   logoCutout: '/_blob/dee94ecbb8a871b1eab91588606636ba',
   mascot: '/_blob/58540867a253b1b1e92a9b9c707acf1d',
+  // Brand banner (December 2026). Layers for the BrandBanner component, then ready-made covers with the logo and headline baked in.
+  banner: { desktop: '/_blob/0457bb7825a13190bcb3204664711f54', tablet: '/_blob/586f8f216f344817f2e8b27c097334dc', mobile: '/_blob/a14eaf2e23754c02f6d825d2ddb1247c', mobileFront: '/_blob/22a39c5a867d58d68f14730a07cfaef6' },
+  bannerExports: [
+    { name: 'Website, desktop', file: 'pidols-banner-web-desktop.jpg', size: '2400 × 800', ratio: '3:1', src: '/_blob/14ee107f084a457b91add8ac5445295e' },
+    { name: 'Website, tablet', file: 'pidols-banner-web-tablet.jpg', size: '1600 × 800', ratio: '2:1', src: '/_blob/b1f871a420acab7bd597318604e83dff' },
+    { name: 'Link preview (Open Graph)', file: 'pidols-banner-og-image.jpg', size: '1200 × 630', ratio: '1.91:1', src: '/_blob/caa6c264dd33acbc9e305cc1e45d017a' },
+    { name: 'Facebook cover', file: 'pidols-banner-facebook-cover.jpg', size: '1640 × 624', ratio: 'mascot and words inside the mobile safe area', src: '/_blob/7ac85ac4386809fc6e923f7a6eb3e9ac' },
+    { name: 'X header', file: 'pidols-banner-x-header.jpg', size: '1500 × 500', ratio: 'mirrored: the profile photo sits on the bread, not on Pidol', src: '/_blob/76052608369882eb91d3ee86c8d8c7ef' },
+    { name: 'LinkedIn cover', file: 'pidols-banner-linkedin-cover.jpg', size: '1584 × 396', ratio: 'mirrored, like X', src: '/_blob/2201fbcbec48bed8878976c689940851' },
+    { name: 'Website, phone', file: 'pidols-banner-web-mobile.jpg', size: '1080 × 1350', ratio: '4:5', src: '/_blob/4f1c1928fd1c1d20f5b27bb4061d31b2' },
+    { name: 'Story', file: 'pidols-banner-story.jpg', size: '1080 × 1920', ratio: '9:16', src: '/_blob/236bf3ec11b45c81ef6b3f9fc4e6a5a4' },
+  ],
   // Payment brand marks, unaltered (from each brand's published logo; replace with the files in your gateway's merchant kit when you have them)
   payLogos: { gcash: '/_blob/c211947af90059010424bbeb3fdfa172', maya: '/_blob/ead8f6092f1d2b438d9162acc6e0ef1c', visa: '/_blob/1f48a154059e701fedbd79c49188273e', mastercard: '/_blob/508fdcf58442d2d526a9d1144a2d5451' },
   // Food and store photography (AI-generated placeholders until the brand shoot). Breads are shot on surface-butter, ube on surface-ube.
