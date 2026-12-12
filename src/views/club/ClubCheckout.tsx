@@ -54,9 +54,9 @@ export default function ClubCheckout() {
   }, [products, cart?.qty]);
 
   const h1 = (text: string) => <h1 className="disp" style={{ fontSize: 38, paddingTop: 6 }}>{text}</h1>;
-  if (placed || !bag.ready || !m) return <ClubShell page="clubcheckout" active="menu" title="Checkout" subtitle="Review and pay">{h1(placed ? 'Salamat!' : 'Almost warm.')}<Skeleton lines={8} /></ClubShell>;
+  if (placed || !bag.ready || !m) return <ClubShell page="clubcheckout" title="Checkout" subtitle="Review and pay">{h1(placed ? 'Salamat!' : 'Almost warm.')}<Skeleton lines={8} /></ClubShell>;
   if (!lines.length) return (
-    <ClubShell page="clubcheckout" active="menu" title="Checkout" subtitle="Review and pay">
+    <ClubShell page="clubcheckout" title="Checkout" subtitle="Review and pay">
       {h1('Your bag is empty.')}
       <EmptyState kind="first-use" title="Nothing to check out yet" description="Pick your breads on the menu, then come back here to pay." action={<Button href="/club/menu">See the menu</Button>} />
     </ClubShell>
@@ -76,7 +76,8 @@ export default function ClubCheckout() {
   const weekend = [0, 6].includes(new Date().getDay());
   const mult = loyalty && (loyalty.tier === 'Ka-Pidol' || (loyalty.tier === 'Suki' && weekend)) ? 2 : 1;
   const earn = Math.floor(total / 10) * mult;
-  const blocked = vd.reason ? `Your voucher can’t be used yet. ${vd.reason} Or choose “No voucher”.` : '';
+  // A voucher whose minimum isn't met never blocks payment: it just isn't used on this order.
+  const blocked = '';
   const label: Record<PaymentMethod, string> = { gcash: `Pay ${peso(total)} with GCash`, maya: `Pay ${peso(total)} with Maya`, card: `Pay ${peso(total)} by card`, cash: pick ? `Reserve, pay ${peso(total)} at pickup` : `Pay ${peso(total)} in cash on delivery` };
   // Every open branch, A to Z, so members outside the first three can order too (audit finding 5).
   const BRANCHES = (allBranches || []).filter((b) => b.status === 'open' || b.id === c.branchId)
@@ -88,6 +89,7 @@ export default function ClubCheckout() {
     if (blocked) return;
     if (!pick && !address.trim()) { setAddrErr('Add the address where we should deliver.'); document.getElementById('ck-addr')?.focus(); return; }
     if (!pick && address !== (c.address ?? '')) bag.update({ address });
+    if (voucher && vd.reason) bag.update({ voucherId: undefined });
     setBusy(true);
     try {
       await flushBag();
@@ -104,7 +106,7 @@ export default function ClubCheckout() {
   };
 
   return (
-    <ClubShell page="clubcheckout" active="menu" title="Checkout" subtitle="Review and pay">
+    <ClubShell page="clubcheckout" title="Checkout" subtitle="Review and pay">
       {h1('Almost warm.')}
 
       <section className="card" aria-labelledby="when-h">
@@ -136,7 +138,7 @@ export default function ClubCheckout() {
       <section className="card" aria-labelledby="items-h">
         <div className="ck-head">
           <h2 id="items-h" className="serif ck-h">Your bag <span className="ck-n">{count} {count === 1 ? 'item' : 'items'}</span></h2>
-          <a className="edit" href="/club/menu">Add more<span className="sr-only"> from the menu</span></a>
+          <a className="edit" href="/club/bag">Edit bag</a>
         </div>
         <ul className="ck-lines">
           {lines.map((l) => (
@@ -185,7 +187,7 @@ export default function ClubCheckout() {
           <p className="ck-note">No vouchers ready to use. Claim a deal or trade points for a free treat in <a className="edit" href="/club/rewards">Rewards</a>.</p>
         )}
         <p role="status" className={voucher ? (vd.reason ? 'ck-vstat ck-vstat--warn' : 'ck-vstat') : 'sr-only'}>
-          {voucher ? (vd.reason ? <><Icon name="circle-alert" size={18} />{vd.reason}</> : <><Icon name="circle-check" size={18} />{voucher.title}: {peso(vd.off)} off this order.</>) : ''}
+          {voucher ? (vd.reason ? <><Icon name="circle-alert" size={18} />{vd.reason} Until then it isn’t used, and you can still pay.</> : <><Icon name="circle-check" size={18} />{voucher.title}: {peso(vd.off)} off this order.</>) : ''}
         </p>
       </section>
 
@@ -212,7 +214,7 @@ export default function ClubCheckout() {
         <p className="ck-when"><Icon name={pick ? 'store' : 'truck'} size={18} />{pick ? 'Pick up' : 'Delivery'} tomorrow, {c.slotTime}. {pick ? branchName : `From ${branchName}`}.</p>
         <dl className="ck-tots">
           <div className="tot"><dt>Subtotal, {count} {count === 1 ? 'item' : 'items'}</dt><dd className="num">{peso(subtotal)}</dd></div>
-          {voucher && <div className={`tot tot-in${vd.off ? ' ck-save' : ''}`}><dt>Voucher, {voucher.title}</dt><dd className="num">{vd.off ? `−${peso(vd.off)}` : 'Can’t use yet'}</dd></div>}
+          {voucher && <div className={`tot tot-in${vd.off ? ' ck-save' : ''}`}><dt>Voucher, {voucher.title}</dt><dd className="num">{vd.off ? `−${peso(vd.off)}` : 'Not used'}</dd></div>}
           {pts > 0 && <div className="tot tot-in ck-save"><dt>Points, {pts}</dt><dd className="num">−{peso(pts / 10)}</dd></div>}
           <div className="tot ck-total"><dt>Total</dt><dd className="num">{peso(total)}</dd></div>
         </dl>

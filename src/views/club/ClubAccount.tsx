@@ -11,7 +11,7 @@ import { useApi } from '../../hooks/useApi';
 import { useTitle } from '../../hooks/useTitle';
 import { dayLabel, peso } from '../../lib/format';
 import { api, ROLE_LABEL, type Membership, type Product } from '../../services';
-import { BagBar, ProductSheet, ProductTile, useBag } from './parts';
+import { ProductSheet, ProductTile, useBag } from './parts';
 import { STATUS_PILL } from './status';
 import '../../styles/pages/clubaccount.css';
 
@@ -147,7 +147,6 @@ export default function ClubAccount() {
       </div>
       <div style={{ display: 'flex', justifyContent: 'center' }}><InstallButton /></div>
       <p style={{ margin: 0, textAlign: 'center', fontSize: 12, color: 'var(--crust)' }}>Pidol's Bakeshop app, version 1.0</p>
-      <BagBar />
       <ProductSheet product={sheet} onClose={() => setSheet(null)} />
     </ClubShell>
   );

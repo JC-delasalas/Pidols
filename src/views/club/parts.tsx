@@ -150,17 +150,34 @@ export function ProductSheet({ product, onClose }: { product: Product | null; on
   );
 }
 
+// ---------------- Bag button (app bar, every Club page) ----------------
+/** Always visible, even when the bag is empty, so the bag is never more than one tap away. */
+export function BagButton() {
+  const bag = useBag();
+  const nav = useNavigate();
+  return (
+    <a href="/club/bag" className="clx-bagbtn" onClick={async (e) => { e.preventDefault(); await flushBag(); nav('/club/bag'); }}>
+      <svg viewBox="0 0 24 24" width={22} height={22} fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M6 7h12l1 13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1L6 7Z" /><path d="M9 10V6a3 3 0 0 1 6 0v4" />
+      </svg>
+      <span className="clx-bagbtn__label">Bag</span>
+      {bag.count > 0 && <span className="clx-bagbtn__n num">{bag.count}</span>}
+      <span className="sr-only">{bag.count ? ` ${bag.count === 1 ? 'item' : 'items'}, ${peso(bag.subtotal)}` : ', empty'}</span>
+    </a>
+  );
+}
+
 // ---------------- Bag bar ----------------
-/** Floats above the tab bar whenever the bag has something in it. */
-export function BagBar({ label = 'View bag' }: { label?: string }) {
+/** Floats above the tab bar on the menu whenever the bag has something in it. Opens the bag. */
+export function BagBar() {
   const bag = useBag();
   const nav = useNavigate();
   if (!bag.count) return null;
   return (
     <div className="clx-bagbar" role="region" aria-label="Your bag">
-      <span className="clx-bagbar__count" aria-live="polite"><Icon name="package" size={18} />{bag.count} {bag.count === 1 ? 'item' : 'items'}</span>
-      <button type="button" className="clx-bagbar__go" onClick={async () => { await flushBag(); nav('/club/checkout'); }}>
-        {label} <b className="num">{peso(bag.subtotal)}</b>
+      <span className="clx-bagbar__count" aria-live="polite">{bag.count} {bag.count === 1 ? 'item' : 'items'}</span>
+      <button type="button" className="clx-bagbar__go" onClick={async () => { await flushBag(); nav('/club/bag'); }}>
+        View bag <b className="num">{peso(bag.subtotal)}</b>
       </button>
     </div>
   );
