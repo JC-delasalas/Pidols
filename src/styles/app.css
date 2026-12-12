@@ -608,3 +608,24 @@ html:has(.app-frame) { scroll-padding-top: 88px; scroll-padding-bottom: 200px; }
   .pg-franchise header.hero nav.wrap { gap: 10px !important; }
   .pg-franchise header.hero nav.wrap > div:last-child { gap: 8px !important; }
 }
+
+/* ---------- Install card on sign-in, and the install steps ---------- */
+.inst-card { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 14px 14px 14px 16px; border-radius: 20px; background: var(--oven, #24120c); color: var(--flour, #fbf5ee); box-shadow: 0 14px 30px -18px rgba(36,18,12,.7); }
+.inst-card__icon { width: 48px; height: 48px; border-radius: 12px; display: block; }
+.inst-card__text { min-width: 0; }
+.inst-card__title { margin: 0; font-size: 16px; font-weight: 800; line-height: 1.25; }
+.inst-card__sub { margin: 2px 0 0; font-size: 13px; line-height: 1.4; color: var(--flour-mute, #e9dccd); }
+.inst-card__btn { all: unset; box-sizing: border-box; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 18px; border-radius: 999px; background: var(--butter, #f0b04f); color: var(--oven, #24120c); font-weight: 800; font-size: 15px; cursor: pointer; transition: transform 160ms, filter 160ms; }
+.inst-card__btn:hover { filter: brightness(1.05); }
+.inst-card__btn:active { transform: scale(.97); }
+.inst-card__btn:focus-visible { outline: 3px solid #f8b02c; outline-offset: 3px; }
+@media (max-width: 380px) {
+  .inst-card { grid-template-columns: 40px minmax(0, 1fr); }
+  .inst-card__icon { width: 40px; height: 40px; }
+  .inst-card__btn { grid-column: 1 / -1; justify-content: center; }
+}
+.inst-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.inst-step { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 12px; align-items: center; font-size: 15px; line-height: 1.45; }
+.inst-step__ico { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: #f3e6d8; color: var(--oven, #24120c); }
+.inst-step__n { font-weight: 800; }
+@media (prefers-reduced-motion: reduce) { .inst-card__btn { transition: none; } }

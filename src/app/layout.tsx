@@ -34,6 +34,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en-PH">
       <body>
+        {/* Runs before the app loads: keeps the browser's one-time install offer for the Install buttons. */}
+        <script dangerouslySetInnerHTML={{ __html: "addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__pidolsInstall=e});addEventListener('appinstalled',function(){window.__pidolsInstall=null;window.__pidolsInstalled=true})" }} />
         <noscript><p className="noscript">Pidol’s needs JavaScript turned on to order bread and use the partner apps.</p></noscript>
         <Suspense fallback={null}>
           <Providers>{children}</Providers>

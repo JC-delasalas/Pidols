@@ -6,6 +6,8 @@ import { NetworkStatus } from '@/components/NetworkStatus';
 import { RouteFocus } from '@/components/RouteFocus';
 import { ToastProvider } from '@/components/Toasts';
 import { UpdatePrompt } from '@/components/UpdatePrompt';
+// Loaded with the app so the browser's one-time install offer is caught before any Install button mounts.
+import '@/components/InstallPrompt';
 
 /**
  * Same-origin <a href="/…"> links in the views go through the Next.js router (no full reload),
