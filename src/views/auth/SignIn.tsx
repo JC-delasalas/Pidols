@@ -5,6 +5,7 @@ import { useNavigate, useSearchParams } from '@/lib/router';
 import { safeNext } from '@/lib/safeNext';
 import { useAuth } from '../../auth/AuthContext';
 import { DemoAccounts } from '../../components/DemoAccounts';
+import { InstallCard } from '../../components/InstallPrompt';
 import { SkipLink } from '../../components/SkipLink';
 import { PoweredByVelxsyra, VelxsyraButton } from '../../components/Velxsyra';
 import { Checkbox, SegmentedControl, TextField , Logo } from '../../ds';
@@ -55,6 +56,8 @@ export default function SignIn() {
             <h1 className="disp" style={{ fontSize: 64 }}>Welcome back,<br />Ka‑Pidol.</h1>
             <p style={{ margin: 0, fontSize: 18, color: 'var(--crust)' }}>Who's signing in?</p>
           </div>
+          <InstallCard title={c ? 'Get the Bread Club app' : 'Get the partner app'}
+            text={c ? 'Order and track your bread from your home screen. No app store needed.' : 'Open your stores from your home screen. No app store needed.'} />
           {session && (
             <p className="signed-in-note" role="status">
               You’re signed in as <b>{session.user.name}</b>. <button type="button" className="linkish" onClick={() => nav(homeFor(session.user.role))}>Go to my app</button>
