@@ -630,21 +630,32 @@ html:has(.app-frame) { scroll-padding-top: 88px; scroll-padding-bottom: 200px; }
 .inst-step__n { font-weight: 800; }
 @media (prefers-reduced-motion: reduce) { .inst-card__btn { transition: none; } }
 
-/* ---------- Download for Android (APK) ---------- */
-.apk-dl { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 6px 18px 6px 14px; border-radius: 14px; text-decoration: none; transition: transform 160ms, box-shadow 160ms; }
-.apk-dl--light { background: var(--oven, #24120c); color: var(--flour, #fbf5ee); }
-.apk-dl--dark { background: rgba(251,245,238,.1); color: #fff; box-shadow: inset 0 0 0 1.5px rgba(251,245,238,.45); }
-.apk-dl:hover { transform: translateY(-1px); }
-.apk-dl:active { transform: scale(.98); }
-.apk-dl:focus-visible { outline: 3px solid #f8b02c; outline-offset: 3px; }
-.apk-dl svg { color: #3ddc84; flex: none; }
-.apk-dl__text { display: grid; line-height: 1.15; text-align: left; }
-.apk-dl__text b { font-size: 15px; font-weight: 800; }
-.apk-dl__text small { font-size: 12px; opacity: .85; }
-.apk-dl--compact { min-height: 44px; padding: 4px 14px 4px 10px; }
-.pg-signin .apk-dl { align-self: flex-start; }
-@media (prefers-reduced-motion: reduce) { .apk-dl { transition: none; } }
-/* Page link colours must not reach the download button's text. */
-:root a.apk-dl--light, :root a.apk-dl--light:visited { color: var(--flour, #fbf5ee); }
-:root a.apk-dl--dark, :root a.apk-dl--dark:visited { color: #fff; }
-:root a.apk-dl .apk-dl__text b, :root a.apk-dl .apk-dl__text small { color: inherit; }
+
+/* ---------- Get the app: one install pattern ----------
+   The install card (.inst-card) is the one in-page call to install: sign-in, home page, Me / Account.
+   .app-dl is its short form for the top navbar, the footer and the phone menu. */
+.inst-card--on-dark { box-shadow: inset 0 0 0 1.5px rgba(251,245,238,.22), 0 18px 36px -20px rgba(0,0,0,.6); }
+.inst-card--row { flex: 1 1 100%; max-width: 560px; margin-top: 8px; }
+.app-dl { all: unset; box-sizing: border-box; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px;
+  font-weight: 700; font-size: 15px; line-height: 1; cursor: pointer; white-space: nowrap; color: inherit; transition: background-color 160ms, box-shadow 160ms, transform 160ms; }
+.app-dl:hover { transform: translateY(-1px); }
+.app-dl:active { transform: scale(.98); }
+.app-dl:focus-visible { outline: 3px solid #f8b02c; outline-offset: 3px; }
+.app-dl--nav { color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.55); background: rgba(36,18,12,.18); backdrop-filter: blur(6px); }
+.app-dl--nav:hover { background: rgba(36,18,12,.3); }
+.app-dl--nav.app-dl--on-light { color: var(--oven, #24120c); box-shadow: inset 0 0 0 1.5px rgba(36,18,12,.35); background: rgba(255,255,255,.35); }
+.app-dl--footer { color: var(--flour, #fbf5ee); box-shadow: inset 0 0 0 1.5px rgba(251,245,238,.4); font-size: 14px; }
+.app-dl--footer:hover { background: rgba(251,245,238,.08); }
+.app-dl--menu { width: 100%; justify-content: flex-start; border-radius: 12px; padding: 0 14px; color: inherit; font-weight: 800; }
+.mnav__app { border-top: 1px solid rgba(36,18,12,.12); margin-top: 4px; padding-top: 4px; }
+/* Phones: the navbar is tight, so the app link lives in the menu there. */
+@media (max-width: 600px) { .app-dl--nav { display: none; } }
+@media (prefers-reduced-motion: reduce) { .app-dl { transition: none; } }
+/* The Install button is a link on Android (it downloads the APK): page link colours must not reach it. */
+:root a.inst-card__btn, :root a.inst-card__btn:visited { color: var(--oven, #24120c); text-decoration: none; }
+/* The install card keeps its own type and layout on every page (page heading and image rules must not reach it). */
+:root .inst-card { text-align: left; }
+:root .inst-card .inst-card__title { font-family: var(--font-sans, "Plus Jakarta Sans", system-ui, sans-serif) !important; font-size: 16px !important; font-weight: 800 !important; line-height: 1.25 !important; letter-spacing: 0 !important; margin: 0 !important; color: var(--flour, #fbf5ee) !important; text-transform: none !important; max-width: none !important; }
+:root .inst-card .inst-card__sub { font-size: 13px !important; line-height: 1.4 !important; margin: 2px 0 0 !important; max-width: none !important; }
+:root .inst-card .inst-card__icon { width: 48px !important; height: 48px !important; min-width: 0 !important; min-height: 0 !important; max-width: 48px !important; max-height: 48px !important; aspect-ratio: 1 / 1 !important; align-self: center !important; object-fit: cover !important; border-radius: 12px !important; margin: 0 !important; position: static !important; transform: none !important; inset: auto !important; }
+@media (max-width: 380px) { :root .inst-card .inst-card__icon { width: 40px !important; height: 40px !important; } }

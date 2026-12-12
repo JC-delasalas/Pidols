@@ -3,8 +3,7 @@
 import { useState, type ReactNode } from 'react';
 import { useNavigate } from '@/lib/router';
 import { useAuth } from '../../auth/AuthContext';
-import { InstallButton } from '@/components/pwa/InstallPrompt';
-import { AndroidDownload } from '@/components/pwa/AndroidDownload';
+import { InstallCard } from '@/components/pwa/InstallPrompt';
 import { ClubShell } from '@/components/layout/Shells';
 import { useToast } from '@/components/feedback/Toasts';
 import { StatusPill, Switch } from '@/design-system';
@@ -146,7 +145,7 @@ export default function ClubAccount() {
           <svg viewBox="0 0 24 24" aria-hidden="true" style={{ stroke: 'var(--red-ink)' }}><path d="M15 4h4v16h-4" /><path d="M10 8l-4 4 4 4M6 12h10" /></svg><span className="t"><b>Sign out</b></span>
         </button>
       </div>
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, justifyContent: 'center' }}><AndroidDownload /><InstallButton /></div>
+      <InstallCard />
       <p style={{ margin: 0, textAlign: 'center', fontSize: 12, color: 'var(--crust)' }}>Pidol's Bakeshop app, version 1.0</p>
       <ProductSheet product={sheet} onClose={() => setSheet(null)} />
     </ClubShell>

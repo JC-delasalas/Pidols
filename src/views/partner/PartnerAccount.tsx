@@ -1,8 +1,7 @@
 'use client';
 // Partner app · Account: profile, branches, role and sign out
 import { useAuth } from '@/auth/AuthContext';
-import { InstallButton } from '@/components/pwa/InstallPrompt';
-import { AndroidDownload } from '@/components/pwa/AndroidDownload';
+import { InstallCard } from '@/components/pwa/InstallPrompt';
 import { PartnerShell } from '@/components/layout/Shells';
 import { Avatar, Button } from '@/design-system';
 import { useApi } from '@/hooks/useApi';
@@ -50,8 +49,7 @@ export default function PartnerAccount() {
       <section className="card" aria-labelledby="ap-h">
         <h2 id="ap-h" className="serif" style={{ margin: 0, fontSize: 20, fontWeight: 800 }}>This device</h2>
         <p style={{ margin: 0, fontSize: 14 }}>Install the app on the branch tablet so the team can keep working when the internet drops.</p>
-        <AndroidDownload />
-        <InstallButton />
+        <InstallCard text="Today’s sales, bake plan and Club orders on your phone. Free, no app store needed." />
         <Button variant="danger" icon="log-out" onClick={async () => { await signOut(); nav('/signin', { replace: true }); }}>Sign out</Button>
       </section>
     </PartnerShell>

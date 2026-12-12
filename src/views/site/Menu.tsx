@@ -2,7 +2,7 @@
 // The full menu page, from the Menu design canvas. Items and prices are the Manila Depot menu in the design's renderVals().
 import { useEffect, useRef, useState } from 'react';
 import { useAuth } from '../../auth/AuthContext';
-import { InstallButton } from '@/components/pwa/InstallPrompt';
+import { AppDownloadLink, InstallCard } from '@/components/pwa/InstallPrompt';
 import { SkipLink } from '@/components/layout/SkipLink';
 import { PoweredByVelxsyra } from '@/components/auth/Velxsyra';
 import { Logo, SiteFooter } from '@/design-system';
@@ -157,6 +157,7 @@ function SiteMenu({ signedIn, home }: { signedIn: boolean; home: string }) {
           {NAV.map(([href, label]) => <li key={href}><a href={href} aria-current={href === '/menu' ? 'page' : undefined} onClick={() => setOpen(false)}>{label}</a></li>)}
           {SHOW_FRANCHISE_CTA && <li><a href="/franchise">Become a franchisee</a></li>}
           <li><a href={home}>{signedIn ? 'Open my app' : 'Sign in'}</a></li>
+          <li className="mnav__app"><AppDownloadLink className="app-dl--menu" /></li>
         </ul>
       )}
     </div>
@@ -181,6 +182,7 @@ export default function Menu() {
             </div>
             <div className="navend">
               <SiteMenu signedIn={!!session} home={home} />
+              <AppDownloadLink className="app-dl--nav app-dl--on-light" />
               <a className="navl dark signin" href={home}>{session ? 'Open my app' : 'Sign in'}</a>
               {SHOW_FRANCHISE_CTA && <a className="btn btn-red navcta ph-sheen" href="/franchise">Become a franchisee</a>}
             </div>
@@ -318,7 +320,7 @@ export default function Menu() {
               columns={FOOTER_COLUMNS}
               legal={<>
                 <span>© 2026 Pidol's Bakeshop. Prices are from Pidol's Manila Depot and can differ by branch. Food photos are placeholders until the brand shoot. <a href="/privacy">Privacy notice</a></span>
-                <span className="foot-legal__end"><InstallButton className="install-btn install-btn--dark" /><PoweredByVelxsyra /></span>
+                <span className="foot-legal__end"><AppDownloadLink className="app-dl--footer" /><PoweredByVelxsyra /></span>
               </>}
             />
           </div>

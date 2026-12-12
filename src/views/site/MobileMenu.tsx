@@ -1,4 +1,5 @@
 'use client';
+import { AppDownloadLink } from '@/components/pwa/InstallPrompt';
 import { SHOW_FRANCHISE_CTA } from '../../lib/flags';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 
@@ -37,6 +38,7 @@ export function MobileMenu({ signedIn, home, links = LINKS, signInLabel = 'Sign 
         <ul id="mnav-panel" className="mnav__panel" ref={panel}>
           {links.map(([href, label]) => <li key={href}><a href={href} onClick={() => setOpen(false)}>{label}</a></li>)}
           <li><a href={home} onClick={() => setOpen(false)}>{signedIn ? 'Open my app' : signInLabel}</a></li>
+          <li className="mnav__app"><AppDownloadLink className="app-dl--menu" /></li>
         </ul>
       )}
     </div>

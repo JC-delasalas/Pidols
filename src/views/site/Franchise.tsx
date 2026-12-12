@@ -9,6 +9,7 @@ import { useTitle } from '../../hooks/useTitle';
 import { homeFor } from '../../services';
 import { ApplyForm, emptyForm, type ApplyFormState } from './ApplyForm';
 import { MobileMenu } from './MobileMenu';
+import { AppDownloadLink } from '@/components/pwa/InstallPrompt';
 import '../../styles/pages/franchise.css';
 
 type PkgId = 'counter' | 'store' | 'depot';
@@ -54,6 +55,7 @@ export default function Franchise() {
             <div style={{display: 'flex', gap: 20, alignItems: 'center'}}>
               <MobileMenu signedIn={!!session} home={session ? homeFor(session.user.role) : '/signin'} signInLabel="Partner sign in"
                 links={[['/', 'Home'], ['/menu', 'Menu'], ['#packages', 'Packages'], ['#support', 'What you get'], ['#steps', 'How it works'], ['#faq', 'Questions']]} />
+              <AppDownloadLink className="app-dl--nav" />
               {session ? <a className="navl signin" href={homeFor(session.user.role)}>Open my app</a> : <a className="navl signin hide-sm" href="/signin">Partner sign in</a>}
               <a className="btn btn-red" href="#apply" style={{height: 48, padding: '0 22px', fontSize: 15}}>Apply now</a>
             </div>
@@ -176,7 +178,7 @@ export default function Franchise() {
           <div className="wrap" style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 24, flexWrap: 'wrap'}}>
             <Logo variant="badge" size={96} src="/img/logo/mascot-badge-320.webp" href="/" alt="Pidol's Bakeshop home" />
             <p style={{margin: 0, fontSize: 13, maxWidth: 640}}>© 2026 Pidol's Bakeshop. Package prices and inclusions follow the signed Franchise Agreement. <a href="/privacy" style={{color: 'inherit', textDecoration: 'underline'}}>Privacy notice</a></p>
-            <PoweredByVelxsyra />
+            <span style={{display: 'inline-flex', alignItems: 'center', gap: 16, flexWrap: 'wrap'}}><AppDownloadLink className="app-dl--footer" /><PoweredByVelxsyra /></span>
           </div>
         </footer>
       </div>
