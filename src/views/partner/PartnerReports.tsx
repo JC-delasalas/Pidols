@@ -75,9 +75,10 @@ export default function PartnerReports() {
         {error ? <EmptyState compact kind="error" title="Couldn’t load the reports" description={error.message} /> : !units ? <Skeleton lines={8} /> : !units.length ? (
           <EmptyState compact icon="trending-up" title="No sales yet" description="Reports start after your first day of sales." />
         ) : (
+          <>{many && <p className="pb-note">“Best” and “Needs attention” compare your branches. Swipe the table sideways to see every branch.</p>}
           <div className="tbl-wrap" tabIndex={0} role="region" aria-labelledby="cmp-cap">
             <table className="tbl pb-tbl">
-              <caption id="cmp-cap">Metrics as rows, branches as columns.{many ? ' “Best” and “Needs attention” compare your branches.' : ''}</caption>
+              <caption id="cmp-cap">Metrics as rows, branches as columns.</caption>
               <thead>
                 <tr><th scope="col">Metric</th>{units.map((u) => <th key={u.branchId} scope="col">{u.name}</th>)}</tr>
               </thead>
@@ -102,7 +103,7 @@ export default function PartnerReports() {
                 ))}
               </tbody>
             </table>
-          </div>
+          </div></>
         )}
       </section>
 

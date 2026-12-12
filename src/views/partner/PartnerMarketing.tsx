@@ -13,6 +13,7 @@ import { BranchSwitcher } from './BranchSwitcher';
 import { useBranchId } from './common';
 import '@/styles/pages/partnertoday.css';
 import '@/styles/pages/partnerbiz.css';
+import { ShowMore } from '@/components/ShowMore';
 
 const LEAD_STATUS: { value: Lead['status']; label: string }[] = [
   { value: 'new', label: 'New' }, { value: 'contacted', label: 'Contacted' }, { value: 'quoted', label: 'Quoted' }, { value: 'won', label: 'Won' }, { value: 'lost', label: 'Lost' },
@@ -110,8 +111,9 @@ export default function PartnerMarketing() {
         <h2 id="tpl-h" className="serif pb-h2">Approved campaigns</h2>
         <p className="pb-sub">Made by HQ. Make a local version with your price, hours and dates; HQ approves it before it goes out.</p>
         {!templates ? <Skeleton lines={6} /> : (
-          <ul className="pb-list">
-            {templates.map((t) => (
+          <ShowMore items={templates} phone={2} desktop={6} noun="campaigns">{(vis) => (
+<ul className="pb-list">
+            {vis.map((t) => (
               <li key={t.id} className="pb-box">
                 <img className="pb-promo-img" src={`${t.image}-640.webp`} alt="" loading="lazy" />
                 <h3 className="pb-h3">{t.title}</h3>
@@ -122,6 +124,7 @@ export default function PartnerMarketing() {
               </li>
             ))}
           </ul>
+)}</ShowMore>
         )}
       </section>
       <section aria-labelledby="promo-h" className="pb-stack">

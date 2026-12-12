@@ -11,6 +11,7 @@ import { api } from '@/services';
 import { BranchSwitcher } from './BranchSwitcher';
 import { imgFor, shortDay, stageOf, stagePill, useBranchId, useClock } from './common';
 import '@/styles/pages/partnertoday.css';
+import { ShowMore } from '@/components/ShowMore';
 
 export default function PartnerToday() {
   useTitle('Today');
@@ -92,8 +93,9 @@ export default function PartnerToday() {
       {attention.length > 0 && (
         <section className="card" aria-labelledby="att-h">
           <h2 id="att-h" className="serif" style={{ margin: 0, fontSize: 20, fontWeight: 800 }}>Needs your attention</h2>
-          <ul className="list-rows att-list">
-            {attention.map((a) => (
+          <ShowMore items={attention} phone={3} desktop={5} noun="alerts">{(vis) => (
+<ul className="list-rows att-list">
+            {vis.map((a) => (
               <li key={a.title} className={`att att--${a.tone}`}>
                 <a href={a.href}>
                   <span className="att__ico" aria-hidden="true"><Icon name={a.icon} size={20} /></span>
@@ -103,6 +105,7 @@ export default function PartnerToday() {
               </li>
             ))}
           </ul>
+)}</ShowMore>
         </section>
       )}
       {!preOpening && <a className="card" href="/partner/orders" style={{ background: 'var(--butter)' }}>

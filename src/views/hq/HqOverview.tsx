@@ -119,7 +119,8 @@ export default function HqOverview() {
               </div>
             </section>
             <div className="tile span-12" style={{ padding: 10 }}>
-              <DataTable caption="Branches" columns={BRANCH_COLS} rows={br} selectable={false} height={360} />
+              <DataTable caption="Branches" columns={BRANCH_COLS} rows={br.slice(0, 8)} selectable={false} />
+              {br.length > 8 && <a className="lnk hq-more" href="/hq/branches">See all {br.length} branches</a>}
             </div>
           </div>
         )}

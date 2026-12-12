@@ -28,7 +28,7 @@ export default function HqBranches() {
         </div>
         <p role="status" aria-live="polite" style={{ margin: 0, fontSize: 14 }}>{o ? `${rows.length} of ${o.branches.length} branches` : ''}</p>
         <div className="tile" style={{ padding: 10 }}>
-          {o ? <DataTable caption="Branches" columns={BRANCH_COLS} rows={rows} selectable={false} height={560} /> : <Skeleton lines={8} />}
+          {o ? <DataTable caption="Branches" columns={BRANCH_COLS} rows={rows} selectable={false} /> : <Skeleton lines={8} />}
         </div>
       </div>
     </HqShell>

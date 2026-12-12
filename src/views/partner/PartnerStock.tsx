@@ -14,6 +14,10 @@ import { useBranchId, useClock } from './common';
 import { StockPill } from './PartnerSupplies';
 import '@/styles/pages/partnertoday.css';
 import '@/styles/pages/partnerfranchise.css';
+import { ShowMore } from '@/components/ShowMore';
+
+// Out and low items first, so the collapsed list is the useful one.
+const RANK: Record<string, number> = { out: 0, low: 1, reorder: 1 };
 
 const daysLeftText = (i: InventoryLine) => (i.onHand <= 0 ? 'None left' : i.dailyUse <= 0 ? 'Barely used' : i.daysLeft < 1 ? 'Runs out today' : `About ${i.daysLeft} ${i.daysLeft === 1 ? 'day' : 'days'} left`);
 const countedWhen = (iso: string) => (new Date(iso).toDateString() === new Date().toDateString() ? `today, ${time(iso)}` : `${dayLabel(iso)}, ${time(iso)}`);
@@ -68,14 +72,16 @@ export default function PartnerStock() {
           <EmptyState compact kind="done" icon="circle-check" title="All stocked up" description="Every supply is above its reorder point." />
         ) : (
           <>
-            <ul className="pf-list">
-              {restock.map((i) => (
+            <ShowMore items={restock} phone={3} desktop={6} noun="items">{(vis) => (
+<ul className="pf-list">
+              {vis.map((i) => (
                 <li key={i.id} className="pf-item">
                   <div className="pf-row pf-row--between"><span className="pf-item__name">{i.name}</span><StockPill status={i.status} /></div>
                   <p className="pf-sub num">On hand <b>{i.onHand}</b>, reorder at {i.reorderPoint} ({i.unit}). {daysLeftText(i)} at current use.</p>
                 </li>
               ))}
             </ul>
+)}</ShowMore>
             <div><Button href="/partner/supplies?prefill=low" icon="truck">Order what’s low</Button></div>
           </>
         )}
@@ -86,20 +92,22 @@ export default function PartnerStock() {
           options={[{ value: 'all', label: 'All' }, { value: 'core', label: 'Core' }, { value: 'low', label: 'Low' }]} />
         <p className="pf-sub" role="status">{inv ? `Showing ${shown.length} ${shown.length === 1 ? 'item' : 'items'}` : 'Loading…'}</p>
         {!inv ? <Skeleton lines={5} /> : (
-          <ul className="pf-list">
-            {shown.map((i) => (
+          <ShowMore items={[...shown].sort((a, b) => (RANK[a.status] ?? 9) - (RANK[b.status] ?? 9))} phone={6} desktop={10} noun="items">{(vis) => (
+<ul className="pf-list">
+            {vis.map((i) => (
               <li key={i.id} className="pf-item">
                 <div className="pf-row pf-row--between">
                   <span className="pf-item__name">{i.name}{i.core && <span className="pf-sub" style={{ fontWeight: 400 }}> · core</span>}</span>
                   <StockPill status={i.status} />
                 </div>
                 <div className="pf-row pf-row--between">
-                  <span className="pf-sub num"><b>{i.onHand}</b> {i.unit} on hand, par {i.par}.<br />Counted {countedWhen(i.countedAt)}{i.countedBy ? ` by ${i.countedBy}` : ''}.</span>
+                  <span className="pf-sub num" title={i.countedBy ? `Counted by ${i.countedBy}` : undefined}><b>{i.onHand}</b> {i.unit} on hand · par {i.par} · counted {countedWhen(i.countedAt)}</span>
                   {operate && <Button variant="secondary" size="sm" icon="pencil" aria-label={`Count ${i.name}`} onClick={() => openCount(i)}>Count</Button>}
                 </div>
               </li>
             ))}
           </ul>
+)}</ShowMore>
         )}
         {!operate && <p className="locked-note">Only the branch team or franchisee can record a stock count.</p>}
       </section>
@@ -141,14 +149,16 @@ export default function PartnerStock() {
       <section className="card" aria-labelledby="wh-h">
         <h2 id="wh-h" className="serif" style={{ margin: 0, fontSize: 20, fontWeight: 800 }}>Logged today</h2>
         {wastage?.length ? (
-          <ul className="list-rows">
-            {wastage.map((w) => (
+          <ShowMore items={wastage} phone={3} desktop={5} noun="entries">{(vis) => (
+<ul className="list-rows">
+            {vis.map((w) => (
               <li key={w.id}>
                 <span className="grow"><b>{w.qty} × {shelf?.find((s) => s.id === w.productId)?.name || w.productId}</b><br /><span style={{ fontSize: 13, color: 'var(--crust)' }}>{w.reason}, {time(w.at)}, {w.by}</span></span>
                 <span className="num" style={{ fontWeight: 700 }}>{peso(w.value)}</span>
               </li>
             ))}
           </ul>
+)}</ShowMore>
         ) : <p style={{ margin: 0 }}>{wastage ? 'Nothing logged yet today.' : 'Loading…'}</p>}
         <div><StatusPill status="synced" size="sm" /></div>
       </section>

@@ -13,6 +13,7 @@ import { BranchSwitcher } from './BranchSwitcher';
 import { useBranchId } from './common';
 import '@/styles/pages/partnertoday.css';
 import '@/styles/pages/partnerfranchise.css';
+import { ShowMore } from '@/components/ShowMore';
 
 const DAY = 864e5;
 type Tone = 'success' | 'warning' | 'danger' | 'info' | 'neutral';
@@ -161,7 +162,9 @@ export default function PartnerCompliance() {
           {!docs ? <Skeleton lines={3} /> : !s.list.length ? (
             <EmptyState compact kind="first-use" icon="file-text" title="Nothing here yet" description="HQ adds the documents this branch needs." />
           ) : (
-            <ul className="pf-list">{s.list.map((d) => <DocRow key={d.id} d={d} operate={operate} onUpload={openUpload} contract={s.contract} />)}</ul>
+            <ShowMore items={s.list} phone={3} desktop={99} noun="documents">{(vis) => (
+<ul className="pf-list">{vis.map((d) => <DocRow key={d.id} d={d} operate={operate} onUpload={openUpload} contract={s.contract} />)}</ul>
+)}</ShowMore>
           )}
         </section>
       ))}

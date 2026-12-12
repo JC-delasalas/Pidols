@@ -11,6 +11,7 @@ import { api, type Announcement, type Feedback } from '@/services';
 import { useBranchId } from './common';
 import '@/styles/pages/partnertoday.css';
 import '@/styles/pages/partnerbiz.css';
+import { ShowMore } from '@/components/ShowMore';
 
 const TOPICS: Feedback['topic'][] = ['Product', 'Supply', 'Systems', 'Marketing', 'Other'];
 
@@ -130,8 +131,9 @@ export default function PartnerNews() {
       <section className="card" aria-labelledby="ann-h">
         <h2 id="ann-h" className="serif pb-h2">Announcements</h2>
         {!news ? <Skeleton lines={6} /> : !news.length ? <EmptyState compact icon="bell" title="No announcements yet" /> : (
-          <ul className="list-rows">
-            {news.map((a) => {
+          <ShowMore items={news} phone={3} desktop={5} noun="announcements">{(vis) => (
+<ul className="list-rows">
+            {vis.map((a) => {
               const isOpen = open === a.id;
               return (
                 <li key={a.id} style={{ flexDirection: 'column', alignItems: 'stretch', gap: 8 }}>
@@ -160,13 +162,16 @@ export default function PartnerNews() {
               );
             })}
           </ul>
+)}</ShowMore>
         )}
       </section>
 
       <section className="card" aria-labelledby="poll-h">
         <h2 id="poll-h" className="serif pb-h2">Polls</h2>
         {!news ? <Skeleton lines={4} /> : !polls.length ? <p className="pb-sub">No open polls right now.</p> : (
-          <ul className="pb-list">{polls.map((a) => <Poll key={a.id} a={a} />)}</ul>
+          <ShowMore items={polls} phone={1} desktop={2} noun="polls">{(vis) => (
+<ul className="pb-list">{vis.map((a) => <Poll key={a.id} a={a} />)}</ul>
+)}</ShowMore>
         )}
       </section>
 

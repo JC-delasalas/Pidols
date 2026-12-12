@@ -14,6 +14,7 @@ import { useEffect, useRef, useState } from 'react';
 import '../../styles/pages/main.css';
 import '../../styles/pages/scrolly.css';
 import '../../styles/pages/continuity.css';
+import { ShowMoreChildren } from '@/components/ShowMore';
 
 /** A price that counts up once as it scrolls into view. Screen readers get the final price only. */
 function Price({ value }: { value: number }) {
@@ -149,7 +150,7 @@ export default function Home() {
               </div>
               <ChipGroup label="Show" value={cat} onChange={setCat} options={CHIPS} />
             </div>
-            <div className="grid ph-stagger">
+            <ShowMoreChildren className="grid ph-stagger" phone={3} desktop={99} noun="breads" wideQuery="(min-width: 1024px)">
               {show.breads && (
                 <article className="item feat" style={{gridColumn: '1 / span 7', gridRow: 'span 2'}}>
                   <Puff />
@@ -215,7 +216,7 @@ export default function Home() {
                   <p>Raisins, cinnamon and a white glaze, by the piece.</p>
                 </article>
               )}
-            </div>
+            </ShowMoreChildren>
             <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 24, flexWrap: 'wrap', borderTop: '1.5px solid rgba(36,18,12,.85)', paddingTop: 22}}>
               <p style={{margin: 0, fontSize: 17}}><b>Over 50 breads, cakes and boxes, plus coffee.</b> Happy Boxes, cookie jars and sharing packs are on the full menu.</p>
               <div style={{display: 'flex', alignItems: 'center', gap: 20, flexWrap: 'wrap'}}><span className="note">Prices at Pidol’s Manila Depot. They can differ by branch.</span><a className="btn btn-ink ph-sheen" href="/menu" style={{height: 48, padding: '0 22px', fontSize: 15}}>See the full menu</a></div>

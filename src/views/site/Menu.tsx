@@ -10,6 +10,7 @@ import { useTitle } from '../../hooks/useTitle';
 import { homeFor } from '../../services';
 import '../../styles/pages/menu.css';
 import { SHOW_FRANCHISE_CTA } from '../../lib/flags';
+import { ShowMore } from '@/components/ShowMore';
 
 const BADGE = '/img/logo/mascot-badge-320.webp';
 
@@ -107,8 +108,9 @@ function Photo({ name, alt, sizes, eager, className }: { name: string; alt: stri
 
 function Cards({ cards }: { cards: Card[] }) {
   return (
-    <div className="cards">
-      {cards.map((c) => (
+    <ShowMore items={cards} phone={3} desktop={6} noun="picks">{(vis) => (
+<div className="cards">
+      {vis.map((c) => (
         <article key={c.name} className={c.ube ? 'mcard ube' : 'mcard'}>
           <div className="mframe"><Photo name={c.img} alt={c.alt} sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 280px" /></div>
           <div className="mrow"><h3 className="serif">{c.name}</h3><span className="price num">{c.price}</span></div>
@@ -116,19 +118,22 @@ function Cards({ cards }: { cards: Card[] }) {
         </article>
       ))}
     </div>
+)}</ShowMore>
   );
 }
 
 function PriceList({ items }: { items: Item[] }) {
   return (
-    <ul className="plist">
-      {items.map((x, i) => (
+    <ShowMore items={items} phone={6} desktop={99} noun="items">{(vis) => (
+<ul className="plist">
+      {vis.map((x, i) => (
         <li key={x.name + x.detail + i}>
           <div className="pl-name"><span className="serif">{x.name}</span><span className="pl-detail">{x.detail}</span>{x.v && <span className="pl-var">{x.v}</span>}</div>
           <span className="price num">{x.price}</span>
         </li>
       ))}
     </ul>
+)}</ShowMore>
   );
 }
 

@@ -10,6 +10,7 @@ import { homeFor } from '../../services';
 import { ApplyForm, emptyForm, type ApplyFormState } from './ApplyForm';
 import { MobileMenu } from './MobileMenu';
 import '../../styles/pages/franchise.css';
+import { ShowMore } from '@/components/ShowMore';
 
 type PkgId = 'counter' | 'store' | 'depot';
 const IDS: PkgId[] = ['counter', 'store', 'depot'];
@@ -54,7 +55,7 @@ export default function Franchise() {
             <div style={{display: 'flex', gap: 20, alignItems: 'center'}}>
               <MobileMenu signedIn={!!session} home={session ? homeFor(session.user.role) : '/signin'} signInLabel="Partner sign in"
                 links={[['/', 'Home'], ['/menu', 'Menu'], ['#packages', 'Packages'], ['#support', 'What you get'], ['#steps', 'How it works'], ['#faq', 'Questions']]} />
-              {session ? <a className="navl signin" href={homeFor(session.user.role)}>Open my app</a> : <a className="navl signin" href="/signin">Partner sign in</a>}
+              {session ? <a className="navl signin" href={homeFor(session.user.role)}>Open my app</a> : <a className="navl signin" href="/signin"><span className="hide-sm">Partner </span>Sign in</a>}
               <a className="btn btn-red" href="#apply" style={{height: 48, padding: '0 22px', fontSize: 15}}>Apply now</a>
             </div>
           </nav>
@@ -95,11 +96,13 @@ export default function Franchise() {
                   </div>
                   <div>
                     <h4 style={{margin: '0 0 6px', fontSize: 17}}>What's in the package</h4>
-                    <ul className="inc">
-                      {p.items.map((it) => (
+                    <ShowMore items={p.items} phone={5} desktop={8} noun="inclusions">{(vis) => (
+<ul className="inc">
+                      {vis.map((it) => (
                         <li key={it}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg><span>{it}</span></li>
                       ))}
                     </ul>
+)}</ShowMore>
                   </div>
                 </div>
             </div>

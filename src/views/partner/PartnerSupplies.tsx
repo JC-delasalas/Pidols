@@ -14,6 +14,7 @@ import { BranchSwitcher } from './BranchSwitcher';
 import { useBranchId } from './common';
 import '@/styles/pages/partnertoday.css';
 import '@/styles/pages/partnerfranchise.css';
+import { ShowMore } from '@/components/ShowMore';
 
 export const CATEGORY: Record<SupplyCategory, string> = { dry: 'Dry goods', dairy: 'Dairy and fats', fillings: 'Fillings', packaging: 'Packaging', cleaning: 'Cleaning' };
 const CATS = Object.keys(CATEGORY) as SupplyCategory[];
@@ -106,8 +107,9 @@ export default function PartnerSupplies() {
             return (
               <section key={c} className="card" aria-labelledby={`cat-${c}`}>
                 <h2 id={`cat-${c}`} className="serif pf-h2">{CATEGORY[c]}</h2>
-                <ul className="pf-list">
-                  {items.map((i) => (
+                <ShowMore items={items} phone={4} desktop={99} noun="supplies">{(vis) => (
+<ul className="pf-list">
+                  {vis.map((i) => (
                     <li key={i.id} className="pf-item">
                       <div className="pf-row pf-row--between">
                         <span className="pf-item__name">{i.name}</span>
@@ -124,6 +126,7 @@ export default function PartnerSupplies() {
                     </li>
                   ))}
                 </ul>
+)}</ShowMore>
               </section>
             );
           })}
@@ -157,8 +160,9 @@ export default function PartnerSupplies() {
         {!orders ? <Skeleton lines={4} /> : !orders.length ? (
           <EmptyState compact kind="first-use" icon="truck" title="No orders yet" description="Orders you send to the commissary show up here." />
         ) : (
-          <ul className="pf-list">
-            {orders.map((o) => (
+          <ShowMore items={orders} phone={1} desktop={2} noun="orders">{(vis) => (
+<ul className="pf-list">
+            {vis.map((o) => (
               <li key={o.id} className="pf-item">
                 <div className="pf-row pf-row--between">
                   <span className="pf-item__name">{o.id} <span className="num" style={{ fontWeight: 400 }}>· {pesoWhole(o.total)}</span></span>
@@ -186,6 +190,7 @@ export default function PartnerSupplies() {
               </li>
             ))}
           </ul>
+)}</ShowMore>
         )}
       </section>
     </PartnerShell>

@@ -10,6 +10,7 @@ import { BranchSwitcher } from './BranchSwitcher';
 import { useBranchId } from './common';
 import '@/styles/pages/partnertoday.css';
 import '@/styles/pages/partnerbiz.css';
+import { ShowMore } from '@/components/ShowMore';
 
 type Cell = TeamTraining['people'][number]['courses'][string];
 
@@ -59,8 +60,9 @@ export default function PartnerTraining() {
         {!courses ? <Skeleton lines={6} /> : !sorted.length ? (
           <EmptyState compact icon="chef-hat" title="No courses for your role yet" />
         ) : (
-          <ul className="pb-list">
-            {sorted.map((c) => {
+          <ShowMore items={sorted} phone={3} desktop={99} noun="courses">{(vis) => (
+<ul className="pb-list">
+            {vis.map((c) => {
               const done = c.progress.completedModules.length, total = c.modules.length;
               const action = c.progress.status === 'completed' ? 'Review' : done > 0 || c.progress.status === 'in-progress' ? 'Continue' : 'Start';
               return (
@@ -86,6 +88,7 @@ export default function PartnerTraining() {
               );
             })}
           </ul>
+)}</ShowMore>
         )}
       </section>
 

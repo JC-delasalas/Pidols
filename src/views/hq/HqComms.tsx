@@ -11,6 +11,7 @@ import { dayLong, time } from '@/lib/format';
 import { api, type Announcement, type Feedback } from '@/services';
 import '@/styles/pages/partnerportal.css';
 import '@/styles/pages/hqcomply.css';
+import { ShowMore } from '@/components/ShowMore';
 
 const CATS: Announcement['category'][] = ['Policy', 'Product', 'Operations', 'Marketing', 'Recognition'];
 const AUD: Record<Announcement['audience'], string> = { all: 'Everyone', franchisee: 'Franchisees', branch_staff: 'Branch teams' };
@@ -46,8 +47,9 @@ export default function HqComms() {
           <section className="tile span-7" aria-labelledby="cm-posted">
             <h2 id="cm-posted" className="serif" style={{ margin: 0, fontSize: 24, fontWeight: 800 }}>Posted</h2>
             {!posts ? <Skeleton lines={8} /> : !posts.length ? <EmptyState kind="first-use" compact icon="bell" title="Nothing posted yet" description="Your first announcement will show here." /> : (
-              <ul className="list-rows">
-                {posts.map((a) => {
+              <ShowMore items={posts} phone={3} desktop={5} noun="posts">{(vis) => (
+<ul className="list-rows">
+                {vis.map((a) => {
                   const total = a.poll ? a.poll.results.reduce((x, y) => x + y, 0) : 0;
                   return (
                     <li key={a.id} style={{ flexDirection: 'column', alignItems: 'stretch', gap: 10 }}>
@@ -83,6 +85,7 @@ export default function HqComms() {
                   );
                 })}
               </ul>
+)}</ShowMore>
             )}
           </section>
         </div>
@@ -94,9 +97,11 @@ export default function HqComms() {
           </div>
           {!allowed && <p id="why-reply" className="locked-note">Your role can see this but can’t reply to feedback. Ask an HQ manager.</p>}
           {!fb ? <Skeleton lines={6} /> : !feedback.length ? <EmptyState kind="first-use" compact icon="bell" title="No feedback yet" description="Messages from branches will show here." /> : (
-            <ul className="cards">
-              {feedback.map((f) => <FeedbackCard key={f.id} f={f} allowed={allowed} />)}
+            <ShowMore items={feedback} phone={2} desktop={3} noun="messages">{(vis) => (
+<ul className="cards">
+              {vis.map((f) => <FeedbackCard key={f.id} f={f} allowed={allowed} />)}
             </ul>
+)}</ShowMore>
           )}
         </section>
       </div>

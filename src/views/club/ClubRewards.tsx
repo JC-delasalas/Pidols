@@ -11,6 +11,7 @@ import { dayLabel } from '../../lib/format';
 import { api, cartKey, TIERS, type RewardItem, type Voucher } from '../../services';
 import { flushBag, Photo, useBag } from './parts';
 import '../../styles/pages/clubrewards.css';
+import { ShowMore } from '@/components/ShowMore';
 
 const n = (v: number) => v.toLocaleString('en-PH');
 /** "A bag of pandesal" → "bag of pandesal", so the copy reads "a free bag of pandesal". */
@@ -163,8 +164,9 @@ export default function ClubRewards() {
         <h2 id="rw-r" className="serif rw-h2">Rewards you can get</h2>
         <p className="rw-sub">Trade points for bread. It goes to your vouchers, good for 30 days.</p>
         {!rewards || !loy ? <Skeleton lines={5} /> : (
-          <ul className="rw-grid">
-            {rewards.map((r) => {
+          <ShowMore items={[...rewards].sort((a, b) => a.points - b.points)} phone={4} desktop={4} noun="rewards">{(vis) => (
+<ul className="rw-grid">
+            {vis.map((r) => {
               const short = r.points - loy.points;
               return (
                 <li key={r.id} className="rw-item">
@@ -180,6 +182,7 @@ export default function ClubRewards() {
               );
             })}
           </ul>
+)}</ShowMore>
         )}
       </section>
 
@@ -188,14 +191,16 @@ export default function ClubRewards() {
         <section className="rw-sec" aria-labelledby="rw-d">
           <h2 id="rw-d" className="serif rw-h2">Deals to claim</h2>
           {!vouchers ? <Skeleton lines={3} /> : (
-            <ul className="rw-tickets">
-              {deals.map((v) => (
+            <ShowMore items={deals} phone={2} desktop={3} noun="deals">{(vis) => (
+<ul className="rw-tickets">
+              {vis.map((v) => (
                 <Ticket key={v.id} v={v}>
                   <span />
                   <Button size="sm" variant="secondary" loading={busy === v.id} onClick={() => claim(v)} aria-label={`Claim ${v.title}`}>Claim</Button>
                 </Ticket>
               ))}
             </ul>
+)}</ShowMore>
           )}
         </section>
       )}
@@ -217,8 +222,9 @@ export default function ClubRewards() {
         {!loy ? <Skeleton lines={4} /> : !loy.history.length ? (
           <p style={{ margin: 0, fontSize: 14, color: 'var(--crust)' }}>Your points show up here after your first order.</p>
         ) : (
-          <ul className="rw-hist">
-            {loy.history.map((h) => (
+          <ShowMore items={loy.history} phone={3} desktop={5} noun="entries">{(vis) => (
+<ul className="rw-hist">
+            {vis.map((h) => (
               <li key={h.id}>
                 <span className="l"><b>{h.label}</b><span>{dayLabel(h.at)}</span></span>
                 <span className={`p num ${h.points >= 0 ? 'plus' : 'minus'}`}>
@@ -227,6 +233,7 @@ export default function ClubRewards() {
               </li>
             ))}
           </ul>
+)}</ShowMore>
         )}
       </section>
 

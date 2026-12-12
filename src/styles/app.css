@@ -538,3 +538,60 @@ html:has(.app-frame) { scroll-padding-top: 88px; scroll-padding-bottom: 200px; }
 @media (min-width: 768px) { .pg-clubmenu .app .ph-shell__mmain { padding-bottom: 88px; } }
 /* Long labels in the 200 px side menu stay on one line. */
 @media (min-width: 768px) and (max-width: 1023px) { .app-frame .ph-shell--mobile .ph-shell__tab { gap: 10px; padding: 0 12px; font-size: 14px; white-space: nowrap; } }
+
+/* ---------- Show more (progressive disclosure for long lists) ---------- */
+.sm { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.sm__list { position: relative; min-width: 0; }
+/* A soft fade over the last visible item says "there is more". */
+.sm--collapsed .sm__list::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 48px; pointer-events: none;
+  background: linear-gradient(to bottom, transparent, var(--sm-fade, rgba(251, 245, 238, .92))); }
+.card .sm, .pb-card .sm, .tile .sm, .ph-card .sm { --sm-fade: rgba(255, 255, 255, .95); }
+.sm__btn { align-self: center; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 18px; border-radius: 999px;
+  border: 1.5px solid currentColor; background: transparent; color: var(--oven, #24120c); font: inherit; font-size: 14px; font-weight: 800; cursor: pointer;
+  transition: background-color 160ms, color 160ms; }
+.sm__btn:hover { background: var(--oven, #24120c); color: var(--butter, #f0b04f); }
+.sm__btn:focus-visible { outline: 3px solid #f8b02c; outline-offset: 2px; }
+.sm__btn svg { transition: transform 200ms; }
+.sm .sm-new { animation: sm-in 320ms cubic-bezier(.2,.7,.1,1) both; }
+@keyframes sm-in { from { opacity: .001; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { .sm .sm-new { animation: none; } .sm__btn, .sm__btn svg { transition: none; } }
+@media print { .sm--collapsed .sm__list::after { display: none; } .sm__btn { display: none; } }
+
+/* ---------- Design principles pass (2026-12-12) ---------- */
+/* Small helpers */
+@media (max-width: 480px) { .hide-sm { display: none; } }
+.hq-more { align-self: flex-start; margin: 8px 6px 2px; font-weight: 800; color: var(--red-ink, #a3060a); }
+/* Website: 2-column counter grid on tablets instead of one 600 px column; featured bread spans both. */
+@media (min-width: 600px) and (max-width: 1023px) {
+  .pg-main .sm .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; }
+  .pg-main .sm .grid > .feat { grid-column: 1 / -1 !important; }
+}
+/* Website: wide comparison table shows it can be swiped. */
+@media (max-width: 760px) { .pg-franchise .cmpbox { -webkit-mask-image: linear-gradient(to right, #000 82%, transparent); mask-image: linear-gradient(to right, #000 82%, transparent); } }
+/* FAQ questions no longer overlap on two lines; store finder pin sits beside the town. */
+.pg-franchise .faq-h .faq { line-height: 1.2; }
+.pg-main .br .br-town, .br .br-town { display: flex; align-items: center; gap: 6px; }
+/* Bread Club orders list: id and total on one line, apart. */
+.order-link__meta { display: flex; justify-content: space-between; gap: 12px; }
+/* Rewards: smaller, denser tiles that scale with the screen. */
+.pg-clubrewards .app .rw-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+@media (min-width: 768px) { .pg-clubrewards .app .rw-grid { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); } .pg-clubrewards .app .rw-item img { aspect-ratio: 4 / 3; } }
+/* Club home: categories six across on wide screens. */
+@media (min-width: 1024px) { .pg-clubhome2 .app .ch-cats { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+/* Partner marketing: campaigns as a grid of cards on wide screens. */
+@media (min-width: 1024px) { .app-frame .sm .pb-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; } .app-frame .pb-box img { aspect-ratio: 16 / 9; object-fit: cover; width: 100%; height: auto; } }
+/* Wide screens: a full-width action button inside a card stops at 360 px. */
+@media (min-width: 1024px) { .app-frame .ph-shell__mmain .card > .ph-btn--full, .app-frame .ph-shell__mmain .card > div > .ph-btn--full { max-width: 360px; } }
+/* HQ: the sidebar scrolls inside itself when taller than the screen. */
+@media (min-width: 900px) { .hq-frame .ph-shell__side { max-height: 100vh; overflow-y: auto; } }
+/* HQ phones and tablets: KPI tiles two by two. */
+@media (min-width: 360px) and (max-width: 1023px) {
+  .hq-frame .bento { grid-template-columns: repeat(12, minmax(0, 1fr)) !important; }
+  .hq-frame .bento > .span-3 { grid-column: span 6 !important; }
+}
+/* HQ: region filter is one scrolling row with real tap targets on touch. */
+@media (max-width: 900px) { .hq-frame .ph-seg { flex-wrap: nowrap !important; overflow-x: auto; scrollbar-width: none; } .hq-frame .ph-seg .ph-seg__opt { min-height: 40px; white-space: nowrap; } }
+/* The fade is a hint, not a cover: short and light so buttons under it don't look disabled. */
+.sm--collapsed .sm__list::after { height: 28px; opacity: .8; }
+/* Rewards deals and vouchers: two per row on wide screens. */
+@media (min-width: 1024px) { .pg-clubrewards .app .rw-tickets { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 12px; } }

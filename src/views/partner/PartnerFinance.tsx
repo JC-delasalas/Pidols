@@ -12,6 +12,7 @@ import { BranchSwitcher } from './BranchSwitcher';
 import { useBranchId } from './common';
 import '@/styles/pages/partnertoday.css';
 import '@/styles/pages/partnerbiz.css';
+import { ShowMore } from '@/components/ShowMore';
 
 const METHODS = ['Bank transfer', 'GCash for Business', 'Maya Business', 'Check deposit'].map((m) => ({ value: m, label: m }));
 
@@ -123,8 +124,9 @@ export default function PartnerFinance() {
       <section className="card" aria-labelledby="hist-h">
         <h2 id="hist-h" className="serif pb-h2">History</h2>
         {!statements ? <Skeleton lines={4} /> : !history.length ? <p className="pb-sub">No earlier statements.</p> : (
-          <ul className="list-rows">
-            {history.map((s) => (
+          <ShowMore items={history} phone={3} desktop={6} noun="statements">{(vis) => (
+<ul className="list-rows">
+            {vis.map((s) => (
               <li key={s.id} style={{ flexWrap: 'wrap' }}>
                 <span className="grow"><b>{s.periodLabel}</b><br /><span className="pb-meta">{s.paidAt ? `Paid ${dayLong(s.paidAt)}${s.method ? `, ${s.method}` : ''}` : `Due ${dayLong(s.dueAt)}`}</span></span>
                 <span className="num" style={{ fontWeight: 700 }}>{peso(s.total)}</span>
@@ -133,6 +135,7 @@ export default function PartnerFinance() {
               </li>
             ))}
           </ul>
+)}</ShowMore>
         )}
       </section>
 
