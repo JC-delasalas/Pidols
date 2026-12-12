@@ -58,7 +58,7 @@ export default function PartnerOpening() {
   return (
     <PartnerShell page="partnertoday" active="more" title="Opening checklist" subtitle={branchName}>
       <section aria-labelledby="op-h" className="pb-hero">
-        <h1 id="op-h" className="disp" style={{ fontSize: 40, color: 'var(--flour)' }}>Opening checklist</h1>
+        <h1 id="op-h" className="disp" style={{ color: 'var(--flour)' }}>Opening checklist</h1>
         <BranchSwitcher tone="dark" />
         {!tasks ? <Skeleton lines={2} /> : list.length > 0 && (
           <div role="status" className="pb-stack">

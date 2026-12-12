@@ -151,7 +151,7 @@ export default function ClubHome() {
       {/* 4. Active order */}
       {active && (
         <section aria-labelledby="active-h" className="ch-sec">
-          <Head id="active-h" title="Your order" />
+          <Head id="active-h" title="Order in progress" />
           <ActiveOrder order={active} byId={byId} />
         </section>
       )}

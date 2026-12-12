@@ -66,7 +66,7 @@ export default function ClubAccount() {
       <section aria-labelledby="me-h" style={{ background: 'var(--oven)', color: 'var(--flour)', borderRadius: 28, padding: 20, display: 'flex', flexDirection: 'column', gap: 16 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
           <span style={{ width: 64, height: 64, flex: 'none', borderRadius: '50%', background: 'var(--butter)', color: 'var(--oven)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'var(--font-display)', fontWeight: 900, fontSize: 26 }} aria-hidden="true">{initials}</span>
-          <div><h1 id="me-h" className="disp" style={{ fontSize: 30, color: 'var(--flour)' }}>{u.name}</h1><p style={{ margin: '4px 0 0', fontSize: 13, color: 'var(--flour-mute)' }}>Ka-Pidol since {since} · {ROLE_LABEL[u.role]} account</p></div>
+          <div><h1 id="me-h" className="disp" style={{ color: 'var(--flour)' }}>{u.name}</h1><p style={{ margin: '4px 0 0', fontSize: 13, color: 'var(--flour-mute)' }}>Ka-Pidol since {since} · {ROLE_LABEL[u.role]} account</p></div>
         </div>
         <a className="me-chip" href="/club/rewards">
           <span className="me-chip__tier">{loy ? `${loy.tier} tier` : 'Suki rewards'}</span>

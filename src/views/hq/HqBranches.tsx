@@ -19,7 +19,7 @@ export default function HqBranches() {
   return (
     <HqShell page="partnerportal" active="branches" heading="Branches">
       <div className="hq-pad" style={{ display: 'flex', flexDirection: 'column', gap: 18, padding: '8px 32px 40px' }}>
-        <h1 className="disp" style={{ fontSize: 44 }}>Branches</h1>
+        <h1 className="disp" >Branches</h1>
         <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', alignItems: 'flex-end' }}>
           <div style={{ minWidth: 260, flex: '1 1 260px', maxWidth: 420 }}>
             <TextField label="Search branches" icon="search" type="search" value={q} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setQ(e.target.value)} hint="Name, code, franchisee or area" />

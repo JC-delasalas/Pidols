@@ -59,7 +59,7 @@ export default function HqMarketing() {
   return (
     <HqShell page="partnerportal" active="marketing" heading="Marketing">
       <div className="hq-pad hq-cx" style={{ display: 'flex', flexDirection: 'column', gap: 18, padding: '8px 32px 40px' }}>
-        <h1 className="disp" style={{ fontSize: 44, margin: 0 }}>Marketing</h1>
+        <h1 className="disp" style={{ margin: 0 }}>Marketing</h1>
         <p style={{ margin: 0, fontSize: 15, maxWidth: 720 }}>Branches make local versions of HQ campaigns. Check each one against the price policy before it goes up.</p>
 
         <section className="tile" aria-labelledby="mk-wait">

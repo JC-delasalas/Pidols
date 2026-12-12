@@ -20,7 +20,7 @@ export default function HqPipeline() {
   return (
     <HqShell page="partnerportal" active="pipeline" heading="Franchise pipeline">
       <div className="hq-pad" style={{ display: 'flex', flexDirection: 'column', gap: 18, padding: '8px 32px 40px' }}>
-        <h1 className="disp" style={{ fontSize: 44 }}>Franchise pipeline</h1>
+        <h1 className="disp" >Franchise pipeline</h1>
         {o && (
           <ol className="grid-4" style={{ listStyle: 'none', margin: 0, padding: 0, gridTemplateColumns: 'repeat(5, minmax(0,1fr))' }} aria-label="Applications by stage">
             {o.funnel.map((f) => <li key={f.stage} className="tile" style={{ padding: 16 }}><p style={{ margin: 0, fontSize: 13, fontWeight: 700 }}>{f.label}</p><p className="disp num" style={{ fontSize: 34, marginTop: 6 }}>{f.n}</p></li>)}
@@ -32,7 +32,7 @@ export default function HqPipeline() {
             {apps.map((a) => (
               <section key={a.id} className="tile span-4" aria-labelledby={`${a.id}-h`} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, alignItems: 'flex-start' }}>
-                  <div><h2 id={`${a.id}-h`} className="serif" style={{ margin: 0, fontSize: 22, fontWeight: 800 }}>{a.name}</h2><p style={{ margin: '4px 0 0', fontSize: 13 }}>{a.id} · {PKG[a.packageId]} · {a.city}</p></div>
+                  <div><h2 id={`${a.id}-h`} className="serif" style={{ margin: 0, fontWeight: 800 }}>{a.name}</h2><p style={{ margin: '4px 0 0', fontSize: 13 }}>{a.id} · {PKG[a.packageId]} · {a.city}</p></div>
                   <StatusPill status={pill(a)} size="sm" />
                 </div>
                 <p style={{ margin: 0, fontSize: 14 }}>{SITE[a.site]}. Applied {dayLong(a.createdAt)}. {a.mobile}{a.email ? `, ${a.email}` : ''}</p>

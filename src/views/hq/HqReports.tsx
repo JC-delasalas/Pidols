@@ -80,7 +80,7 @@ export default function HqReports() {
   return (
     <HqShell page="partnerportal" active="reports" heading="Unit reports">
       <div className="hq-pad hq-ops" style={{ display: 'flex', flexDirection: 'column', gap: 18, padding: '8px 32px 40px' }}>
-        <h1 className="disp" style={{ fontSize: 44 }}>Unit reports</h1>
+        <h1 className="disp" >Unit reports</h1>
         <p className="note">How each open branch is doing this month: sales, costs and what is left after royalty and fees. Figures are sample data.</p>
         <div className="toolbar">
           <div className="grow">

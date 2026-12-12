@@ -57,13 +57,13 @@ export default function PartnerStock() {
   return (
     <PartnerShell page="partnertoday" active="stock" title="Stock" subtitle="Shelf and wastage">
       <section aria-labelledby="st-h" style={{ background: 'var(--oven)', color: 'var(--flour)', borderRadius: 28, padding: 20, display: 'flex', flexDirection: 'column', gap: 8 }}>
-        <h1 id="st-h" className="disp" style={{ fontSize: 40, color: 'var(--flour)' }}>Shelf and wastage</h1>
+        <h1 id="st-h" className="disp" style={{ color: 'var(--flour)' }}>Shelf and wastage</h1>
         <p style={{ margin: 0, color: 'var(--flour-mute)', fontSize: 15 }}>Wastage logged today: <b className="num" style={{ color: 'var(--butter)' }}>{pesoWhole(total)}</b> at cost.</p>
         <p role="status" style={{ margin: 0, color: 'var(--flour-mute)', fontSize: 15 }}>{inv ? (restock.length ? <><b className="num" style={{ color: 'var(--butter)' }}>{restock.length}</b> {restock.length === 1 ? 'item needs' : 'items need'} restocking.</> : 'No supplies need restocking.') : 'Checking supplies…'}</p>
         <BranchSwitcher tone="dark" />
       </section>
       <section className="card" aria-labelledby="rs-h">
-        <h2 id="rs-h" className="serif" style={{ margin: 0, fontSize: 20, fontWeight: 800 }}>Needs restocking</h2>
+        <h2 id="rs-h" className="serif" style={{ margin: 0, fontWeight: 800 }}>Needs restocking</h2>
         {!inv ? <Skeleton lines={3} /> : !restock.length ? (
           <EmptyState compact kind="done" icon="circle-check" title="All stocked up" description="Every supply is above its reorder point." />
         ) : (
@@ -81,7 +81,7 @@ export default function PartnerStock() {
         )}
       </section>
       <section className="card" aria-labelledby="sc-h">
-        <h2 id="sc-h" className="serif" style={{ margin: 0, fontSize: 20, fontWeight: 800 }}>Stock count</h2>
+        <h2 id="sc-h" className="serif" style={{ margin: 0, fontWeight: 800 }}>Stock count</h2>
         <SegmentedControl label="Show" value={filter} onChange={setFilter} size="touch"
           options={[{ value: 'all', label: 'All' }, { value: 'core', label: 'Core' }, { value: 'low', label: 'Low' }]} />
         <p className="pf-sub" role="status">{inv ? `Showing ${shown.length} ${shown.length === 1 ? 'item' : 'items'}` : 'Loading…'}</p>
@@ -111,7 +111,7 @@ export default function PartnerStock() {
           onChange={(e: React.ChangeEvent<HTMLInputElement>) => { setCount(e.target.value); setCountErr(undefined); }} />
       </Modal>
       <section className="card" aria-labelledby="sh-h">
-        <h2 id="sh-h" className="serif" style={{ margin: 0, fontSize: 20, fontWeight: 800 }}>On the shelf</h2>
+        <h2 id="sh-h" className="serif" style={{ margin: 0, fontWeight: 800 }}>On the shelf</h2>
         {shelf && now ? (
           <ul className="list-rows">
             {shelf.map((s) => (
@@ -124,7 +124,7 @@ export default function PartnerStock() {
         ) : <Skeleton lines={4} />}
       </section>
       <section className="card" aria-labelledby="wl-h">
-        <h2 id="wl-h" className="serif" style={{ margin: 0, fontSize: 20, fontWeight: 800 }}>Log wastage</h2>
+        <h2 id="wl-h" className="serif" style={{ margin: 0, fontWeight: 800 }}>Log wastage</h2>
         {!operate ? <p className="locked-note">Only the branch team can log wastage.</p> : shelf ? (
           <WastageLogger
             products={shelf.filter((s) => s.onShelf > 0)}
@@ -139,7 +139,7 @@ export default function PartnerStock() {
         ) : <Skeleton lines={4} />}
       </section>
       <section className="card" aria-labelledby="wh-h">
-        <h2 id="wh-h" className="serif" style={{ margin: 0, fontSize: 20, fontWeight: 800 }}>Logged today</h2>
+        <h2 id="wh-h" className="serif" style={{ margin: 0, fontWeight: 800 }}>Logged today</h2>
         {wastage?.length ? (
           <ul className="list-rows">
             {wastage.map((w) => (

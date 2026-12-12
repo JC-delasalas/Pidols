@@ -84,7 +84,7 @@ export default function PartnerSupplies() {
   return (
     <PartnerShell page="partnertoday" active="stock" title="Order supplies" subtitle="From the commissary">
       <section aria-labelledby="sp-h" className="pf-hero">
-        <h1 id="sp-h" className="disp" style={{ fontSize: 40, color: 'var(--flour)' }}>Order supplies</h1>
+        <h1 id="sp-h" className="disp" style={{ color: 'var(--flour)' }}>Order supplies</h1>
         <p role="status">{inv ? (low.length ? `${low.length} ${low.length === 1 ? 'item is' : 'items are'} low or out at this branch.` : 'Everything is above its reorder point.') : 'Checking your stock…'}</p>
         <BranchSwitcher tone="dark" />
       </section>

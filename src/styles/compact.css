@@ -1,0 +1,114 @@
+/* =========================================================================================
+   Compact scale: one set of size tokens for every screen (atomic: tokens → atoms → screens).
+   Screens no longer set their own heading or figure sizes; they take these tokens, which step
+   up at 600 px (large phones, small tablets) and 1024 px (laptops and desktops).
+   Loaded after the page styles; selectors carry the .app-frame / :root prefix so they win.
+   Touch targets stay 44 px; colours are untouched, so contrast is unchanged.
+   ========================================================================================= */
+:root {
+  --t-screen: 24px;      /* app screen title (h1), Fraunces */
+  --t-section: 18px;     /* section title (h2) */
+  --t-card: 15px;        /* card / item title */
+  --t-hero-num: 32px;    /* the one big figure on a screen */
+  --t-num: 22px;         /* secondary figures */
+  --gutter: 16px;        /* side margin */
+  --stack: 16px;         /* space between sections */
+  --card-pad: 16px;
+  --card-radius: 18px;
+  --media-radius: 12px;
+  --thumb: 72px;         /* product row photo */
+}
+@media (min-width: 600px) {
+  :root { --t-screen: 26px; --t-section: 19px; --t-hero-num: 36px; --gutter: 20px; --stack: 20px; --card-pad: 18px; }
+}
+@media (min-width: 1024px) {
+  :root { --t-screen: 28px; --t-section: 20px; --t-card: 16px; --t-hero-num: 40px; --t-num: 24px; --gutter: 24px; --stack: 24px; --card-pad: 20px; --card-radius: 20px; --thumb: 80px; }
+}
+
+/* ---------- Atoms: titles and figures ---------- */
+.app-frame .ph-shell__mmain h1.disp, .app-frame .ph-shell__mmain h1.serif, .app-frame .ph-shell__tmain h1.disp,
+.app-frame .ph-display--s, .app-frame .ph-shell__mmain .ph-display--m { font-size: var(--t-screen); line-height: 1.12; letter-spacing: -0.02em; }
+.app-frame .ph-shell__mmain h2.disp, .app-frame .ph-shell__mmain h2.serif, .app-frame .ph-shell__tmain h2.disp, .app-frame .ph-shell__tmain h2.serif,
+.app-frame .sec-h, .app-frame.pg-clubmenu .cm-sec__h, .app-frame .ck-h { font-size: var(--t-section); line-height: 1.2; }
+.app-frame .hero-num, .app-frame .ph-herostat__value, .app-frame.pg-clubrewards .rw-pts .disp { font-size: var(--t-hero-num); line-height: 1.05; }
+.app-frame .big-num { font-size: var(--t-num); }
+.app-frame.pg-clubmenu .cm-h1 { font-size: var(--t-screen); padding-top: 0; }
+
+/* ---------- Template: app bar, content, tab bar, bag bar (phones) ---------- */
+@media (max-width: 899px) {
+  .app-frame .ph-shell--brand .ph-shell__mbar { padding: 6px var(--gutter); min-height: 52px; }
+  .app-frame .ph-shell--brand .ph-shell__logo { width: 36px !important; height: 36px !important; margin: 0; }
+  .app-frame .ph-shell--brand .ph-shell__mname { font-size: 16px; }
+  .app-frame .ph-shell--brand .ph-shell__msub { font-size: 12px; }
+  .app-frame .ph-shell--brand .ph-shell__mmain { padding: 4px var(--gutter) 24px; gap: var(--stack); }
+  .app-frame .ph-shell--brand .ph-shell__tabbar { margin: 0 8px 8px; padding: 4px 4px 6px; border-radius: 22px; }
+  .app-frame .ph-shell--brand .ph-shell__tab { min-height: 48px; padding-top: 5px; font-size: 11px; }
+  .app-frame .ph-shell--brand .ph-shell__tab svg { width: 20px; height: 20px; }
+  .app-frame .clx-bagbar { bottom: 70px; padding: 4px 4px 4px 14px; }
+  .app-frame .clx-bagbar__go { min-height: 44px; padding: 0 16px; }
+  .app-frame .clx-bagbtn { width: 40px; height: 40px; }
+  .app-frame .clx-bagbtn::after { content: ""; position: absolute; inset: -2px; } /* 44 px hit area */
+  .ch-promos__track, .clx-scroller { scroll-padding: 0 var(--gutter); }
+}
+
+/* ---------- Molecules: cards ---------- */
+.app-frame .card, .app-frame .tile, .app-frame .pb-box, .app-frame .pb-hero, .app-frame .pf-hero, .app-frame.pg-clubplans .plan { padding: var(--card-pad); border-radius: var(--card-radius); }
+.app-frame .ph-shell__mmain > section[style*="border-radius: 28px"], .app-frame .ph-shell__mmain section[style*="border-radius: 28px"] { padding: var(--card-pad) !important; border-radius: var(--card-radius) !important; }
+.app-frame.pg-clubrewards .rw-suki { padding: var(--card-pad); border-radius: var(--card-radius); gap: 10px; }
+
+/* ---------- Molecules: product rows and tiles ---------- */
+.app-frame .clx-rows { gap: 8px; }
+.app-frame .clx-row { padding: 8px; gap: 12px; border-radius: 16px; }
+.app-frame .clx-row__img { width: var(--thumb); height: var(--thumb); border-radius: var(--media-radius); }
+.app-frame .clx-tile, .app-frame .clx-tile__img { width: 148px; }
+.app-frame .clx-tile__img { height: 112px; border-radius: 16px; }
+
+/* ---------- Organisms: promos ---------- */
+.app-frame.pg-clubhome2 .ch-promo { border-radius: 20px; }
+.app-frame.pg-clubhome2 .ch-promo__img { height: 128px; }
+.app-frame.pg-clubhome2 .ch-promo__body { padding: 12px var(--card-pad) var(--card-pad); gap: 4px; }
+.app-frame.pg-clubhome2 .ch-promo__title { font-size: 20px; }
+.app-frame.pg-clubmenu .cm-promo { border-radius: 20px; }
+/* Menu promo on phones: photo beside the text (about 160 px tall) so the first products show without scrolling. */
+.app-frame.pg-clubmenu .cm-promo { flex-direction: row; min-height: 152px; }
+.app-frame.pg-clubmenu .cm-promo__img { width: 38%; flex: none; aspect-ratio: auto; height: auto; max-height: none; object-position: 62% 50%; }
+.app-frame.pg-clubmenu .cm-promo__text { justify-content: center; padding: 12px 14px; gap: 2px; min-width: 0; }
+.app-frame.pg-clubmenu .cm-promo__label { font-size: 11px; }
+.app-frame.pg-clubmenu .cm-promo__title { font-size: 18px; }
+.app-frame.pg-clubmenu .cm-promo__body { font-size: 13px; line-height: 1.35; }
+.app-frame.pg-clubmenu .cm-promo__cta { margin-top: 6px; padding: 0 14px; font-size: 14px; }
+.app-frame.pg-clubhome2 .ch-fresh__time { font-size: 18px; }
+@media (min-width: 900px) {
+  /* The side-by-side promo from the wide layout; this file loads after clubmenu.css, so it now applies. */
+  .app-frame.pg-clubmenu .cm-promo { flex-direction: row; }
+  .app-frame.pg-clubmenu .cm-promo__img { width: 44%; aspect-ratio: auto; max-height: 240px; min-height: 0; }
+  .app-frame.pg-clubmenu .cm-promo__text { justify-content: center; padding: 24px 28px; }
+}
+
+/* ---------- Large phones and small tablets (600–899): use the width ---------- */
+@media (min-width: 600px) and (max-width: 899px) {
+  .app-frame > .app { max-width: 760px; }
+  .app-frame .clx-rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 12px; }
+}
+
+/* ---------- HQ on phones: one scrolling row of sections instead of a 650 px stack ---------- */
+@media (max-width: 900px) {
+  .hq-frame .ph-shell__side { padding: 8px 0; }
+  .hq-frame .ph-shell__nav { flex-wrap: nowrap; overflow-x: auto; gap: 4px; padding: 0 16px 4px; scrollbar-width: thin; }
+  .hq-frame .ph-shell__group { flex: none; display: flex; align-items: center; gap: 4px; }
+  .hq-frame .ph-shell__group ul { flex-wrap: nowrap; }
+  .hq-frame .ph-shell__item { min-height: 44px; white-space: nowrap; }
+}
+/* Small controls keep their look and get a 44 px target on touch screens. */
+@media (pointer: coarse) {
+  .ph-seg__opt, .ph-btn--sm { min-height: 44px; }
+}
+
+/* ---------- Public website on phones: one scale, shorter pages ---------- */
+@media (max-width: 767px) {
+  :root .pg-main .hl { font-size: clamp(40px, 11vw, 52px) !important; }
+  :root .pg-main main h2.big, :root .pg-main .club-copy h2 { font-size: clamp(30px, 8.5vw, 36px) !important; }
+  :root .pg-franchise h2, :root .pg-menu h2 { font-size: clamp(28px, 8vw, 34px); }
+  :root .pg-menu .mhero h1 { font-size: clamp(40px, 11vw, 52px); }
+  :root .pg-main .btn, :root .pg-menu .btn, :root .pg-franchise .btn { height: 48px; padding: 0 22px; font-size: 15px; }
+}

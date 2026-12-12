@@ -77,7 +77,7 @@ export default function HqOverview() {
             <div className="span-3"><KpiTile label="Wastage" value={pct(avg('wastage'))} delta={-0.004} goodWhen="down" deltaFormat={pts} /></div>
             <div className="span-3"><KpiTile label="Bread Club members" value={o.clubMembers.toLocaleString('en-PH')} delta={0.118} deltaLabel="vs last month" /></div>
             <section className="tile span-12" aria-labelledby="fh-h" style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-              <h2 id="fh-h" className="serif" style={{ margin: 0, fontSize: 26, fontWeight: 800 }}>Franchise health</h2>
+              <h2 id="fh-h" className="serif" style={{ margin: 0, fontWeight: 800 }}>Franchise health</h2>
               <ul className="health">
                 {health.map((h) => (
                   <li key={h.href}>
@@ -99,21 +99,21 @@ export default function HqOverview() {
               <BarChart title="Top branches, MTD" subtitle="Net sales" data={open.map((b) => ({ label: b.name, value: b.sales }))} valueFormat={(v: number) => '₱' + Math.round(v / 1000).toLocaleString('en-PH') + 'K'} maxRows={6} />
             </div>
             <section className="tile span-4" style={{ display: 'flex', flexDirection: 'column', gap: 16, background: 'var(--red)', color: '#fff' }} aria-labelledby="fp-h">
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '6px 16px', flexWrap: 'wrap' }}><h2 id="fp-h" className="serif" style={{ margin: 0, fontSize: 26, fontWeight: 800, whiteSpace: 'nowrap' }}>Franchise pipeline</h2><a className="lnk" href="/hq/pipeline" style={{ whiteSpace: 'nowrap' }}>Open pipeline</a></div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '6px 16px', flexWrap: 'wrap' }}><h2 id="fp-h" className="serif" style={{ margin: 0, fontWeight: 800, whiteSpace: 'nowrap' }}>Franchise pipeline</h2><a className="lnk" href="/hq/pipeline" style={{ whiteSpace: 'nowrap' }}>Open pipeline</a></div>
               <ol className="funnel">
                 {o.funnel.map((f) => <li key={f.stage}><span>{f.label}</span><span className="bar" style={{ width: Math.round((f.n / max) * 100) + '%' }} aria-hidden="true" /><b className="num" style={{ textAlign: 'right' }}>{f.n}</b></li>)}
               </ol>
               <p style={{ margin: 0, fontSize: 13, opacity: 0.92 }}>New this month: Counter {o.newThisMonth.counter}, Store {o.newThisMonth.store}, Depot {o.newThisMonth.depot}.</p>
             </section>
             <section className="tile span-4" style={{ display: 'flex', flexDirection: 'column', gap: 14 }} aria-labelledby="ap-h">
-              <h2 id="ap-h" className="serif" style={{ margin: 0, fontSize: 26, fontWeight: 800 }}>Waiting on you</h2>
+              <h2 id="ap-h" className="serif" style={{ margin: 0, fontWeight: 800 }}>Waiting on you</h2>
               {waiting ? <><p style={{ margin: 0, fontSize: 14 }}><b>{waiting.name}</b>, {waiting.city} ({waiting.id})</p><Timeline app={waiting} /><SiteDecision app={waiting} onDecide={(d, n) => api.hq.decideSite(waiting.id, d, n)} /></> : <p>Nothing waiting.</p>}
             </section>
             <section className="tile span-4" style={{ padding: 0, overflow: 'hidden', background: 'var(--ube)', color: '#fff', display: 'flex', flexDirection: 'column' }} aria-labelledby="bc-h">
               <img src="/img/ube-ensaymada-640.webp" alt="" style={{ width: '100%', height: 150, objectFit: 'cover', objectPosition: '50% 45%', display: 'block', WebkitMaskImage: 'linear-gradient(180deg,#000 60%,transparent 100%)', maskImage: 'linear-gradient(180deg,#000 60%,transparent 100%)' }} />
               <div style={{ padding: '0 24px 24px', display: 'flex', flexDirection: 'column', gap: 10 }}>
                 <p style={{ margin: 0, fontSize: 13, fontWeight: 700, color: '#ffd27a' }}>Premium Bread Club</p>
-                <h2 id="bc-h" className="serif" style={{ margin: 0, fontSize: 26, fontWeight: 800 }}>{o.drop.name} drop</h2>
+                <h2 id="bc-h" className="serif" style={{ margin: 0, fontWeight: 800 }}>{o.drop.name} drop</h2>
                 <div style={{ display: 'flex', gap: 28 }}><div><span className="disp num" style={{ fontSize: 36 }}>{o.drop.preorders.toLocaleString('en-PH')}</span><p style={{ margin: '2px 0 0', fontSize: 13, color: '#e6dcf7' }}>pre-orders</p></div><div><span className="disp num" style={{ fontSize: 36 }}>{Math.round(o.drop.onTime * 100)}%</span><p style={{ margin: '2px 0 0', fontSize: 13, color: '#e6dcf7' }}>picked up on time</p></div></div>
                 <p style={{ margin: 0, fontSize: 14, lineHeight: 1.45, color: '#ece3fa' }}>Busiest branch: {o.drop.busiest}.</p>
               </div>

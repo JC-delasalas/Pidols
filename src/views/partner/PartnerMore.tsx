@@ -61,12 +61,12 @@ export default function PartnerMore() {
   return (
     <PartnerShell page="partnertoday" active="more" title="More" subtitle={session?.user.title}>
       <section aria-labelledby="more-h" style={{ background: 'var(--oven)', color: 'var(--flour)', borderRadius: 28, padding: 20, display: 'flex', flexDirection: 'column', gap: 14 }}>
-        <h1 id="more-h" className="disp" style={{ fontSize: 40, color: 'var(--flour)' }}>Franchise tools</h1>
+        <h1 id="more-h" className="disp" style={{ color: 'var(--flour)' }}>Franchise tools</h1>
         <BranchSwitcher tone="dark" />
       </section>
       {groups.map((g) => (
         <section key={g.title} aria-labelledby={`g-${g.title}`} style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-          <h2 id={`g-${g.title}`} className="serif" style={{ margin: '4px 0 0', fontSize: 20, fontWeight: 800 }}>{g.title}</h2>
+          <h2 id={`g-${g.title}`} className="serif" style={{ margin: '4px 0 0', fontWeight: 800 }}>{g.title}</h2>
           <ul className="hub">
             {g.tiles.map((t) => {
               const locked = t.perm && !can(t.perm);

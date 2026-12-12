@@ -66,7 +66,7 @@ export default function PartnerReports() {
   return (
     <PartnerShell page="partnertoday" active="more" title="Unit reports" subtitle="Your branches side by side">
       <section aria-labelledby="rep-h" className="pb-hero">
-        <h1 id="rep-h" className="disp" style={{ fontSize: 40, color: 'var(--flour)' }}>Unit reports</h1>
+        <h1 id="rep-h" className="disp" style={{ color: 'var(--flour)' }}>Unit reports</h1>
         <p>This month to date{many ? `, ${units!.length} branches side by side` : ''}. Targets: ingredient cost under 42%, labour under 20%, wastage under 4%.</p>
       </section>
 

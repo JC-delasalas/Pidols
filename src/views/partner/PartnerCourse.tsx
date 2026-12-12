@@ -40,7 +40,7 @@ export default function PartnerCourse() {
   if (!course) {
     return (
       <PartnerShell page="partnertoday" active="more" title="Training" subtitle="Course">
-        <section aria-labelledby="c-h" className="pb-hero"><h1 id="c-h" className="disp" style={{ fontSize: 36, color: 'var(--flour)' }}>Course</h1></section>
+        <section aria-labelledby="c-h" className="pb-hero"><h1 id="c-h" className="disp" style={{ color: 'var(--flour)' }}>Course</h1></section>
         <div className="card">
           {loading ? <Skeleton lines={6} /> : <EmptyState kind="no-results" title="Course not found" description="It may have been removed." action={<Button href="/partner/training">Back to training</Button>} />}
         </div>
@@ -87,7 +87,7 @@ export default function PartnerCourse() {
     <PartnerShell page="partnertoday" active="more" title="Training" subtitle={course.title}>
       <section aria-labelledby="c-h" className="pb-hero">
         <a href="/partner/training" style={{ color: 'var(--flour)', fontWeight: 700, minHeight: 44, display: 'inline-flex', alignItems: 'center', gap: 6 }}><Icon name="chevron-left" size={16} />All courses</a>
-        <h1 id="c-h" className="disp" style={{ fontSize: 34, color: 'var(--flour)' }}>{course.title}</h1>
+        <h1 id="c-h" className="disp" style={{ color: 'var(--flour)' }}>{course.title}</h1>
         <p>{course.summary}</p>
         {completed && <p role="status" style={{ color: 'var(--butter)', fontWeight: 700 }}>Completed on {course.progress.completedAt ? dayLong(course.progress.completedAt) : '—'}{course.progress.score != null ? `, score ${Math.round(course.progress.score * 100)}%` : ''}</p>}
       </section>

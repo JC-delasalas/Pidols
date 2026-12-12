@@ -42,7 +42,7 @@ export default function PartnerOrders() {
   return (
     <PartnerShell page="partnerorders" active="club" title="Club pre-orders" subtitle="Bread Club pickups and deliveries">
       <section aria-labelledby="pk-h" style={{ background: 'var(--butter)', borderRadius: 28, padding: 20, display: 'flex', flexDirection: 'column', gap: 12 }}>
-        <h1 id="pk-h" className="disp" style={{ fontSize: 34 }}>{loading && !all ? 'Loading orders…' : left ? `${left} to pack` : 'All packed'}</h1>
+        <h1 id="pk-h" className="disp" >{loading && !all ? 'Loading orders…' : left ? `${left} to pack` : 'All packed'}</h1>
         <ProgressBar value={packed} max={Math.max(live.length, 1)} label={`${packed} of ${live.length} packed`} showValue />
       </section>
       <SegmentedControl tone="brand" size="touch" label="Show" value={view} onChange={setView}
@@ -55,7 +55,7 @@ export default function PartnerOrders() {
           return (
             <article key={o.id} className="ord" data-done={done} aria-labelledby={`${o.id}-n`}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}><Avatar name={o.customerName} size={40} /><div><h2 id={`${o.id}-n`} className="serif" style={{ fontSize: 18, margin: 0 }}>{o.customerName}</h2><div style={{ fontSize: 12, color: 'var(--crust)' }}>{o.id}{o.plan ? `, ${o.plan} plan` : ''}</div></div></div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}><Avatar name={o.customerName} size={40} /><div><h2 id={`${o.id}-n`} className="serif" style={{ margin: 0 }}>{o.customerName}</h2><div style={{ fontSize: 12, color: 'var(--crust)' }}>{o.id}{o.plan ? `, ${o.plan} plan` : ''}</div></div></div>
                 <span className="when">{relDay(o.slotDate) === 'Today' ? o.slotTime : `${relDay(o.slotDate)}, ${o.slotTime}`}</span>
               </div>
               <p className="what" style={{ margin: 0, fontSize: 14, lineHeight: '1.45' }}>{items(o)}</p>

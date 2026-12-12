@@ -74,7 +74,7 @@ export default function HqCompliance() {
     <HqShell page="partnerportal" active="compliance" heading="Compliance">
       <div className="hq-pad hq-cx" style={{ display: 'flex', flexDirection: 'column', gap: 18, padding: '8px 32px 40px' }}>
         <div className="sec-head">
-          <h1 className="disp" style={{ fontSize: 44, margin: 0 }}>Compliance</h1>
+          <h1 className="disp" style={{ margin: 0 }}>Compliance</h1>
           <Button icon="clipboard-check" disabled={!allowed || !net} aria-describedby={allowed ? undefined : 'why-log'} onClick={() => setLogOpen(true)}>Log an inspection</Button>
         </div>
         {!allowed && <Locked id="why-log" what="approve documents or log inspections" />}

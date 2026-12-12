@@ -39,7 +39,7 @@ export default function ClubPlans() {
         <img src="/img/pandesal-640.webp" alt="Freshly baked pandesal spilling from a paper bag" width={640} height={360} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: '40% 55%', display: 'block' }} />
       </div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-        <h1 className="disp" style={{ fontSize: 40 }}>Warm bread, on your schedule.</h1>
+        <h1 className="disp" >Warm bread, on your schedule.</h1>
         <p style={{ margin: 0, fontSize: 15, lineHeight: '1.5', color: 'var(--crust)' }}>Each Premium Bread Box is a mix of the day's breads picked by your branch's head baker. Skip or pause any week.</p>
       </div>
       {m && m.status !== 'active' && <p className="note-box" role="status">Your plan is {m.status}. {m.status === 'paused' ? 'Resume it any time below.' : 'Pick a plan to start again.'}</p>}
@@ -60,7 +60,7 @@ export default function ClubPlans() {
       </button>
       {m && m.status !== 'cancelled' && (
         <section aria-labelledby="mg-h" style={{ display: 'flex', flexDirection: 'column' }}>
-          <h2 id="mg-h" className="serif" style={{ margin: '0 0 6px', fontSize: 22, fontWeight: 800 }}>Manage your plan</h2>
+          <h2 id="mg-h" className="serif" style={{ margin: '0 0 6px', fontWeight: 800 }}>Manage your plan</h2>
           <button type="button" className="row" disabled={busy || m.status !== 'active'} onClick={() => act(() => api.club.skipNextBox(), 'Next box skipped', `Your next box is now ${dayLabel(new Date(+new Date(m.nextBox) + 7 * 864e5))}.`)}>Skip next box, {dayLabel(m.nextBox)}<span aria-hidden="true">›</span></button>
           <a className="row" href="/club/menu">Change branch or pickup time<span aria-hidden="true">›</span></a>
           {m.status === 'paused'

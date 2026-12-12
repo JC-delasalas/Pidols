@@ -102,7 +102,7 @@ export default function HqOnboarding() {
   return (
     <HqShell page="partnerportal" active="onboarding" heading="Openings">
       <div className="hq-pad hq-ops" style={{ display: 'flex', flexDirection: 'column', gap: 18, padding: '8px 32px 40px' }}>
-        <h1 className="disp" style={{ fontSize: 44 }}>Openings</h1>
+        <h1 className="disp" >Openings</h1>
         <p className="note">Branches with a signed agreement, working through their opening checklist. Earlier applicants are on the <a href="/hq/pipeline" style={{ color: 'var(--red-ink)', fontWeight: 700 }}>franchise pipeline</a>.</p>
         {!allowed && <p id="onb-why" className="locked-note">Your role can see opening checklists but can’t approve steps or mark HQ steps done. Ask an HQ manager.</p>}
         {error ? <EmptyState kind="error" title="Couldn’t load openings" description={error.message} />

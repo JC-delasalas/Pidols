@@ -76,7 +76,7 @@ export default function HqTraining() {
   return (
     <HqShell page="partnerportal" active="training" heading="Training">
       <div className="hq-pad hq-ops" style={{ display: 'flex', flexDirection: 'column', gap: 18, padding: '8px 32px 40px' }}>
-        <h1 className="disp" style={{ fontSize: 44 }}>Training</h1>
+        <h1 className="disp" >Training</h1>
         <p className="note">Required courses for branch teams and franchisees. Branches should stay at {pct(GOAL)} or more.</p>
         {!allowed && <p id="trn-why" className="locked-note">Your role can see training progress but can’t send reminders. Ask an HQ manager.</p>}
         {error ? <EmptyState kind="error" title="Couldn’t load training" description={error.message} /> : !net ? <Skeleton lines={10} /> : (

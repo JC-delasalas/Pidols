@@ -33,7 +33,7 @@ export function ClubTrack() {
   if (loading && !o) return <ClubShell page="clubtrack" active="me" title="Your order"><Skeleton lines={10} /></ClubShell>;
   if (!o) return (
     <ClubShell page="clubtrack" active="me" title="Your order">
-      <h1 className="disp" style={{ fontSize: 34 }}>Order not found</h1>
+      <h1 className="disp" >Order not found</h1>
       <EmptyState kind="no-results" title={`We can't find order ${id}`} description="It may belong to another account." action={<Button href="/club/orders">See my orders</Button>} />
     </ClubShell>
   );
@@ -56,12 +56,12 @@ export function ClubTrack() {
         {o.status === 'baking' && <svg className="steam" viewBox="0 0 200 330" aria-hidden="true"><path d="M100 330 C 60 270, 140 220, 100 160 S 70 60, 110 0" /><path d="M80 330 C 40 260, 120 230, 85 170 S 50 80, 90 10" /><path d="M120 330 C 160 270, 80 220, 125 150 S 150 70, 115 5" /></svg>}
         <div style={{ padding: '0 22px 22px', marginTop: '-26px', position: 'relative', display: 'flex', flexDirection: 'column', gap: 8 }}>
           <p style={{ margin: 0, fontSize: 13, fontWeight: 700, color: 'var(--butter)' }}>{head[0]}</p>
-          <h1 id="eta-h" className="disp" style={{ fontSize: 34, color: 'var(--flour)' }}>{head[1]}</h1>
+          <h1 id="eta-h" className="disp" style={{ color: 'var(--flour)' }}>{head[1]}</h1>
           <p style={{ margin: 0, fontSize: 14, lineHeight: '1.45', color: 'var(--flour-mute)' }}>Order {o.id} for {relDay(o.slotDate).toLowerCase()}, {o.slotTime}. We pack it the moment it's out of the oven.</p>
         </div>
       </section>
       <section className="card" aria-labelledby="st-h">
-        <h2 id="st-h" className="serif" style={{ margin: '0 0 4px', fontSize: 20, fontWeight: 800 }}>Where it's at</h2>
+        <h2 id="st-h" className="serif" style={{ margin: '0 0 4px', fontWeight: 800 }}>Where it's at</h2>
         <ol className="trk">
           {steps.map((st, i) => {
             const cls = o.status === 'cancelled' ? 'todo' : i < idx ? 'done' : i === idx ? (i === ORDER.length - 1 || o.status === 'ready' ? 'done' : 'now') : 'todo';
@@ -75,7 +75,7 @@ export function ClubTrack() {
         </ol>
       </section>
       <section className="card" aria-labelledby="pu-h" style={{ background: 'var(--butter)' }}>
-        <h2 id="pu-h" className="serif" style={{ margin: 0, fontSize: 20, fontWeight: 800 }}>{o.mode === 'pickup' ? 'Pick up at' : 'Delivered from'}</h2>
+        <h2 id="pu-h" className="serif" style={{ margin: 0, fontWeight: 800 }}>{o.mode === 'pickup' ? 'Pick up at' : 'Delivered from'}</h2>
         <p style={{ margin: 0, fontSize: 15, lineHeight: '1.45' }}><b>{b.name}</b><br />{b.address}</p>
         <div style={{ display: 'flex', gap: 10 }}>
           <a className="btn2" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(b.name + ' ' + b.address)}`} target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width={18} height={18} fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" /><circle cx={12} cy="9.5" r="2.5" /></svg>Directions<span className="sr-only"> (opens Google Maps in a new tab)</span></a>
@@ -83,7 +83,7 @@ export function ClubTrack() {
         </div>
       </section>
       <section className="card" aria-labelledby="sum-h">
-        <h2 id="sum-h" className="serif" style={{ margin: 0, fontSize: 20, fontWeight: 800 }}>In your bag</h2>
+        <h2 id="sum-h" className="serif" style={{ margin: 0, fontWeight: 800 }}>In your bag</h2>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8, fontSize: 15 }}>
           {o.lines.map((l) => <div key={l.productId} style={{ display: 'flex', justifyContent: 'space-between', gap: 12 }}><span>{l.name} × {l.qty}</span><span className="num">{peso(l.qty * l.unitPrice)}</span></div>)}
           {o.extras && <div style={{ display: 'flex', justifyContent: 'space-between' }}><span>{o.extras}</span><span className="num">Plan</span></div>}
@@ -101,7 +101,7 @@ export function ClubOrders() {
   const { data: orders } = useApi(() => api.club.myOrders(), []);
   return (
     <ClubShell page="clubtrack" active="me" title="My orders" subtitle="Premium Bread Club">
-      <h1 className="disp" style={{ fontSize: 38, paddingTop: 6 }}>Your orders</h1>
+      <h1 className="disp" style={{ paddingTop: 6 }}>Your orders</h1>
       {!orders ? <Skeleton lines={6} /> : !orders.length ? (
         <EmptyState kind="first-use" title="No orders yet" description="Reserve a warm batch and it shows up here." action={<Button href="/club/menu">Order bread</Button>} />
       ) : (

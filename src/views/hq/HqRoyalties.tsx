@@ -57,7 +57,7 @@ export default function HqRoyalties() {
   return (
     <HqShell page="partnerportal" active="royalties" heading="Royalties and fees">
       <div className="hq-pad hq-ops" style={{ display: 'flex', flexDirection: 'column', gap: 18, padding: '8px 32px 40px' }}>
-        <h1 className="disp" style={{ fontSize: 44 }}>Royalties and fees</h1>
+        <h1 className="disp" >Royalties and fees</h1>
         {error ? <EmptyState kind="error" title="Couldn’t load statements" description={error.message} /> : !all ? <Skeleton lines={10} /> : !all.length ? (
           <EmptyState kind="first-use" icon="receipt" title="No statements yet" description="Statements are issued on the 1st of each month for the month before." />
         ) : (

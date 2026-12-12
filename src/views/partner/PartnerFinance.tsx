@@ -73,7 +73,7 @@ export default function PartnerFinance() {
   return (
     <PartnerShell page="partnertoday" active="more" title="Royalties and fees" subtitle="Statements and payments">
       <section aria-labelledby="fin-h" className="pb-hero">
-        <h1 id="fin-h" className="disp" style={{ fontSize: 40, color: 'var(--flour)' }}>Royalties and fees</h1>
+        <h1 id="fin-h" className="disp" style={{ color: 'var(--flour)' }}>Royalties and fees</h1>
         <BranchSwitcher tone="dark" />
         {statements ? (
           <div role="status">

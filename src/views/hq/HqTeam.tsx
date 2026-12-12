@@ -26,7 +26,7 @@ export default function HqTeam() {
   return (
     <HqShell page="partnerportal" active="team" heading="Team and access">
       <div className="hq-pad" style={{ display: 'flex', flexDirection: 'column', gap: 18, padding: '8px 32px 40px' }}>
-        <h1 className="disp" style={{ fontSize: 44 }}>Team and access</h1>
+        <h1 className="disp" >Team and access</h1>
         <p style={{ margin: 0, fontSize: 15, maxWidth: 720 }}>Change what each demo account can do. Changes take effect the next time that person opens a screen. You can’t change your own role or switch off your own account.</p>
         <div className="tile" style={{ padding: 0 }}>
           {!users ? <div style={{ padding: 20 }}><Skeleton lines={6} /></div> : (

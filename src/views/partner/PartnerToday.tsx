@@ -68,7 +68,7 @@ export default function PartnerToday() {
     <PartnerShell page="partnertoday" active="today" title={town} subtitle={now ? `${shortDay(now)}, morning shift` : 'Morning shift'}>
       {preOpening ? (
         <section aria-labelledby="open-h" style={{ background: 'var(--oven)', color: 'var(--flour)', borderRadius: 28, padding: 20, display: 'flex', flexDirection: 'column', gap: 12 }}>
-          <h1 id="open-h" className="disp" style={{ fontSize: 40, color: 'var(--flour)' }}>{daysToOpen != null ? `${daysToOpen} days to opening` : 'Getting ready to open'}</h1>
+          <h1 id="open-h" className="disp" style={{ color: 'var(--flour)' }}>{daysToOpen != null ? `${daysToOpen} days to opening` : 'Getting ready to open'}</h1>
           <p style={{ margin: 0, fontSize: 15, color: 'var(--flour-mute)' }}>Pidol’s {today?.branch.name}. {openingLeft.length ? `${plural(openingLeft.length, 'step')} left on your opening checklist.` : 'Every opening step is done.'}</p>
           <BranchSwitcher tone="dark" />
           <Button variant="butter" icon="list-checks" href="/partner/opening">Open the checklist</Button>
@@ -77,7 +77,7 @@ export default function PartnerToday() {
         <section aria-labelledby="sales-h" style={{ background: 'var(--oven)', color: 'var(--flour)', borderRadius: 28, padding: 20, display: 'flex', flexDirection: 'column', gap: 16 }}>
           <BranchSwitcher tone="dark" />
           <h1 id="sales-h" style={{ margin: 0, fontSize: 14, fontWeight: 700, color: 'var(--butter)' }}>Sales so far today</h1>
-          <p className="disp num" style={{ fontSize: 56, color: 'var(--flour)' }}>{today ? <CountUp value={today.sales} format={pesoWhole} /> : '…'}</p>
+          <p className="disp num hero-num" style={{ color: 'var(--flour)' }}>{today ? <CountUp value={today.sales} format={pesoWhole} /> : '…'}</p>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, borderTop: '1px solid rgba(251,245,238,.2)', paddingTop: 14, fontSize: 14 }}>
             <div><p style={{ margin: 0, color: 'var(--flour-mute)' }}>vs same day last week</p><p className="num" style={{ margin: '2px 0 0', fontSize: 18 }}><span className="up">{today ? `${today.salesVsLastWeek >= 0 ? '+' : '−'}${Math.abs(today.salesVsLastWeek * 100).toFixed(1)}%` : '…'}</span></p></div>
             <div><p style={{ margin: 0, color: 'var(--flour-mute)' }}>Wastage</p><p className="num" style={{ margin: '2px 0 0', fontSize: 18, fontWeight: 700 }}>{today ? pesoWhole(today.wastageValue) : '…'} <span className="goodd" style={{ fontSize: 14 }}>{today ? `${today.wastageDelta < 0 ? '−' : '+'}${Math.abs(today.wastageDelta * 100).toFixed(0)}%` : ''}</span></p></div>
@@ -85,13 +85,13 @@ export default function PartnerToday() {
         </section>
       ) : (
         <section aria-labelledby="hi-h" style={{ background: 'var(--oven)', color: 'var(--flour)', borderRadius: 28, padding: 20, display: 'flex', flexDirection: 'column', gap: 10 }}>
-          <h1 id="hi-h" className="disp" style={{ fontSize: 40, color: 'var(--flour)' }}>Magandang umaga, {first}.</h1>
+          <h1 id="hi-h" className="disp" style={{ color: 'var(--flour)' }}>Magandang umaga, {first}.</h1>
           <p style={{ margin: 0, fontSize: 15, color: 'var(--flour-mute)' }}>Wastage logged today: <b className="num" style={{ color: 'var(--flour)' }}>{today ? pesoWhole(today.wastageValue) : '…'}</b>. Sales and royalties are only shown to the franchisee.</p>
         </section>
       )}
       {attention.length > 0 && (
         <section className="card" aria-labelledby="att-h">
-          <h2 id="att-h" className="serif" style={{ margin: 0, fontSize: 20, fontWeight: 800 }}>Needs your attention</h2>
+          <h2 id="att-h" className="serif" style={{ margin: 0, fontWeight: 800 }}>Needs your attention</h2>
           <ul className="list-rows att-list">
             {attention.map((a) => (
               <li key={a.title} className={`att att--${a.tone}`}>
@@ -106,8 +106,8 @@ export default function PartnerToday() {
         </section>
       )}
       {!preOpening && <a className="card" href="/partner/orders" style={{ background: 'var(--butter)' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}><h2 className="serif" style={{ margin: 0, fontSize: 22, fontWeight: 800 }}>Bread Club pre-orders</h2><span aria-hidden="true" style={{ fontSize: 22 }}>›</span></div>
-        <div style={{ display: 'flex', alignItems: 'baseline', gap: 10 }}><span className="disp num" style={{ fontSize: 52 }}>{orders ? <CountUp value={pending.length} /> : '…'}</span><span style={{ fontSize: 15, fontWeight: 600 }}>{pending.length ? `to pack, first pickup ${firstSlot}` : 'all packed'}</span></div>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}><h2 className="serif" style={{ margin: 0, fontWeight: 800 }}>Bread Club pre-orders</h2><span aria-hidden="true" style={{ fontSize: 22 }}>›</span></div>
+        <div style={{ display: 'flex', alignItems: 'baseline', gap: 10 }}><span className="disp num hero-num" >{orders ? <CountUp value={pending.length} /> : '…'}</span><span style={{ fontSize: 15, fontWeight: 600 }}>{pending.length ? `to pack, first pickup ${firstSlot}` : 'all packed'}</span></div>
         <p style={{ margin: 0, fontSize: 14, lineHeight: '1.45' }}>{pending.length ? `Includes ${[ube && `${ube} Ube Cheese Ensaymada`, boxes && `${boxes} plan box${boxes === 1 ? '' : 'es'}`].filter(Boolean).join(' and ') || 'regular bread only'}.` : 'Nothing waiting. New pre-orders show up here.'}</p>
       </a>}
       {!preOpening && <section className="card" aria-labelledby="nb-h">
@@ -116,7 +116,7 @@ export default function PartnerToday() {
             <div style={{ display: 'flex', gap: 14, alignItems: 'center' }}>
               <img src={imgFor(next.product)} alt="" width={72} height={72} style={{ width: 72, height: 72, flex: 'none', borderRadius: 18, objectFit: 'cover' }} />
               <div style={{ flex: 1, minWidth: 0 }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}><h2 id="nb-h" className="serif" style={{ margin: 0, fontSize: 20, fontWeight: 800 }}>Next batch</h2><StatusPill status={stagePill(nextStage!)} size="sm" /></div>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}><h2 id="nb-h" className="serif" style={{ margin: 0, fontWeight: 800 }}>Next batch</h2><StatusPill status={stagePill(nextStage!)} size="sm" /></div>
                 <p style={{ margin: '4px 0 0', fontSize: 14, color: 'var(--crust)' }}>{next.product}, {next.qty} {next.unit}, {oven?.name}</p>
               </div>
             </div>
@@ -129,7 +129,7 @@ export default function PartnerToday() {
         <a href="/partner/production" style={{ alignSelf: 'center', fontSize: 14, fontWeight: 700, color: 'var(--red-ink)' }}>See today's bake schedule</a>
       </section>}
       {!preOpening && <section className="card" aria-labelledby="sh-h">
-        <h2 id="sh-h" className="serif" style={{ margin: 0, fontSize: 20, fontWeight: 800 }}>On the shelf</h2>
+        <h2 id="sh-h" className="serif" style={{ margin: 0, fontWeight: 800 }}>On the shelf</h2>
         {shelf && now ? shelf.filter((s) => s.onShelf > 0).slice(0, 4).map((s) => (
           <FreshnessTimer key={s.id} variant="bar" showName product={s.name} bakedAt={s.bakedAt} windowMins={s.windowMins} now={now} />
         )) : <Skeleton lines={3} />}
@@ -137,7 +137,7 @@ export default function PartnerToday() {
       </section>}
       {finance && today?.royalty && !preOpening && (
         <section className="card" aria-labelledby="roy-h">
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}><h2 id="roy-h" className="serif" style={{ margin: 0, fontSize: 20, fontWeight: 800 }}>{today.royalty.month} royalty</h2><StatusPill status={today.royalty.status} size="sm" /></div>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}><h2 id="roy-h" className="serif" style={{ margin: 0, fontWeight: 800 }}>{today.royalty.month} royalty</h2><StatusPill status={today.royalty.status} size="sm" /></div>
           <p style={{ margin: 0, fontSize: 14, color: 'var(--crust)' }}>{today.royalty.status === 'paid' ? <>Paid, <b className="num">{pesoWhole(today.royalty.amount)}</b>. Thank you.</> : <>Statement ready. Due {dayLong(today.royalty.due)}, <b className="num">{pesoWhole(today.royalty.amount)}</b> (royalty, marketing fund and tech fee; sample figures).</>}</p>
           <a href="/partner/finance" style={{ alignSelf: 'flex-start', fontSize: 14, fontWeight: 700, color: 'var(--red-ink)' }}>See statement and pay</a>
         </section>

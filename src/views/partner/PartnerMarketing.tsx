@@ -195,7 +195,7 @@ export default function PartnerMarketing() {
   return (
     <PartnerShell page="partnertoday" active="more" title="Marketing" subtitle="Campaigns, leads, customers">
       <section aria-labelledby="mk-h" className="pb-hero">
-        <h1 id="mk-h" className="disp" style={{ fontSize: 40, color: 'var(--flour)' }}>Marketing</h1>
+        <h1 id="mk-h" className="disp" style={{ color: 'var(--flour)' }}>Marketing</h1>
         <p>HQ-approved campaigns, your local promos, catering leads and your regulars.</p>
         <BranchSwitcher tone="dark" />
       </section>

@@ -39,7 +39,7 @@ export default function HqLibrary() {
   return (
     <HqShell page="partnerportal" active="library" heading="SOPs and brand">
       <div className="hq-pad hq-cx" style={{ display: 'flex', flexDirection: 'column', gap: 18, padding: '8px 32px 40px' }}>
-        <h1 className="disp" style={{ fontSize: 44, margin: 0 }}>SOPs and brand</h1>
+        <h1 className="disp" style={{ margin: 0 }}>SOPs and brand</h1>
         <p style={{ margin: 0, fontSize: 15, maxWidth: 720 }}>The manuals, recipes and brand files every branch works from. Publish a new version when something changes and ask people to read it again.</p>
         {!allowed && <p id="why-pub" className="locked-note">Your role can see this but can’t publish new versions. Ask an HQ manager.</p>}
 
@@ -59,7 +59,7 @@ export default function HqLibrary() {
         <p role="status" aria-live="polite" style={{ margin: 0, fontSize: 14 }}>{docs ? `Showing ${rows.length} of ${docs.length} documents` : ''}</p>
 
         <section className="tile" aria-labelledby="lib-h">
-          <h2 id="lib-h" className="serif" style={{ margin: 0, fontSize: 24, fontWeight: 800 }}>Documents</h2>
+          <h2 id="lib-h" className="serif" style={{ margin: 0, fontWeight: 800 }}>Documents</h2>
           {!docs ? <Skeleton lines={8} /> : !rows.length ? <EmptyState kind="no-results" compact icon="search" title="No documents match" description="Try another word or category." /> : (
             <ul className="cards">
               {rows.map((d) => {

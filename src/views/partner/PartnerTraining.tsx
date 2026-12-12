@@ -49,7 +49,7 @@ export default function PartnerTraining() {
   return (
     <PartnerShell page="partnertoday" active="more" title="Training" subtitle="Courses and team progress">
       <section aria-labelledby="tr-h" className="pb-hero">
-        <h1 id="tr-h" className="disp" style={{ fontSize: 40, color: 'var(--flour)' }}>Training</h1>
+        <h1 id="tr-h" className="disp" style={{ color: 'var(--flour)' }}>Training</h1>
         <p role="status">{courses ? (left ? `${left} required course${left > 1 ? 's' : ''} left to finish.` : 'All your required courses are done. Galing!') : 'Loading your courses…'}</p>
         <BranchSwitcher tone="dark" />
       </section>

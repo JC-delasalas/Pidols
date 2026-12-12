@@ -37,7 +37,7 @@ export default function PartnerLibraryDoc() {
       <PartnerShell page="partnertoday" active="more" title="Document" subtitle="SOPs and brand">
         <section aria-labelledby="doc-h" className="pf-hero">
           {back}
-          <h1 id="doc-h" className="disp" style={{ fontSize: 34, color: 'var(--flour)' }}>{loading ? 'Loading document…' : 'Document not found'}</h1>
+          <h1 id="doc-h" className="disp" style={{ color: 'var(--flour)' }}>{loading ? 'Loading document…' : 'Document not found'}</h1>
         </section>
         {loading ? <section className="card" aria-label="Loading"><Skeleton lines={8} /></section> : (
           <EmptyState kind="no-results" title="We can’t find this document" description="HQ may have removed it, or it isn’t shared with your role."
@@ -51,7 +51,7 @@ export default function PartnerLibraryDoc() {
     <PartnerShell page="partnertoday" active="more" title="Document" subtitle={d.category}>
       <section aria-labelledby="doc-h" className="pf-hero">
         {back}
-        <h1 id="doc-h" className="disp" style={{ fontSize: 34, color: 'var(--flour)' }}>{d.title}</h1>
+        <h1 id="doc-h" className="disp" style={{ color: 'var(--flour)' }}>{d.title}</h1>
         <p>Version {d.version} · Updated {dayLong(d.updatedAt)} · {d.format}{d.size ? `, ${d.size}` : ''}</p>
       </section>
 

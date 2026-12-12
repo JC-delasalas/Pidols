@@ -57,7 +57,7 @@ export default function PartnerLibrary() {
   return (
     <PartnerShell page="partnertoday" active="more" title="SOPs and brand" subtitle="From HQ">
       <section aria-labelledby="lb-h" className="pf-hero">
-        <h1 id="lb-h" className="disp" style={{ fontSize: 40, color: 'var(--flour)' }}>SOPs and brand</h1>
+        <h1 id="lb-h" className="disp" style={{ color: 'var(--flour)' }}>SOPs and brand</h1>
         <p>Manuals, recipes, food safety, brand assets and templates. Always the latest version from HQ.</p>
       </section>
 

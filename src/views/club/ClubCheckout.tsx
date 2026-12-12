@@ -53,7 +53,7 @@ export default function ClubCheckout() {
     return pool.filter((p) => !p.clubOnly && !inBag(p)).slice(0, 6);
   }, [products, cart?.qty]);
 
-  const h1 = (text: string) => <h1 className="disp" style={{ fontSize: 38, paddingTop: 6 }}>{text}</h1>;
+  const h1 = (text: string) => <h1 className="disp" style={{ paddingTop: 6 }}>{text}</h1>;
   if (placed || !bag.ready || !m) return <ClubShell page="clubcheckout" active="menu" title="Checkout" subtitle="Review and pay">{h1(placed ? 'Salamat!' : 'Almost warm.')}<Skeleton lines={8} /></ClubShell>;
   if (!lines.length) return (
     <ClubShell page="clubcheckout" active="menu" title="Checkout" subtitle="Review and pay">
@@ -214,9 +214,10 @@ export default function ClubCheckout() {
           <div className="tot"><dt>Subtotal, {count} {count === 1 ? 'item' : 'items'}</dt><dd className="num">{peso(subtotal)}</dd></div>
           {voucher && <div className={`tot tot-in${vd.off ? ' ck-save' : ''}`}><dt>Voucher, {voucher.title}</dt><dd className="num">{vd.off ? `−${peso(vd.off)}` : 'Can’t use yet'}</dd></div>}
           {pts > 0 && <div className="tot tot-in ck-save"><dt>Points, {pts}</dt><dd className="num">−{peso(pts / 10)}</dd></div>}
-          <div className="tot ck-total"><dt>Total</dt><dd className="num">{peso(total)}</dd></div>
+          {!pick && <div className="tot tot-in"><dt>Delivery fee</dt><dd>Confirmed by the branch</dd></div>}
+          <div className="tot ck-total"><dt>{pick ? 'Total' : 'Total before delivery'}</dt><dd className="num">{peso(total)}</dd></div>
         </dl>
-        <p className="ck-earn"><Icon name="hand-coins" size={18} />You’ll earn <b className="num">{earn}</b> points{mult > 1 ? ', double points today' : ''}.</p>
+        <p className="ck-earn"><Icon name="hand-coins" size={18} /><span>You’ll earn <b className="num">{earn} points</b>{mult > 1 ? ', double points today' : ''}.</span></p>
       </section>
 
       <div className="ck-go">

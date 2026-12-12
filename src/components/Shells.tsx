@@ -8,6 +8,7 @@ import { api, ROLE_LABEL } from '../services';
 import { useBranchId } from '../views/partner/common';
 import { PoweredByVelxsyra } from './Velxsyra';
 import { SkipLink } from './SkipLink';
+import { BagButton, BagDrawer } from '../views/club/parts';
 
 const LOGO = '/img/logo/mascot-icon-128.webp';
 
@@ -54,6 +55,8 @@ export function ClubShell({ page, active, title, subtitle, children }: { page: s
           {children}
           <AppFooter />
         </AppShell>
+        <BagButton />
+        <BagDrawer />
       </div>
     </div>
   );

@@ -29,25 +29,25 @@ export default function PartnerAccount() {
       <section aria-labelledby="me-h" style={{ background: 'var(--oven)', color: 'var(--flour)', borderRadius: 28, padding: 20, display: 'flex', gap: 14, alignItems: 'center' }}>
         <Avatar name={u.name} size={64} />
         <div>
-          <h1 id="me-h" className="disp" style={{ fontSize: 30, color: 'var(--flour)' }}>{u.name}</h1>
+          <h1 id="me-h" className="disp" style={{ color: 'var(--flour)' }}>{u.name}</h1>
           <p style={{ margin: '6px 0 0', fontSize: 14, color: 'var(--flour-mute)' }}>{u.title}</p>
           <span className={`role-chip role-chip--${u.role}`} style={{ marginTop: 8 }}>{ROLE_LABEL[u.role]}</span>
         </div>
       </section>
       <section className="card" aria-labelledby="br-h">
-        <h2 id="br-h" className="serif" style={{ margin: 0, fontSize: 20, fontWeight: 800 }}>{mine.length > 1 ? 'Your branches' : 'Your branch'}</h2>
+        <h2 id="br-h" className="serif" style={{ margin: 0, fontWeight: 800 }}>{mine.length > 1 ? 'Your branches' : 'Your branch'}</h2>
         <ul className="list-rows">
           {mine.map((b) => <li key={b.id}><span className="grow"><b>Pidol’s {b.name}</b><br /><span style={{ fontSize: 13, color: 'var(--crust)' }}>{b.id}, {b.type}, {b.area}</span></span></li>)}
         </ul>
       </section>
       <section className="card" aria-labelledby="pm-h">
-        <h2 id="pm-h" className="serif" style={{ margin: 0, fontSize: 20, fontWeight: 800 }}>What you can do</h2>
+        <h2 id="pm-h" className="serif" style={{ margin: 0, fontWeight: 800 }}>What you can do</h2>
         <p style={{ margin: 0, fontSize: 14, color: 'var(--crust)' }}>{ROLE_SUMMARY[u.role]}</p>
         <ul style={{ margin: 0, paddingLeft: 20, fontSize: 14, lineHeight: 1.6 }}>{perms.map((p) => <li key={p}>{PERM_LABEL[p]}</li>)}</ul>
         {u.role.startsWith('hq') && <Button variant="secondary" href="/hq">Open the HQ portal</Button>}
       </section>
       <section className="card" aria-labelledby="ap-h">
-        <h2 id="ap-h" className="serif" style={{ margin: 0, fontSize: 20, fontWeight: 800 }}>This device</h2>
+        <h2 id="ap-h" className="serif" style={{ margin: 0, fontWeight: 800 }}>This device</h2>
         <p style={{ margin: 0, fontSize: 14 }}>Install the app on the branch tablet so the team can keep working when the internet drops.</p>
         <InstallButton />
         <Button variant="danger" icon="log-out" onClick={async () => { await signOut(); nav('/signin', { replace: true }); }}>Sign out</Button>

@@ -33,18 +33,18 @@ export default function HqComms() {
   return (
     <HqShell page="partnerportal" active="comms" heading="Announcements">
       <div className="hq-pad hq-cx" style={{ display: 'flex', flexDirection: 'column', gap: 18, padding: '8px 32px 40px' }}>
-        <h1 className="disp" style={{ fontSize: 44, margin: 0 }}>Announcements</h1>
+        <h1 className="disp" style={{ margin: 0 }}>Announcements</h1>
         <p style={{ margin: 0, fontSize: 15, maxWidth: 720 }}>Tell the network what’s changing, see who has read it, and answer what branches send back.</p>
 
         <div className="bento">
           <section className="tile span-5" aria-labelledby="cm-new">
-            <h2 id="cm-new" className="serif" style={{ margin: 0, fontSize: 24, fontWeight: 800 }}>New announcement</h2>
+            <h2 id="cm-new" className="serif" style={{ margin: 0, fontWeight: 800 }}>New announcement</h2>
             {!allowed && <p id="why-post" className="locked-note">Your role can see this but can’t post announcements. Ask an HQ manager.</p>}
             <Compose allowed={allowed} />
           </section>
 
           <section className="tile span-7" aria-labelledby="cm-posted">
-            <h2 id="cm-posted" className="serif" style={{ margin: 0, fontSize: 24, fontWeight: 800 }}>Posted</h2>
+            <h2 id="cm-posted" className="serif" style={{ margin: 0, fontWeight: 800 }}>Posted</h2>
             {!posts ? <Skeleton lines={8} /> : !posts.length ? <EmptyState kind="first-use" compact icon="bell" title="Nothing posted yet" description="Your first announcement will show here." /> : (
               <ul className="list-rows">
                 {posts.map((a) => {

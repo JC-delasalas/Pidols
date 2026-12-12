@@ -123,7 +123,7 @@ export default function PartnerNews() {
   return (
     <PartnerShell page="partnertoday" active="more" title="News from HQ" subtitle="Announcements and feedback">
       <section aria-labelledby="news-h" className="pb-hero">
-        <h1 id="news-h" className="disp" style={{ fontSize: 40, color: 'var(--flour)' }}>News from HQ</h1>
+        <h1 id="news-h" className="disp" style={{ color: 'var(--flour)' }}>News from HQ</h1>
         <p role="status">{news ? (unread || toAck ? `${unread} new${toAck ? `, ${toAck} to confirm` : ''}.` : 'You’re all caught up.') : 'Loading…'}</p>
       </section>
 

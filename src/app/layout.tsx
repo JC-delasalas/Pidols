@@ -4,6 +4,7 @@ import { Providers } from './providers';
 import '@/styles/ds.css';
 import '@/styles/tokens.css';
 import '@/styles/app.css';
+import '@/styles/compact.css';
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || 'https://pidols-alpha.vercel.app';
 const DESC = "Fresh pandesal and Filipino breads from Pidol's Bakeshop. Order ahead with the Premium Bread Club, find a branch, or open a Pidol's franchise.";

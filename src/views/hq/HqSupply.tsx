@@ -101,7 +101,7 @@ export default function HqSupply() {
   return (
     <HqShell page="partnerportal" active="supply" heading="Supply orders">
       <div className="hq-pad hq-ops" style={{ display: 'flex', flexDirection: 'column', gap: 18, padding: '8px 32px 40px' }}>
-        <h1 className="disp" style={{ fontSize: 44 }}>Supply orders</h1>
+        <h1 className="disp" >Supply orders</h1>
         <p className="note">Branches order flour, fillings and packaging from the commissary. Approve new orders, then mark them dispatched when the truck leaves.</p>
         <SegmentedControl tone="brand" label="Show orders" value={filter} onChange={(v: string) => setFilter(v as Filter)}
           options={FILTERS.map((f) => ({ value: f.value, label: orders ? `${f.label} (${count(f.value)})` : f.label }))} />

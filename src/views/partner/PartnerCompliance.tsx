@@ -133,7 +133,7 @@ export default function PartnerCompliance() {
   return (
     <PartnerShell page="partnertoday" active="more" title="Permits and audits" subtitle="Compliance">
       <section aria-labelledby="cp-h" className="pf-hero">
-        <h1 id="cp-h" className="disp" style={{ fontSize: 40, color: 'var(--flour)' }}>Permits and audits</h1>
+        <h1 id="cp-h" className="disp" style={{ color: 'var(--flour)' }}>Permits and audits</h1>
         <p role="status">{docs ? (problems ? `${problems} ${problems === 1 ? 'document needs' : 'documents need'} attention.` : 'All documents are in order.') : 'Checking your documents…'}</p>
         <BranchSwitcher tone="dark" />
       </section>
