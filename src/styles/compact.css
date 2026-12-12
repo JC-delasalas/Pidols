@@ -112,3 +112,11 @@
   :root .pg-menu .mhero h1 { font-size: clamp(40px, 11vw, 52px); }
   :root .pg-main .btn, :root .pg-menu .btn, :root .pg-franchise .btn { height: 48px; padding: 0 22px; font-size: 15px; }
 }
+
+/* Edge-to-edge strips (carousels, menu chips, the plans photo) bleed by exactly the gutter, whatever it is. */
+@media (max-width: 899px) {
+  .app-frame .clx-scroller, .app-frame.pg-clubhome2 .ch-promos__track { margin-left: calc(-1 * var(--gutter)); margin-right: calc(-1 * var(--gutter)); padding-left: var(--gutter); padding-right: var(--gutter); scroll-padding: 0 var(--gutter); }
+  .app-frame.pg-clubmenu .cm-nav { margin-left: calc(-1 * var(--gutter)); margin-right: calc(-1 * var(--gutter)); }
+  .app-frame.pg-clubmenu .cm-chips { padding-left: var(--gutter); padding-right: var(--gutter); }
+  .app-frame.pg-clubplans .ph-shell__mmain > div[style*="margin: 0px -20px"] { margin-left: calc(-1 * var(--gutter)) !important; margin-right: calc(-1 * var(--gutter)) !important; }
+}
