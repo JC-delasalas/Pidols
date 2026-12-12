@@ -1,6 +1,6 @@
 'use client';
 import { createContext, useContext, useEffect, useState, type FormEvent, type ReactNode } from 'react';
-import { Button, TextField } from '../../ds';
+import { Button, TextField } from '@/design-system';
 import { api, type Branch } from '../../services';
 
 interface S { query: string; results?: Branch[]; searched: boolean; busy: boolean; search(q: string): void }

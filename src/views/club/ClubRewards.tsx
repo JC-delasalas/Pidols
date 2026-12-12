@@ -2,10 +2,10 @@
 // Premium Bread Club · Rewards: Suki tier and points, rewards for points, vouchers, deals, how to earn, history.
 import { useState } from 'react';
 import { useNavigate } from '@/lib/router';
-import { ClubShell } from '../../components/Shells';
-import { useToast } from '../../components/Toasts';
-import { Button, CountUp, EmptyState, Icon, Modal, ProgressBar, Skeleton, StatusPill } from '../../ds';
-import { ShowMore } from '@/components/ShowMore';
+import { ClubShell } from '@/components/layout/Shells';
+import { useToast } from '@/components/feedback/Toasts';
+import { Button, CountUp, EmptyState, Icon, Modal, ProgressBar, Skeleton, StatusPill } from '@/design-system';
+import { ShowMore } from '@/components/ui/ShowMore';
 import { useApi } from '../../hooks/useApi';
 import { useTitle } from '../../hooks/useTitle';
 import { dayLabel } from '../../lib/format';

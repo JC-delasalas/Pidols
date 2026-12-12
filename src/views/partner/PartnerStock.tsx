@@ -1,10 +1,10 @@
 'use client';
 // Partner app · Shelf stock and wastage log (built from the design system's WastageLogger)
 import { useAuth } from '@/auth/AuthContext';
-import { PartnerShell } from '@/components/Shells';
-import { useToast } from '@/components/Toasts';
+import { PartnerShell } from '@/components/layout/Shells';
+import { useToast } from '@/components/feedback/Toasts';
 import { useState } from 'react';
-import { Button, EmptyState, FreshnessTimer, Modal, SegmentedControl, Skeleton, StatusPill, TextField, WastageLogger } from '@/ds';
+import { Button, EmptyState, FreshnessTimer, Modal, SegmentedControl, Skeleton, StatusPill, TextField, WastageLogger } from '@/design-system';
 import { useApi } from '@/hooks/useApi';
 import { useTitle } from '@/hooks/useTitle';
 import { dayLabel, peso, pesoWhole, time } from '@/lib/format';
@@ -14,7 +14,7 @@ import { useBranchId, useClock } from './common';
 import { StockPill } from './PartnerSupplies';
 import '@/styles/pages/partnertoday.css';
 import '@/styles/pages/partnerfranchise.css';
-import { ShowMore } from '@/components/ShowMore';
+import { ShowMore } from '@/components/ui/ShowMore';
 
 const daysLeftText = (i: InventoryLine) => (i.onHand <= 0 ? 'None left' : i.dailyUse <= 0 ? 'Barely used' : i.daysLeft < 1 ? 'Runs out today' : `About ${i.daysLeft} ${i.daysLeft === 1 ? 'day' : 'days'} left`);
 const countedWhen = (iso: string) => (new Date(iso).toDateString() === new Date().toDateString() ? `today, ${time(iso)}` : `${dayLabel(iso)}, ${time(iso)}`);

@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import { useAuth } from '../auth/AuthContext';
+import { useAuth } from '@/auth/AuthContext';
 
 /** "Login with Velxsyra": starts the OAuth 2.0 + PKCE flow (mock identity provider for now). */
 export function VelxsyraButton({ next, label = 'Login with Velxsyra' }: { next?: string; label?: string }) {

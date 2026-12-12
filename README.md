@@ -1,6 +1,37 @@
-# Pidol's Bakeshop web app (front-end)
+# Pidol's Bakeshop
 
-Next.js 16 + TypeScript front-end for Pidol's Bakeshop, built from the Pidol's HQ design canvas:
+The website, **Premium Bread Club** customer app, **franchise partner app** and **HQ console** for Pidol's Bakeshop,
+as one Next.js 16 + React 19 + TypeScript front-end. It runs today on an in-browser mock API and is ready for a NestJS
+backend.
+
+**Live:** https://pidols-alpha.vercel.app · **Docs:** [docs/](docs/README.md) · **Security:** [SECURITY.md](SECURITY.md)
+
+[![CI](https://github.com/Velxsyra/Pidols-Bakeshop/actions/workflows/ci.yml/badge.svg)](https://github.com/Velxsyra/Pidols-Bakeshop/actions/workflows/ci.yml)
+
+## Quick start
+
+Needs Node.js 20.9 or newer.
+
+```bash
+npm ci
+npm run dev        # http://localhost:3000, hot reload
+```
+
+Production build (the PWA, offline mode and Install button only work here):
+
+```bash
+npm run build
+npm start          # http://localhost:3000
+```
+
+| Command | |
+|---|---|
+| `npm run dev` | dev server |
+| `npm run build` / `npm start` | production build and server |
+| `npm run check` | build and typecheck, as CI does |
+| `npm run audit:deps` | dependency vulnerability audit |
+
+## What's inside
 
 - **Website**: home, full menu (`/menu`, real prices from the Pidol's menu), store finder, franchise page with a working application form.
 - **Premium Bread Club** (customers): tabs Home, Menu, Rewards, Plan, Me. Home has promos, "Mainit pa" out-of-oven times, the active order, categories, bestsellers, order again, deals and rewards progress. Menu is the full Pidol's menu (about 50 items with photos, flavours and sizes, real prices). Rewards has Suki tiers, a points catalogue and vouchers used at checkout. Plus the bread plan, order tracking and account.
@@ -18,23 +49,26 @@ Next.js 16 + TypeScript front-end for Pidol's Bakeshop, built from the Pidol's H
 - **HQ portal**: network overview with franchise health, branches, unit reports, supply orders, compliance (document review, inspections, agreements), SOPs and brand (publish new versions), franchise pipeline with site approvals, openings, royalties and fees, training, announcements and feedback, marketing approvals, audit log, team and access.
 - **Login with Velxsyra** (OAuth 2.0 + PKCE, mocked for now) and a **Powered by Velxsyra** badge on every app.
 
-The backend will be NestJS. Until then, a mock API runs in the browser. See [docs/API.md](docs/API.md) for the REST contract the NestJS API should implement.
+## Repository layout
 
-## Run it
-
-Needs Node.js 20.9 or newer.
-
-```bash
-npm install
-npm run dev          # http://localhost:3000, hot reload
+```
+.github/          CI (build, typecheck, dependency audit), Dependabot, PR and issue templates
+design/           design source of truth: design system, approved screens (canvas/*.dc.html), brand assets
+docs/             architecture, development, deployment, API contract, security, accessibility, audits
+public/           images, icons, fonts, service worker, offline page
+scripts/          build helpers
+src/
+  app/            routes (App Router): thin files that render a view
+  auth/           session context and route guard
+  components/     auth/ · feedback/ · layout/ · pwa/ · ui/
+  design-system/  Pidol's HQ design system: typed wrappers (index.ts) and the vendored bundle
+  hooks/  lib/    small hooks and helpers (format, limits, safe redirects, router)
+  services/       the one Api interface: mock/ (default) and http/ (NestJS)
+  styles/         tokens, design system CSS, shared app.css, one stylesheet per screen in pages/
+  views/          screens: site/ · club/ · partner/ · hq/ · auth/ · app/ · system/
 ```
 
-Production build (this is what the PWA and offline mode use; the service worker only registers in production):
-
-```bash
-npm run build
-npm start            # http://localhost:3000
-```
+Details and conventions: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Visual rules: [design/CLAUDE.md](design/CLAUDE.md).
 
 ## Demo accounts
 
@@ -58,50 +92,32 @@ Franchise flows: as Ramon, open **Stock**, tap "Order what's low", send the orde
 
 Demo data is saved in your browser (localStorage) and resets each day. Each browser has its own copy: a cross-role demo (Maria orders on a phone, Rico packs on a tablet) only works when both roles use the same browser, for example in two tabs. Signing in as a different role in another tab of the same browser shares the same data.
 
-## Project layout
+## Backend (NestJS)
 
-```
-src/app/            Next.js routes (App Router). /club, /partner and /hq are guarded by role.
-src/views/          Screens (client components) used by the routes.
-src/components/     Shells, Velxsyra button and badge, demo picker, toasts, PWA prompts.
-src/services/       Api interface, types (DTOs), roles, mock API and HTTP (NestJS) API.
-src/vendor/         Pidol's HQ design system bundle (window.Pidols).
-src/styles/         Design tokens, design system CSS, per-screen CSS, app.css.
-public/             Images, icons, fonts, service worker (sw.js), offline page.
-docs/API.md         REST contract for the NestJS backend.
-```
+Nothing in the screens changes when the backend arrives: they only call `api.*` from `src/services`. Set
+`NEXT_PUBLIC_API_MODE=http` and `NEXT_PUBLIC_API_BASE_URL` (see `.env.example`). The REST contract is in
+[docs/API.md](docs/API.md); what the backend must enforce is in [docs/SECURITY.md](docs/SECURITY.md). HTTP builds leave
+out the mock and every demo account.
 
-## Repository layout
+## Quality bar
 
-- The Next.js app is at the repository root, so Vercel builds it with no extra settings (framework preset: Next.js, build `npm run build`).
-- `design/` holds the Pidol's HQ design system, the approved screens (`design/canvas/*.dc.html`) and the brand assets (`design/assets`). Read `design/CLAUDE.md` before changing anything visual. The app's copies of the logos, photos and component bundle live in `public/` and `src/vendor/`.
+- **Accessibility:** WCAG 2.2 AA, 44 px touch targets, keyboard and screen reader friendly, reduced motion, reflow to
+  320 px. See [docs/ACCESSIBILITY.md](docs/ACCESSIBILITY.md).
+- **PWA:** manifest with maskable icons and shortcuts, offline pages, update prompt, and an Install button on sign-in
+  for every device (one tap on Android and desktop Chrome/Edge, step-by-step on iPhone, iPad and Mac Safari).
+- **Security:** strict headers and CSP, no secrets in the bundle, safe redirects, encoded API paths, input limits.
+  Independently audited; see [docs/SECURITY.md](docs/SECURITY.md).
 
 ## Deploying
 
-The repository is connected to Vercel: every push to `main` deploys to production, and every other branch or pull request gets a preview URL. No environment variables are needed while the app runs on the mock API.
+Every push to `main` of `JC-delasalas/Pidols` deploys to Vercel; `Velxsyra/Pidols-Bakeshop` is kept identical.
+See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
-## Switching to the NestJS API
+## Contributing
 
-Copy `.env.example` to `.env.local` and set:
-
-```
-NEXT_PUBLIC_API_MODE=http
-NEXT_PUBLIC_API_BASE_URL=http://localhost:4000/api/v1
-```
-
-Nothing in the screens changes: they only call `api.*` from `src/services`.
-
-## Accessibility and PWA
-
-- Target: WCAG 2.2 AA. Checked with axe-core on every screen and role (0 violations), Lighthouse accessibility 100 on public pages.
-- Skip links, focus moved to the main content after each navigation, page titles per screen, 24px+ targets, reduced-motion support, reflow down to 320px, forced-colors support.
-- PWA: web manifest with maskable icons, shortcuts and screenshots; service worker with offline pages and an "update ready" prompt; install button where the browser supports it. Chrome reports no installability errors.
-
-## Brand
-
-Logos, product photos, menu items and the design-system bundle come from the Pidol's design repo (`GitHub/Pidols`: `assets/`, `canvas/Menu.dc.html`, `design-system/components/bundle.*`). The brand mascot is placed with the design system's `Logo` atom: the badge on the website, the butter-square icon in app bars and app icons, the full figure in the home hero. `src/vendor/pidols-ds.js` is the design-system bundle with four small accessibility patches (see its first line).
+Read [CONTRIBUTING.md](CONTRIBUTING.md). Report security problems privately: [SECURITY.md](SECURITY.md).
 
 ## Notes
 
 - Prices, plan contents and HQ figures marked as samples or `[CONFIRM]` are placeholders from the design.
-- Screens render on the client because the design-system bundle needs the browser. Server rendering of the public pages can come later for faster first paint.
+- Food and store photos are AI-generated placeholders until the brand shoot.

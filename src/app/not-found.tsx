@@ -1,4 +1,4 @@
-import View from '@/views/NotFound';
+import View from '@/views/system/NotFound';
 
 export default function NotFound() {
   return <View />;

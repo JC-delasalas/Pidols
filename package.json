@@ -7,7 +7,9 @@
     "dev": "next dev -p 3000",
     "build": "next build",
     "start": "next start -p 3000",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "check": "npm run build && npm run typecheck",
+    "audit:deps": "npm audit --omit=dev"
   },
   "dependencies": {
     "next": "16.5.1",
@@ -19,5 +21,12 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19",
     "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=20.9"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Velxsyra/Pidols-Bakeshop.git"
   }
 }

@@ -4,11 +4,13 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useNavigate, useSearchParams } from '@/lib/router';
 import { safeNext } from '@/lib/safeNext';
 import { useAuth } from '../../auth/AuthContext';
-import { DemoAccounts } from '../../components/DemoAccounts';
-import { InstallCard } from '../../components/InstallPrompt';
-import { SkipLink } from '../../components/SkipLink';
-import { PoweredByVelxsyra, VelxsyraButton } from '../../components/Velxsyra';
-import { Checkbox, SegmentedControl, TextField , Logo } from '../../ds';
+import { DemoAccounts } from '@/components/auth/DemoAccounts';
+/** Demo accounts, codes and passwords exist only with the in-browser mock API, never against the real backend. */
+const DEMO = process.env.NEXT_PUBLIC_API_MODE !== 'http';
+import { InstallCard } from '@/components/pwa/InstallPrompt';
+import { SkipLink } from '@/components/layout/SkipLink';
+import { PoweredByVelxsyra, VelxsyraButton } from '@/components/auth/Velxsyra';
+import { Checkbox, SegmentedControl, TextField , Logo } from '@/design-system';
 import { useTitle } from '../../hooks/useTitle';
 import { api, ApiError, homeFor, type Session } from '../../services';
 import '../../styles/pages/signin.css';
@@ -70,7 +72,7 @@ export default function SignIn() {
           {c ? <CustomerForm key="c" /> : <PartnerForm key="p" />}
           <div className="or" aria-hidden="true"><span>or</span></div>
           <VelxsyraButton next={params.get('next') || undefined} />
-          <DemoAccounts />
+          {DEMO && <DemoAccounts />}
           <div className="signin-foot"><PoweredByVelxsyra tone="light" /></div>
         </main>
       </div>
@@ -92,7 +94,7 @@ function CustomerForm() {
 
   const send = async (e: FormEvent) => {
     e.preventDefault(); setErr(undefined); setBusy(true);
-    try { const r = await api.auth.requestOtp(phone); setSentTo(r.sentTo); setDemoCode(r.demoCode); setStep('code'); }
+    try { const r = await api.auth.requestOtp(phone); setSentTo(r.sentTo); setDemoCode(DEMO ? r.demoCode : undefined); setStep('code'); }
     catch (x) { setErr((x as Error).message); } finally { setBusy(false); }
   };
   const verify = async (e: FormEvent) => {
@@ -116,7 +118,7 @@ function CustomerForm() {
     <form className="form-swap" onSubmit={send} style={{ display: 'flex', flexDirection: 'column', gap: 20 }} noValidate>
       <TextField label="Mobile number" prefix="+63" placeholder="917 123 4567" inputMode="tel" type="tel" autoComplete="tel-national" value={phone}
         onChange={(e: React.ChangeEvent<HTMLInputElement>) => setPhone(e.target.value)}
-        hint="We'll text you a 6-digit code. No password needed. Demo: use 917 123 4567." error={err} />
+        hint={DEMO ? "We'll text you a 6-digit code. No password needed. Demo: use 917 123 4567." : "We'll text you a 6-digit code. No password needed."} error={err} />
       <button className="go" type="submit" aria-busy={busy || undefined} disabled={busy}>{busy ? 'Sending…' : 'Send my code'}</button>
       <p style={{ margin: 0, fontSize: 15, color: 'var(--crust)' }}>New to the Bread Club? <a href="/club/plans" style={{ color: 'var(--red-ink)', fontWeight: 700 }}>See the plans</a></p>
       <p style={{ margin: 0, fontSize: 14, color: 'var(--crust)' }}>We use your number to sign you in and to send order updates. <a href="/privacy" style={{ color: 'var(--red-ink)', fontWeight: 700 }}>Privacy notice</a></p>
@@ -148,15 +150,15 @@ function PartnerForm() {
       <SegmentedControl tone="brand" label="Your role" value={role} onChange={(v: PRole) => setRole(v)} options={ROLE_OPTIONS} />
       <TextField label="Work email or branch code" placeholder={ph} autoComplete="username" value={email}
         onChange={(e: React.ChangeEvent<HTMLInputElement>) => setEmail(e.target.value)} error={err?.field === 'email' ? err.msg : undefined}
-        hint="Demo: ramon@demo.pidols.ph, rico@demo.pidols.ph or jun@demo.pidols.ph" />
+        hint={DEMO ? "Demo: ramon@demo.pidols.ph, rico@demo.pidols.ph or jun@demo.pidols.ph" : undefined} />
       <TextField label="Password" type="password" placeholder="Your password" autoComplete="current-password" value={pw}
         onChange={(e: React.ChangeEvent<HTMLInputElement>) => setPw(e.target.value)} error={err?.field === 'password' ? err.msg : undefined}
-        hint="Demo password: pidols-demo" />
+        hint={DEMO ? "Demo password: pidols-demo" : undefined} />
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
         <Checkbox label="Keep me signed in on this device" checked={remember} onChange={(v: boolean) => setRemember(v)} />
         <button type="button" className="linkish" aria-expanded={forgot} onClick={() => setForgot(!forgot)} style={{ fontSize: 15, fontWeight: 700, color: 'var(--red-ink)' }}>Forgot password?</button>
       </div>
-      {forgot && <p className="note-box" role="status">Your HQ admin can reset it from Team & access. In this demo every partner password is <b>pidols-demo</b>.</p>}
+      {forgot && <p className="note-box" role="status">Your HQ admin can reset it from Team & access. {DEMO && <> In this demo every partner password is <b>pidols-demo</b>.</>}</p>}
       <button className="go" type="submit" aria-busy={busy || undefined} disabled={busy}>{busy ? 'Signing in…' : cta}</button>
       <p style={{ margin: 0, fontSize: 15, color: 'var(--crust)' }}>Not a partner yet? <a href="/franchise" style={{ color: 'var(--red-ink)', fontWeight: 700 }}>See franchise packages</a></p>
     </form>

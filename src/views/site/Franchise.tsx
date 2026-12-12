@@ -1,10 +1,10 @@
 'use client';
-import { Logo } from '../../ds';
+import { Logo } from '@/design-system';
 // "Become a franchisee" page, from the Franchise design canvas.
 import { useState } from 'react';
 import { useAuth } from '../../auth/AuthContext';
-import { SkipLink } from '../../components/SkipLink';
-import { PoweredByVelxsyra } from '../../components/Velxsyra';
+import { SkipLink } from '@/components/layout/SkipLink';
+import { PoweredByVelxsyra } from '@/components/auth/Velxsyra';
 import { useTitle } from '../../hooks/useTitle';
 import { homeFor } from '../../services';
 import { ApplyForm, emptyForm, type ApplyFormState } from './ApplyForm';

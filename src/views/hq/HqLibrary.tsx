@@ -2,16 +2,16 @@
 // HQ portal · SOPs and brand library: versions, acknowledgement rates and publishing new versions
 import { useState } from 'react';
 import { useAuth } from '@/auth/AuthContext';
-import { HqShell } from '@/components/Shells';
-import { useToast } from '@/components/Toasts';
-import { Button, EmptyState, Modal, ProgressBar, Select, Skeleton, StatusPill, Switch, TextField } from '@/ds';
+import { HqShell } from '@/components/layout/Shells';
+import { useToast } from '@/components/feedback/Toasts';
+import { Button, EmptyState, Modal, ProgressBar, Select, Skeleton, StatusPill, Switch, TextField } from '@/design-system';
 import { useApi } from '@/hooks/useApi';
 import { useTitle } from '@/hooks/useTitle';
 import { dayLong } from '@/lib/format';
 import { api, type LibraryCategory, type LibraryDoc } from '@/services';
 import '@/styles/pages/partnerportal.css';
 import '@/styles/pages/hqcomply.css';
-import { ShowMore } from '@/components/ShowMore';
+import { ShowMore } from '@/components/ui/ShowMore';
 
 const CATS: LibraryCategory[] = ['Operations', 'Recipes and specs', 'Food safety', 'Brand', 'Templates', 'Policies'];
 const AUD: Record<LibraryDoc['audience'], string> = { all: 'Everyone', franchisee: 'Franchisees' };

@@ -2,16 +2,16 @@
 // HQ portal · Announcements: post to the network, see read and acknowledgement rates, poll results, and reply to branch feedback
 import { useState } from 'react';
 import { useAuth } from '@/auth/AuthContext';
-import { HqShell } from '@/components/Shells';
-import { useToast } from '@/components/Toasts';
-import { Button, EmptyState, ProgressBar, Select, Skeleton, StatusPill, Switch, TextField } from '@/ds';
+import { HqShell } from '@/components/layout/Shells';
+import { useToast } from '@/components/feedback/Toasts';
+import { Button, EmptyState, ProgressBar, Select, Skeleton, StatusPill, Switch, TextField } from '@/design-system';
 import { useApi } from '@/hooks/useApi';
 import { useTitle } from '@/hooks/useTitle';
 import { dayLong, time } from '@/lib/format';
 import { api, type Announcement, type Feedback } from '@/services';
 import '@/styles/pages/partnerportal.css';
 import '@/styles/pages/hqcomply.css';
-import { ShowMore } from '@/components/ShowMore';
+import { ShowMore } from '@/components/ui/ShowMore';
 
 const CATS: Announcement['category'][] = ['Policy', 'Product', 'Operations', 'Marketing', 'Recognition'];
 const AUD: Record<Announcement['audience'], string> = { all: 'Everyone', franchisee: 'Franchisees', branch_staff: 'Branch teams' };

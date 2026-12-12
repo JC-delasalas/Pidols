@@ -2,9 +2,9 @@
 // Partner app · Permits, contracts, health certificates and inspection findings for one branch.
 import { useState } from 'react';
 import { useAuth } from '@/auth/AuthContext';
-import { PartnerShell } from '@/components/Shells';
-import { useToast } from '@/components/Toasts';
-import { Button, EmptyState, Modal, Skeleton, StatusPill, TextField } from '@/ds';
+import { PartnerShell } from '@/components/layout/Shells';
+import { useToast } from '@/components/feedback/Toasts';
+import { Button, EmptyState, Modal, Skeleton, StatusPill, TextField } from '@/design-system';
 import { useApi } from '@/hooks/useApi';
 import { useTitle } from '@/hooks/useTitle';
 import { dayLong } from '@/lib/format';

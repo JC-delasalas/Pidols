@@ -1,7 +1,7 @@
 'use client';
 // HQ portal · Franchise pipeline: applications from the website form and site approvals
-import { HqShell } from '@/components/Shells';
-import { EmptyState, Skeleton, StatusPill } from '@/ds';
+import { HqShell } from '@/components/layout/Shells';
+import { EmptyState, Skeleton, StatusPill } from '@/design-system';
 import { useApi } from '@/hooks/useApi';
 import { useTitle } from '@/hooks/useTitle';
 import { dayLong } from '@/lib/format';

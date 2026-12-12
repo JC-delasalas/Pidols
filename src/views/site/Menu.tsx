@@ -2,15 +2,15 @@
 // The full menu page, from the Menu design canvas. Items and prices are the Manila Depot menu in the design's renderVals().
 import { useEffect, useRef, useState } from 'react';
 import { useAuth } from '../../auth/AuthContext';
-import { InstallButton } from '../../components/InstallPrompt';
-import { SkipLink } from '../../components/SkipLink';
-import { PoweredByVelxsyra } from '../../components/Velxsyra';
-import { Logo, SiteFooter } from '../../ds';
+import { InstallButton } from '@/components/pwa/InstallPrompt';
+import { SkipLink } from '@/components/layout/SkipLink';
+import { PoweredByVelxsyra } from '@/components/auth/Velxsyra';
+import { Logo, SiteFooter } from '@/design-system';
 import { useTitle } from '../../hooks/useTitle';
 import { homeFor } from '../../services';
 import '../../styles/pages/menu.css';
 import { SHOW_FRANCHISE_CTA } from '../../lib/flags';
-import { ShowMore } from '@/components/ShowMore';
+import { ShowMore } from '@/components/ui/ShowMore';
 
 const BADGE = '/img/logo/mascot-badge-320.webp';
 

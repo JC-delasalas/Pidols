@@ -3,9 +3,9 @@
 // Greeting + where you get your bread, offers, what's coming out of the oven, your order, the menu, deals, points and plan.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useAuth } from '@/auth/AuthContext';
-import { ClubShell } from '@/components/Shells';
-import { useToast } from '@/components/Toasts';
-import { Button, Icon, Modal, ProgressBar, SegmentedControl, Select, Skeleton, StatusPill } from '@/ds';
+import { ClubShell } from '@/components/layout/Shells';
+import { useToast } from '@/components/feedback/Toasts';
+import { Button, Icon, Modal, ProgressBar, SegmentedControl, Select, Skeleton, StatusPill } from '@/design-system';
 import { useApi } from '@/hooks/useApi';
 import { useTitle } from '@/hooks/useTitle';
 import { dayLabel, peso, relDay, time } from '@/lib/format';
@@ -301,7 +301,7 @@ function PromoCarousel({ promos, vouchers, busy, onAction }: { promos: Promo[]; 
                 <h3 className="disp ch-promo__title">{p.title}</h3>
                 <p className="ch-promo__text">{p.body}</p>
                 <div className="ch-promo__foot">
-                  {p.cta.href ? (
+                  {p.cta.href && p.cta.href.startsWith('/') && !p.cta.href.startsWith('//') ? (
                     <a className="ch-btn ch-promo__cta" href={p.cta.href}>{p.cta.label}<Icon name="chevron-right" size={18} /></a>
                   ) : claimed ? (
                     <span className="ch-promo__done"><Icon name="circle-check" size={18} />Claimed, ready at checkout</span>

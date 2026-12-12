@@ -2,9 +2,9 @@
 // HQ portal · Openings: checklists for branches getting ready to open
 import { useState } from 'react';
 import { useAuth } from '@/auth/AuthContext';
-import { HqShell } from '@/components/Shells';
-import { useToast } from '@/components/Toasts';
-import { Button, EmptyState, ProgressBar, Skeleton, StatusPill } from '@/ds';
+import { HqShell } from '@/components/layout/Shells';
+import { useToast } from '@/components/feedback/Toasts';
+import { Button, EmptyState, ProgressBar, Skeleton, StatusPill } from '@/design-system';
 import { useApi } from '@/hooks/useApi';
 import { useTitle } from '@/hooks/useTitle';
 import { dayLong } from '@/lib/format';

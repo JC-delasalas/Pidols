@@ -1,10 +1,10 @@
 'use client';
 import { useState } from 'react';
-import { useAfterSignIn } from '../views/auth/SignIn';
-import { Avatar } from '../ds';
-import { useApi } from '../hooks/useApi';
-import { api, ROLE_LABEL, ROLE_SUMMARY } from '../services';
-import { useToast } from './Toasts';
+import { useAfterSignIn } from '@/views/auth/SignIn';
+import { Avatar } from '@/design-system';
+import { useApi } from '@/hooks/useApi';
+import { api, ROLE_LABEL, ROLE_SUMMARY } from '@/services';
+import { useToast } from '@/components/feedback/Toasts';
 
 /** One-tap demo sign-in for every role, so people can try each view of the app. */
 export function DemoAccounts() {

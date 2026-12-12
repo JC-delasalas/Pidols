@@ -2,9 +2,9 @@
 // Premium Bread Club · Bag: see and change what you're ordering before checkout.
 // Reachable from the bag button in the app bar on every Club page, and from the bag bar on the menu.
 import { useNavigate } from '@/lib/router';
-import { ClubShell } from '../../components/Shells';
-import { useToast } from '../../components/Toasts';
-import { Button, EmptyState, Icon, QuantityStepper, Skeleton } from '../../ds';
+import { ClubShell } from '@/components/layout/Shells';
+import { useToast } from '@/components/feedback/Toasts';
+import { Button, EmptyState, Icon, QuantityStepper, Skeleton } from '@/design-system';
 import { useApi } from '../../hooks/useApi';
 import { useTitle } from '../../hooks/useTitle';
 import { dayLabel, peso } from '../../lib/format';

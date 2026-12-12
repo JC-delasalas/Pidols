@@ -2,12 +2,12 @@
 import { useEffect, type ReactNode } from 'react';
 import { useRouter } from 'next/navigation';
 import { AuthProvider } from '@/auth/AuthContext';
-import { NetworkStatus } from '@/components/NetworkStatus';
-import { RouteFocus } from '@/components/RouteFocus';
-import { ToastProvider } from '@/components/Toasts';
-import { UpdatePrompt } from '@/components/UpdatePrompt';
+import { NetworkStatus } from '@/components/pwa/NetworkStatus';
+import { RouteFocus } from '@/components/layout/RouteFocus';
+import { ToastProvider } from '@/components/feedback/Toasts';
+import { UpdatePrompt } from '@/components/pwa/UpdatePrompt';
 // Loaded with the app so the browser's one-time install offer is caught before any Install button mounts.
-import '@/components/InstallPrompt';
+import '@/components/pwa/InstallPrompt';
 
 /**
  * Same-origin <a href="/…"> links in the views go through the Next.js router (no full reload),

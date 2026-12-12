@@ -1,6 +1,6 @@
 'use client';
-import { Button, EmptyState } from '../ds';
-import { useTitle } from '../hooks/useTitle';
+import { Button, EmptyState } from '@/design-system';
+import { useTitle } from '@/hooks/useTitle';
 export default function NotFound() {
   const TITLE = 'Page not found';
   useTitle(TITLE);

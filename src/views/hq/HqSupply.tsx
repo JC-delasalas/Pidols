@@ -2,9 +2,9 @@
 // HQ portal · Supply orders from branches to the commissary, plus branches running low
 import { useState } from 'react';
 import { useAuth } from '@/auth/AuthContext';
-import { HqShell } from '@/components/Shells';
-import { useToast } from '@/components/Toasts';
-import { Button, EmptyState, Modal, SegmentedControl, Skeleton, StatusPill, TextField } from '@/ds';
+import { HqShell } from '@/components/layout/Shells';
+import { useToast } from '@/components/feedback/Toasts';
+import { Button, EmptyState, Modal, SegmentedControl, Skeleton, StatusPill, TextField } from '@/design-system';
 import { useApi } from '@/hooks/useApi';
 import { useTitle } from '@/hooks/useTitle';
 import { dayLong, peso, pesoWhole, time } from '@/lib/format';

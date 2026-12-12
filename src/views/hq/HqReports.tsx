@@ -1,8 +1,8 @@
 'use client';
 // HQ portal · Unit reports: sales, cost and margin for every branch
 import { useMemo, useState } from 'react';
-import { HqShell } from '@/components/Shells';
-import { BarChart, DataTable, EmptyState, KpiTile, SegmentedControl, Skeleton, TextField } from '@/ds';
+import { HqShell } from '@/components/layout/Shells';
+import { BarChart, DataTable, EmptyState, KpiTile, SegmentedControl, Skeleton, TextField } from '@/design-system';
 import { useApi } from '@/hooks/useApi';
 import { useTitle } from '@/hooks/useTitle';
 import { pesoWhole } from '@/lib/format';

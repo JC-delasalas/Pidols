@@ -1,16 +1,16 @@
 'use client';
 // Partner app · SOPs, manuals, recipes and brand assets from HQ, with acknowledgements.
 import { useState } from 'react';
-import { PartnerShell } from '@/components/Shells';
-import { useToast } from '@/components/Toasts';
-import { Button, ChipGroup, EmptyState, Skeleton, StatusPill, TextField } from '@/ds';
+import { PartnerShell } from '@/components/layout/Shells';
+import { useToast } from '@/components/feedback/Toasts';
+import { Button, ChipGroup, EmptyState, Skeleton, StatusPill, TextField } from '@/design-system';
 import { useApi } from '@/hooks/useApi';
 import { useTitle } from '@/hooks/useTitle';
 import { dayLong } from '@/lib/format';
 import { api, type LibraryCategory, type LibraryDoc } from '@/services';
 import '@/styles/pages/partnertoday.css';
 import '@/styles/pages/partnerfranchise.css';
-import { ShowMore } from '@/components/ShowMore';
+import { ShowMore } from '@/components/ui/ShowMore';
 
 const CATEGORIES: LibraryCategory[] = ['Operations', 'Recipes and specs', 'Food safety', 'Brand', 'Templates', 'Policies'];
 

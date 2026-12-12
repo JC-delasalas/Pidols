@@ -1,9 +1,9 @@
 'use client';
 // Partner app · Account: profile, branches, role and sign out
 import { useAuth } from '@/auth/AuthContext';
-import { InstallButton } from '@/components/InstallPrompt';
-import { PartnerShell } from '@/components/Shells';
-import { Avatar, Button } from '@/ds';
+import { InstallButton } from '@/components/pwa/InstallPrompt';
+import { PartnerShell } from '@/components/layout/Shells';
+import { Avatar, Button } from '@/design-system';
 import { useApi } from '@/hooks/useApi';
 import { useTitle } from '@/hooks/useTitle';
 import { useNavigate } from '@/lib/router';

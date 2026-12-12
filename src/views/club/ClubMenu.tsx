@@ -1,15 +1,15 @@
 'use client';
 // Premium Bread Club · Menu: search, a sticky section bar, the Club exclusive and every section of the Pidol's menu.
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ClubShell } from '../../components/Shells';
-import { Button, EmptyState, Icon, Skeleton, TextField } from '../../ds';
+import { ClubShell } from '@/components/layout/Shells';
+import { Button, EmptyState, Icon, Skeleton, TextField } from '@/design-system';
 import { useApi } from '../../hooks/useApi';
 import { useTitle } from '../../hooks/useTitle';
 import { peso } from '../../lib/format';
 import { api, SECTIONS, type Product } from '../../services';
 import { BagBar, Photo, ProductRow, ProductSheet, useBag } from './parts';
 import '../../styles/pages/clubmenu.css';
-import { ShowMore } from '@/components/ShowMore';
+import { ShowMore } from '@/components/ui/ShowMore';
 
 const BRANCH_SHORT: Record<string, string> = { 'STB-01': 'Pidol’s Sto. Tomas', 'ANG-23': 'Pidol’s Angeles', 'DVO-20': 'Pidol’s Davao' };
 type Group = { id: string; label: string; short: string; items: Product[] };

@@ -1,8 +1,8 @@
 'use client';
 // Partner app · More: every franchise tool in one place, with counts of what needs attention.
 import { useAuth } from '@/auth/AuthContext';
-import { PartnerShell } from '@/components/Shells';
-import { Icon } from '@/ds';
+import { PartnerShell } from '@/components/layout/Shells';
+import { Icon } from '@/design-system';
 import { useApi } from '@/hooks/useApi';
 import { useTitle } from '@/hooks/useTitle';
 import { api, type Permission } from '@/services';

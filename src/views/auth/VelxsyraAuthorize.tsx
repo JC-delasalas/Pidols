@@ -13,13 +13,14 @@ export default function VelxsyraAuthorize() {
   const { data: ids } = useApi(() => api.auth.velxsyraIdentities(), []);
   const [pick, setPick] = useState<string>();
   const [busy, setBusy] = useState(false);
-  const state = q.get('state') || '', challenge = q.get('code_challenge') || '', redirect = q.get('redirect_uri') || '/auth/velxsyra/callback';
+  const state = q.get('state') || '', challenge = q.get('code_challenge') || '', redirect = '/auth/velxsyra/callback'; // never the redirect_uri parameter: it would be an open redirect
   const back = (params: Record<string, string>) => {
     const u = new URL(redirect, location.origin);
     Object.entries(params).forEach(([k, v]) => u.searchParams.set(k, v));
     location.assign(u.pathname + u.search);
   };
-  const valid = state && challenge && q.get('client_id') === 'pidols-web';
+  const asked = q.get('redirect_uri');
+  const valid = state && challenge && q.get('client_id') === 'pidols-web' && (!asked || asked === location.origin + redirect || asked === redirect);
   return (
     <div className="vx-page">
       <main id="main" className="vx-card" aria-labelledby="vx-h">

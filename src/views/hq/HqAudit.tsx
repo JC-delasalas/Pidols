@@ -1,7 +1,7 @@
 'use client';
 // HQ portal · Audit log of every change made in the apps
-import { HqShell } from '@/components/Shells';
-import { AuditLog, Skeleton } from '@/ds';
+import { HqShell } from '@/components/layout/Shells';
+import { AuditLog, Skeleton } from '@/design-system';
 import { useApi } from '@/hooks/useApi';
 import { useTitle } from '@/hooks/useTitle';
 import { dayLabel, time } from '@/lib/format';

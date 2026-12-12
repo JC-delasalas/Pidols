@@ -2,9 +2,9 @@
 // Premium Bread Club · Checkout: when and where, the bag (editable), add-ons, voucher, points, payment and the total.
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from '@/lib/router';
-import { ClubShell } from '../../components/Shells';
-import { useToast } from '../../components/Toasts';
-import { Button, EmptyState, Icon, QuantityStepper, RadioGroup, SegmentedControl, Select, Skeleton, Switch, TextField } from '../../ds';
+import { ClubShell } from '@/components/layout/Shells';
+import { useToast } from '@/components/feedback/Toasts';
+import { Button, EmptyState, Icon, QuantityStepper, RadioGroup, SegmentedControl, Select, Skeleton, Switch, TextField } from '@/design-system';
 import { useApi } from '../../hooks/useApi';
 import { useTitle } from '../../hooks/useTitle';
 import { dayLabel, peso } from '../../lib/format';

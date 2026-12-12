@@ -3,7 +3,7 @@
 // browser: public pages ship real HTML instead of a loading screen (audit finding 7).
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import * as React from 'react';
-import install from '@/vendor/pidols-ds-factory.js';
+import install from '@/design-system/vendor/pidols-ds-factory.js';
 import { limitFor } from '@/lib/limits';
 type C = (props: any) => any;
 declare global { interface Window { Pidols: any; React: any } }

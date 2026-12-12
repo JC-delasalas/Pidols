@@ -2,8 +2,8 @@
 // HQ portal · Network overview (PartnerPortal design canvas)
 import { useMemo, useState } from 'react';
 import { useAuth } from '@/auth/AuthContext';
-import { HqShell } from '@/components/Shells';
-import { BarChart, DataTable, Icon, KpiTile, LineChart, SegmentedControl, Skeleton } from '@/ds';
+import { HqShell } from '@/components/layout/Shells';
+import { BarChart, DataTable, Icon, KpiTile, LineChart, SegmentedControl, Skeleton } from '@/design-system';
 import { useApi } from '@/hooks/useApi';
 import { useTitle } from '@/hooks/useTitle';
 import { api } from '@/services';

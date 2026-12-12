@@ -3,10 +3,10 @@
 import { useState, type ReactNode } from 'react';
 import { useNavigate } from '@/lib/router';
 import { useAuth } from '../../auth/AuthContext';
-import { InstallButton } from '../../components/InstallPrompt';
-import { ClubShell } from '../../components/Shells';
-import { useToast } from '../../components/Toasts';
-import { StatusPill, Switch } from '../../ds';
+import { InstallButton } from '@/components/pwa/InstallPrompt';
+import { ClubShell } from '@/components/layout/Shells';
+import { useToast } from '@/components/feedback/Toasts';
+import { StatusPill, Switch } from '@/design-system';
 import { useApi } from '../../hooks/useApi';
 import { useTitle } from '../../hooks/useTitle';
 import { dayLabel, peso } from '../../lib/format';

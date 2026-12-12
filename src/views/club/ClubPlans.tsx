@@ -1,9 +1,9 @@
 'use client';
 // Premium Bread Club · Bread plans (ClubPlans design canvas)
 import { useEffect, useState } from 'react';
-import { ClubShell } from '../../components/Shells';
-import { useToast } from '../../components/Toasts';
-import { Button, Modal, SegmentedControl, Skeleton } from '../../ds';
+import { ClubShell } from '@/components/layout/Shells';
+import { useToast } from '@/components/feedback/Toasts';
+import { Button, Modal, SegmentedControl, Skeleton } from '@/design-system';
 import { useApi } from '../../hooks/useApi';
 import { useTitle } from '../../hooks/useTitle';
 import { dayLabel, pesoWhole } from '../../lib/format';

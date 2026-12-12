@@ -1,8 +1,8 @@
 'use client';
 // Premium Bread Club · Order tracking (ClubTrack design canvas) and the order list.
 import { useParams } from '@/lib/router';
-import { ClubShell } from '../../components/Shells';
-import { Button, EmptyState, Skeleton, StatusPill } from '../../ds';
+import { ClubShell } from '@/components/layout/Shells';
+import { Button, EmptyState, Skeleton, StatusPill } from '@/design-system';
 import { useApi } from '../../hooks/useApi';
 import { useTitle } from '../../hooks/useTitle';
 import { dayLabel, peso, relDay, time } from '../../lib/format';

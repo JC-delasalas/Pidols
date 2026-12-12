@@ -1,8 +1,8 @@
 'use client';
 import { useState } from 'react';
 import { useAuth } from '@/auth/AuthContext';
-import { useToast } from '@/components/Toasts';
-import { ApprovalTimeline, Button, Modal, TextField } from '@/ds';
+import { useToast } from '@/components/feedback/Toasts';
+import { ApprovalTimeline, Button, Modal, TextField } from '@/design-system';
 import { dayLong } from '@/lib/format';
 import type { FranchiseApplication } from '@/services';
 

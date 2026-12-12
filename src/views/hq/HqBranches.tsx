@@ -1,8 +1,8 @@
 'use client';
 // HQ portal · Branches list with search and region filter
 import { useState } from 'react';
-import { HqShell } from '@/components/Shells';
-import { DataTable, SegmentedControl, Skeleton, TextField } from '@/ds';
+import { HqShell } from '@/components/layout/Shells';
+import { DataTable, SegmentedControl, Skeleton, TextField } from '@/design-system';
 import { useApi } from '@/hooks/useApi';
 import { useTitle } from '@/hooks/useTitle';
 import { api } from '@/services';

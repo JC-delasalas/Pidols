@@ -2,9 +2,9 @@
 // Partner app · Bread Club pre-orders to pack (PartnerOrders design canvas)
 import { useState } from 'react';
 import { useAuth } from '@/auth/AuthContext';
-import { PartnerShell } from '@/components/Shells';
-import { useToast } from '@/components/Toasts';
-import { Avatar, EmptyState, Icon, ProgressBar, SegmentedControl, Skeleton } from '@/ds';
+import { PartnerShell } from '@/components/layout/Shells';
+import { useToast } from '@/components/feedback/Toasts';
+import { Avatar, EmptyState, Icon, ProgressBar, SegmentedControl, Skeleton } from '@/design-system';
 import { useApi } from '@/hooks/useApi';
 import { useTitle } from '@/hooks/useTitle';
 import { relDay } from '@/lib/format';

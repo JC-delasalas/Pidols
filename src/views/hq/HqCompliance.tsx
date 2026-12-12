@@ -2,16 +2,16 @@
 // HQ portal · Compliance: branch flags, document review, inspections and franchise agreements
 import { useMemo, useState } from 'react';
 import { useAuth } from '@/auth/AuthContext';
-import { HqShell } from '@/components/Shells';
-import { useToast } from '@/components/Toasts';
-import { Button, EmptyState, Modal, SegmentedControl, Select, Skeleton, StatusPill, TextField } from '@/ds';
+import { HqShell } from '@/components/layout/Shells';
+import { useToast } from '@/components/feedback/Toasts';
+import { Button, EmptyState, Modal, SegmentedControl, Select, Skeleton, StatusPill, TextField } from '@/design-system';
 import { useApi } from '@/hooks/useApi';
 import { useTitle } from '@/hooks/useTitle';
 import { dayLong } from '@/lib/format';
 import { api, type BranchCompliance, type ComplianceDoc, type FindingSeverity, type Inspection } from '@/services';
 import '@/styles/pages/partnerportal.css';
 import '@/styles/pages/hqcomply.css';
-import { ShowMore, useShowMore } from '@/components/ShowMore';
+import { ShowMore, useShowMore } from '@/components/ui/ShowMore';
 
 const DAY = 864e5;
 const FLAG: Record<BranchCompliance['flag'], { label: string; tone: string; icon: string }> = {

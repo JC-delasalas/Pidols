@@ -2,9 +2,9 @@
 // HQ portal · Royalties and fees: monthly statements for every branch, collections and reminders
 import { useMemo, useState } from 'react';
 import { useAuth } from '@/auth/AuthContext';
-import { HqShell } from '@/components/Shells';
-import { useToast } from '@/components/Toasts';
-import { Button, EmptyState, KpiTile, Select, Skeleton, StatusPill } from '@/ds';
+import { HqShell } from '@/components/layout/Shells';
+import { useToast } from '@/components/feedback/Toasts';
+import { Button, EmptyState, KpiTile, Select, Skeleton, StatusPill } from '@/design-system';
 import { useApi } from '@/hooks/useApi';
 import { useTitle } from '@/hooks/useTitle';
 import { dayLong, pesoWhole } from '@/lib/format';

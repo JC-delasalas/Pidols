@@ -1,7 +1,7 @@
 'use client';
 // Partner app · Unit reports: the franchisee's branches side by side, against the Pidol's targets.
-import { PartnerShell } from '@/components/Shells';
-import { EmptyState, Icon, LineChart, Skeleton } from '@/ds';
+import { PartnerShell } from '@/components/layout/Shells';
+import { EmptyState, Icon, LineChart, Skeleton } from '@/design-system';
 import { useApi } from '@/hooks/useApi';
 import { useTitle } from '@/hooks/useTitle';
 import { pesoWhole } from '@/lib/format';

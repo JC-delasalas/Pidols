@@ -4,7 +4,7 @@
 // event is caught here at module load (this file is imported by the app's providers) and kept for later.
 // iPhone, iPad and Mac Safari never fire it, so those get the steps to add it themselves.
 import { useEffect, useState, useSyncExternalStore, type ReactNode } from 'react';
-import { Modal } from '../ds';
+import { Modal } from '@/design-system';
 
 interface BIPEvent extends Event { prompt(): Promise<void>; userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }> }
 

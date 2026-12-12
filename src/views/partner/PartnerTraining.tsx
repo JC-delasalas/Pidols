@@ -1,7 +1,7 @@
 'use client';
 // Partner app · Training: my courses (required first) and my team's progress on the required ones.
-import { PartnerShell } from '@/components/Shells';
-import { Button, EmptyState, ProgressBar, Skeleton, StatusPill } from '@/ds';
+import { PartnerShell } from '@/components/layout/Shells';
+import { Button, EmptyState, ProgressBar, Skeleton, StatusPill } from '@/design-system';
 import { useApi } from '@/hooks/useApi';
 import { useTitle } from '@/hooks/useTitle';
 import { dayLong } from '@/lib/format';

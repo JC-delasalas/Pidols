@@ -1,14 +1,14 @@
 'use client';
 import { useEffect, useState, type ReactNode } from 'react';
 import { useNavigate } from '@/lib/router';
-import { useAuth } from '../auth/AuthContext';
-import { AppShell, Button } from '../ds';
-import { useApi } from '../hooks/useApi';
-import { api, ROLE_LABEL } from '../services';
-import { useBranchId } from '../views/partner/common';
-import { PoweredByVelxsyra } from './Velxsyra';
-import { SkipLink } from './SkipLink';
-import { BagButton } from '../views/club/parts';
+import { useAuth } from '@/auth/AuthContext';
+import { AppShell, Button } from '@/design-system';
+import { useApi } from '@/hooks/useApi';
+import { api, ROLE_LABEL } from '@/services';
+import { useBranchId } from '@/views/partner/common';
+import { PoweredByVelxsyra } from '@/components/auth/Velxsyra';
+import { SkipLink } from '@/components/layout/SkipLink';
+import { BagButton } from '@/views/club/parts';
 
 const LOGO = '/img/logo/mascot-icon-128.webp';
 

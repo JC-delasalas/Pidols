@@ -2,9 +2,9 @@
 // Privacy notice (audit finding 3). Plain-language notice under the Data Privacy Act of 2012 (RA 10173).
 // Have Pidol's Data Protection Officer review it before launch.
 import type { ReactNode } from 'react';
-import { SkipLink } from '../../components/SkipLink';
-import { PoweredByVelxsyra } from '../../components/Velxsyra';
-import { Logo } from '../../ds';
+import { SkipLink } from '@/components/layout/SkipLink';
+import { PoweredByVelxsyra } from '@/components/auth/Velxsyra';
+import { Logo } from '@/design-system';
 import '../../styles/pages/privacy.css';
 
 const SECTIONS: { h: string; body: ReactNode }[] = [

@@ -1,6 +1,6 @@
 'use client';
 import { useRef, useState, type FormEvent } from 'react';
-import { Button, Checkbox, EmptyState, Select, TextField } from '../../ds';
+import { Button, Checkbox, EmptyState, Select, TextField } from '@/design-system';
 import { api, ApiError, type FranchiseApplication } from '../../services';
 
 export interface ApplyFormState { name: string; mobile: string; email: string; packageId: 'counter' | 'store' | 'depot'; city: string; site: 'own' | 'lease' | 'looking'; consent: boolean }

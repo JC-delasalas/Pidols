@@ -1,8 +1,8 @@
 'use client';
-import { useAuth } from '../auth/AuthContext';
-import { EmptyState, Button } from '../ds';
-import { useTitle } from '../hooks/useTitle';
-import { homeFor, ROLE_LABEL, type Permission } from '../services';
+import { useAuth } from '@/auth/AuthContext';
+import { EmptyState, Button } from '@/design-system';
+import { useTitle } from '@/hooks/useTitle';
+import { homeFor, ROLE_LABEL, type Permission } from '@/services';
 
 const NEED: Record<Permission, string> = {
   'club:use': 'a Bread Club customer account', 'branch:view': 'a franchisee or branch team account', 'branch:operate': 'a franchisee or branch team account',

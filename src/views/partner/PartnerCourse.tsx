@@ -1,9 +1,9 @@
 'use client';
 // Partner app · One course: lessons in order, then the quiz.
 import { useEffect, useState } from 'react';
-import { PartnerShell } from '@/components/Shells';
-import { useToast } from '@/components/Toasts';
-import { Button, EmptyState, Icon, ProgressBar, RadioGroup, Skeleton } from '@/ds';
+import { PartnerShell } from '@/components/layout/Shells';
+import { useToast } from '@/components/feedback/Toasts';
+import { Button, EmptyState, Icon, ProgressBar, RadioGroup, Skeleton } from '@/design-system';
 import { useApi } from '@/hooks/useApi';
 import { useTitle } from '@/hooks/useTitle';
 import { dayLong } from '@/lib/format';

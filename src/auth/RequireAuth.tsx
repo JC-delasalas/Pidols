@@ -1,7 +1,7 @@
 'use client';
 import type { ReactNode } from 'react';
 import { Navigate, useLocation } from '@/lib/router';
-import { Forbidden } from '../views/Forbidden';
+import { Forbidden } from '@/views/system/Forbidden';
 import type { Permission } from '../services';
 import { useAuth } from './AuthContext';
 

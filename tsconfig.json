@@ -37,7 +37,7 @@
   ],
   "exclude": [
     "node_modules",
-    "src/vendor",
+    "src/design-system/vendor",
     "design"
   ]
 }

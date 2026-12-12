@@ -492,10 +492,13 @@ const rawMockApi: Api = {
  * Every call goes through a length check first, the way the NestJS validation pipe will:
  * a string longer than its field allows is refused with a field-level message, even if it got past the form.
  */
-export const mockApi: Api = new Proxy(rawMockApi, {
+const limitCheck: ProxyHandler<object> = {
   get(target, prop, receiver) {
     const v = Reflect.get(target, prop, receiver);
-    if (typeof v !== 'function' || prop === 'subscribe') return v;
+    if (prop === 'subscribe' || prop === 'mode') return v;
+    // Nested groups (api.club, api.comms, …) are checked too.
+    if (v && typeof v === 'object') return new Proxy(v as object, limitCheck);
+    if (typeof v !== 'function') return v;
     return (...args: unknown[]) => {
       try {
         assertWithinLimits(args, (field, max) => { throw new ApiError(400, `Please keep this under ${max} characters.`, field); }, 'arg');
@@ -503,4 +506,5 @@ export const mockApi: Api = new Proxy(rawMockApi, {
       return (v as (...a: unknown[]) => unknown).apply(target, args);
     };
   },
-});
+};
+export const mockApi: Api = new Proxy(rawMockApi, limitCheck) as Api;

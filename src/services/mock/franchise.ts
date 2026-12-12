@@ -320,9 +320,11 @@ export function franchiseApis(ctx: MockCtx): Pick<Api, 'supply' | 'compliance' |
         const u = staff();
         return db().courses.filter((c) => isHq(u) || c.audience.includes(u.role as 'franchisee')).map((c) => courseView(db(), c.id, u));
       }),
-      course: (courseId) => wrap(() => { const u = staff(); return db().courses.some((c) => c.id === courseId) ? courseView(db(), courseId, u) : null; }),
+      course: (courseId) => wrap(() => { const u = staff(); return db().courses.some((c) => c.id === courseId && (isHq(u) || c.audience.includes(u.role as 'franchisee'))) ? courseView(db(), courseId, u) : null; }),
       completeModule: (courseId, moduleId) => wrap(() => {
         const u = staff();
+        const course = db().courses.find((c) => c.id === courseId);
+        if (!course || !(isHq(u) || course.audience.includes(u.role as 'franchisee'))) throw new ApiError(404, 'Course not found.');
         let rec = db().trainingRecords.find((r) => r.courseId === courseId && r.userId === u.id);
         if (!rec) { rec = { courseId, userId: u.id, completedModules: [], status: 'in-progress' }; db().trainingRecords.push(rec); }
         if (!rec.completedModules.includes(moduleId)) rec.completedModules.push(moduleId);
@@ -332,7 +334,7 @@ export function franchiseApis(ctx: MockCtx): Pick<Api, 'supply' | 'compliance' |
       submitQuiz: (courseId, answers) => wrap(() => {
         const u = staff();
         const c = db().courses.find((x) => x.id === courseId);
-        if (!c) throw new ApiError(404, 'Course not found.');
+        if (!c || !(isHq(u) || c.audience.includes(u.role as 'franchisee'))) throw new ApiError(404, 'Course not found.');
         let rec = db().trainingRecords.find((r) => r.courseId === courseId && r.userId === u.id);
         if (!rec) { rec = { courseId, userId: u.id, completedModules: [], status: 'in-progress' }; db().trainingRecords.push(rec); }
         if (rec.completedModules.length < c.modules.length) throw new ApiError(400, 'Finish every lesson before the quiz.');

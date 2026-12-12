@@ -2,8 +2,8 @@
 // Shared Bread Club pieces: one bag store for every screen, product cards, the product sheet and the bag bar.
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { useNavigate } from '@/lib/router';
-import { Button, Icon, Modal, QuantityStepper, RadioGroup } from '@/ds';
-import { useToast } from '@/components/Toasts';
+import { Button, Icon, Modal, QuantityStepper, RadioGroup } from '@/design-system';
+import { useToast } from '@/components/feedback/Toasts';
 import { peso } from '@/lib/format';
 import { api, bagLines, cartKey, type BagLine, type Cart, type Membership, type Product } from '@/services';
 import '@/styles/pages/clubkit.css';

@@ -2,9 +2,9 @@
 // HQ portal · Team and access (HQ admins only): change roles and switch accounts on or off
 import { useState } from 'react';
 import { useAuth } from '@/auth/AuthContext';
-import { HqShell } from '@/components/Shells';
-import { useToast } from '@/components/Toasts';
-import { Avatar, Skeleton, Switch } from '@/ds';
+import { HqShell } from '@/components/layout/Shells';
+import { useToast } from '@/components/feedback/Toasts';
+import { Avatar, Skeleton, Switch } from '@/design-system';
 import { useApi } from '@/hooks/useApi';
 import { useTitle } from '@/hooks/useTitle';
 import { api, ROLE_LABEL, ROLE_SUMMARY, type Role } from '@/services';

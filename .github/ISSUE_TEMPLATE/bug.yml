@@ -1,0 +1,21 @@
+name: Bug
+description: Something on the site or in an app doesn't work as it should
+labels: [bug]
+body:
+  - type: input
+    id: where
+    attributes: { label: Where, description: "Page or screen, e.g. /club/bag", placeholder: /club/bag }
+    validations: { required: true }
+  - type: textarea
+    id: steps
+    attributes: { label: Steps to reproduce, placeholder: "1. Sign in as Maria\n2. …" }
+    validations: { required: true }
+  - type: textarea
+    id: expected
+    attributes: { label: What you expected and what happened }
+    validations: { required: true }
+  - type: input
+    id: device
+    attributes: { label: Device and browser, placeholder: "iPhone 13, Safari / Windows 11, Chrome" }
+  - type: markdown
+    attributes: { value: "Found a security problem? Don't open an issue; see SECURITY.md." }

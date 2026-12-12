@@ -20,6 +20,8 @@ self.addEventListener('install', (event) => {
 
 self.addEventListener('message', (event) => {
   if (event.data === 'SKIP_WAITING') self.skipWaiting();
+  // Sent on sign-out: forget cached pages so the next person on this device starts clean.
+  if (event.data === 'PURGE') event.waitUntil(caches.delete(PAGES));
 });
 
 self.addEventListener('activate', (event) => {

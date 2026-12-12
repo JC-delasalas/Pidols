@@ -2,9 +2,9 @@
 // Partner app · Order supplies from the Pidol's commissary, and track the orders already sent.
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useAuth } from '@/auth/AuthContext';
-import { PartnerShell } from '@/components/Shells';
-import { useToast } from '@/components/Toasts';
-import { ApprovalTimeline, Button, EmptyState, QuantityStepper, Skeleton, StatusPill, TextField } from '@/ds';
+import { PartnerShell } from '@/components/layout/Shells';
+import { useToast } from '@/components/feedback/Toasts';
+import { ApprovalTimeline, Button, EmptyState, QuantityStepper, Skeleton, StatusPill, TextField } from '@/design-system';
 import { useApi } from '@/hooks/useApi';
 import { useTitle } from '@/hooks/useTitle';
 import { dayLabel, dayLong, peso, pesoWhole, time } from '@/lib/format';
@@ -14,7 +14,7 @@ import { BranchSwitcher } from './BranchSwitcher';
 import { useBranchId } from './common';
 import '@/styles/pages/partnertoday.css';
 import '@/styles/pages/partnerfranchise.css';
-import { ShowMore } from '@/components/ShowMore';
+import { ShowMore } from '@/components/ui/ShowMore';
 
 export const CATEGORY: Record<SupplyCategory, string> = { dry: 'Dry goods', dairy: 'Dairy and fats', fillings: 'Fillings', packaging: 'Packaging', cleaning: 'Cleaning' };
 const CATS = Object.keys(CATEGORY) as SupplyCategory[];

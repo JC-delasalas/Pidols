@@ -1,9 +1,9 @@
 'use client';
 // Partner app · News from HQ: announcements (read and acknowledge), polls, and two-way feedback.
 import { useState } from 'react';
-import { PartnerShell } from '@/components/Shells';
-import { useToast } from '@/components/Toasts';
-import { Button, EmptyState, Icon, ProgressBar, RadioGroup, Select, Skeleton, StatusPill, TextField } from '@/ds';
+import { PartnerShell } from '@/components/layout/Shells';
+import { useToast } from '@/components/feedback/Toasts';
+import { Button, EmptyState, Icon, ProgressBar, RadioGroup, Select, Skeleton, StatusPill, TextField } from '@/design-system';
 import { useApi } from '@/hooks/useApi';
 import { useTitle } from '@/hooks/useTitle';
 import { dayLong } from '@/lib/format';
@@ -11,7 +11,7 @@ import { api, type Announcement, type Feedback } from '@/services';
 import { useBranchId } from './common';
 import '@/styles/pages/partnertoday.css';
 import '@/styles/pages/partnerbiz.css';
-import { ShowMore } from '@/components/ShowMore';
+import { ShowMore } from '@/components/ui/ShowMore';
 
 const TOPICS: Feedback['topic'][] = ['Product', 'Supply', 'Systems', 'Marketing', 'Other'];
 

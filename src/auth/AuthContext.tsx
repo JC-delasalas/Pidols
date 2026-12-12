@@ -38,7 +38,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     session, ready,
     can: (p) => roleCan(session?.user.role, p),
     setSession,
-    signOut: async () => { await api.auth.signOut(); setSession(null); },
+    signOut: async () => {
+      await api.auth.signOut(); setSession(null);
+      // Shared devices: drop cached app pages so the next person doesn't see this one's screens offline.
+      navigator.serviceWorker?.controller?.postMessage('PURGE');
+    },
     startVelxsyra: async (next) => {
       const { verifier, challenge } = await pkcePair();
       const state = b64url(crypto.getRandomValues(new Uint8Array(16)));

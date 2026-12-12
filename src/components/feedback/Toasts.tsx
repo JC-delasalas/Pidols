@@ -1,6 +1,6 @@
 'use client';
 import { createContext, useCallback, useContext, useState, type ReactNode } from 'react';
-import { Toast, Toaster } from '../ds';
+import { Toast, Toaster } from '@/design-system';
 
 type Tone = 'neutral' | 'success' | 'warning' | 'danger' | 'info';
 interface Item { id: number; tone: Tone; title: string; description?: string; action?: { label: string; onClick: () => void } }

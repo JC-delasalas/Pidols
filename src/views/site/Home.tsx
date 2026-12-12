@@ -1,12 +1,12 @@
 'use client';
 // Pidol's Bakeshop public home page. Markup and styling come from the design canvas (Main).
 import { useAuth } from '../../auth/AuthContext';
-import { ChipGroup, Logo } from '../../ds';
+import { ChipGroup, Logo } from '@/design-system';
 import { useTitle } from '../../hooks/useTitle';
 import { homeFor } from '../../services';
-import { InstallButton } from '../../components/InstallPrompt';
-import { PoweredByVelxsyra } from '../../components/Velxsyra';
-import { SkipLink } from '../../components/SkipLink';
+import { InstallButton } from '@/components/pwa/InstallPrompt';
+import { PoweredByVelxsyra } from '@/components/auth/Velxsyra';
+import { SkipLink } from '@/components/layout/SkipLink';
 import { MobileMenu } from './MobileMenu';
 import { SHOW_FRANCHISE_CTA } from '../../lib/flags';
 import { StoreFinderProvider, StoreFinder, StoreResults } from './StoreFinder';
