@@ -629,3 +629,22 @@ html:has(.app-frame) { scroll-padding-top: 88px; scroll-padding-bottom: 200px; }
 .inst-step__ico { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: #f3e6d8; color: var(--oven, #24120c); }
 .inst-step__n { font-weight: 800; }
 @media (prefers-reduced-motion: reduce) { .inst-card__btn { transition: none; } }
+
+/* ---------- Download for Android (APK) ---------- */
+.apk-dl { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 6px 18px 6px 14px; border-radius: 14px; text-decoration: none; transition: transform 160ms, box-shadow 160ms; }
+.apk-dl--light { background: var(--oven, #24120c); color: var(--flour, #fbf5ee); }
+.apk-dl--dark { background: rgba(251,245,238,.1); color: #fff; box-shadow: inset 0 0 0 1.5px rgba(251,245,238,.45); }
+.apk-dl:hover { transform: translateY(-1px); }
+.apk-dl:active { transform: scale(.98); }
+.apk-dl:focus-visible { outline: 3px solid #f8b02c; outline-offset: 3px; }
+.apk-dl svg { color: #3ddc84; flex: none; }
+.apk-dl__text { display: grid; line-height: 1.15; text-align: left; }
+.apk-dl__text b { font-size: 15px; font-weight: 800; }
+.apk-dl__text small { font-size: 12px; opacity: .85; }
+.apk-dl--compact { min-height: 44px; padding: 4px 14px 4px 10px; }
+.pg-signin .apk-dl { align-self: flex-start; }
+@media (prefers-reduced-motion: reduce) { .apk-dl { transition: none; } }
+/* Page link colours must not reach the download button's text. */
+:root a.apk-dl--light, :root a.apk-dl--light:visited { color: var(--flour, #fbf5ee); }
+:root a.apk-dl--dark, :root a.apk-dl--dark:visited { color: #fff; }
+:root a.apk-dl .apk-dl__text b, :root a.apk-dl .apk-dl__text small { color: inherit; }

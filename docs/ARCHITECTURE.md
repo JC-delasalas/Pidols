@@ -39,6 +39,7 @@ Each route file is a few lines: it sets `metadata` and renders one view, for exa
 ```
 .
 ├─ .github/                 CI workflow, Dependabot, PR and issue templates
+├─ android/                 the Android app (Trusted Web Activity): Bubblewrap config, rebuild and signing steps
 ├─ design/                  design source of truth: design system docs, approved canvas screens, brand assets (not shipped)
 ├─ docs/                    this documentation (index: docs/README.md)
 ├─ public/                  static files served as-is: images, icons, fonts, sw.js, offline.html

@@ -8,6 +8,7 @@ import { DemoAccounts } from '@/components/auth/DemoAccounts';
 /** Demo accounts, codes and passwords exist only with the in-browser mock API, never against the real backend. */
 const DEMO = process.env.NEXT_PUBLIC_API_MODE !== 'http';
 import { InstallCard } from '@/components/pwa/InstallPrompt';
+import { AndroidDownload } from '@/components/pwa/AndroidDownload';
 import { SkipLink } from '@/components/layout/SkipLink';
 import { PoweredByVelxsyra, VelxsyraButton } from '@/components/auth/Velxsyra';
 import { Checkbox, SegmentedControl, TextField , Logo } from '@/design-system';
@@ -60,6 +61,7 @@ export default function SignIn() {
           </div>
           <InstallCard title={c ? 'Get the Bread Club app' : 'Get the partner app'}
             text={c ? 'Order in two taps, track your box and keep your points. Free, no app store needed.' : 'Today’s sales, bake plan and Club orders on your phone. Free, no app store needed.'} />
+          <AndroidDownload />
           {session && (
             <p className="signed-in-note" role="status">
               You’re signed in as <b>{session.user.name}</b>. <button type="button" className="linkish" onClick={() => nav(homeFor(session.user.role))}>Go to my app</button>

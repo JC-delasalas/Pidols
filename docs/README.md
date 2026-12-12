@@ -11,3 +11,4 @@
 | [audits/](audits/) | read past audits |
 | [`../design/CLAUDE.md`](../design/CLAUDE.md) | change anything visual: brand, design system, screens, assets |
 | [`../CONTRIBUTING.md`](../CONTRIBUTING.md) | contribute a change |
+| [`../android/README.md`](../android/README.md) | rebuild or sign the Android app (APK) |

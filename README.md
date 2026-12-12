@@ -53,6 +53,7 @@ npm start          # http://localhost:3000
 
 ```
 .github/          CI (build, typecheck, dependency audit), Dependabot, PR and issue templates
+android/          the Android app (APK): Bubblewrap config and how to rebuild and sign it
 design/           design source of truth: design system, approved screens (canvas/*.dc.html), brand assets
 docs/             architecture, development, deployment, API contract, security, accessibility, audits
 public/           images, icons, fonts, service worker, offline page
@@ -91,6 +92,12 @@ Things to try: place an order as Maria, sign in as Rico and mark it packed, then
 Franchise flows: as Ramon, open **Stock**, tap "Order what's low", send the order, then approve and dispatch it as Jun in **HQ → Supply orders**, and mark it received as Ramon. Upload the renewed sanitary permit in **More → Permits and audits** and approve it as Jun in **HQ → Compliance**. Record the royalty payment in **More → Royalties and fees** and watch it turn paid in **HQ → Royalties and fees**. Post an announcement with a poll as Jun and answer it as Rico. As Carla, submit opening steps and approve them in **HQ → Openings**. **Reset demo data** on the sign-in page puts everything back.
 
 Demo data is saved in your browser (localStorage) and resets each day. Each browser has its own copy: a cross-role demo (Maria orders on a phone, Rico packs on a tablet) only works when both roles use the same browser, for example in two tabs. Signing in as a different role in another tab of the same browser shares the same data.
+
+## Android app
+
+An Android app (APK, 3.4 MB) opens the site full screen with its own icon: **Download for Android** on the home page,
+footer and sign-in, or https://pidols-alpha.vercel.app/downloads/pidols.apk. It updates with the website. How to rebuild
+and sign it: [android/README.md](android/README.md).
 
 ## Backend (NestJS)
 

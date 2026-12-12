@@ -11,3 +11,6 @@
 *.ttf binary
 *.zip binary
 *.pdf binary
+*.apk binary
+*.aab binary
+*.keystore binary

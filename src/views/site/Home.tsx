@@ -5,6 +5,7 @@ import { ChipGroup, Logo } from '@/design-system';
 import { useTitle } from '../../hooks/useTitle';
 import { homeFor } from '../../services';
 import { InstallButton } from '@/components/pwa/InstallPrompt';
+import { AndroidDownload } from '@/components/pwa/AndroidDownload';
 import { PoweredByVelxsyra } from '@/components/auth/Velxsyra';
 import { SkipLink } from '@/components/layout/SkipLink';
 import { MobileMenu } from './MobileMenu';
@@ -281,6 +282,7 @@ export default function Home() {
               <div style={{display: 'flex', gap: 14, flexWrap: 'wrap', paddingTop: 8}}>
                 <a className="btn btn-butter" href="/club">Get the Bread Club app</a>
                 <a className="btn btn-ghost" href="/club/plans" style={{color: '#fff', boxShadow: 'inset 0 0 0 1.5px rgba(255,255,255,.6)'}}>See bread plans</a>
+                <AndroidDownload tone="dark" />
               </div>
             </div>
           </div>
@@ -352,7 +354,7 @@ export default function Home() {
             </div>
             <div className="foot-legal">
               <p style={{margin: 0, fontSize: 13}}>© 2026 Pidol's Bakeshop. Food photos on this page are placeholders until the brand shoot. <a href="/privacy" style={{color: 'inherit', textDecoration: 'underline'}}>Privacy notice</a></p>
-              <div className="foot-legal__end"><InstallButton className="install-btn install-btn--dark" /><PoweredByVelxsyra /></div>
+              <div className="foot-legal__end"><AndroidDownload tone="dark" className="apk-dl--compact" /><InstallButton className="install-btn install-btn--dark" /><PoweredByVelxsyra /></div>
             </div>
           </div>
         </footer>

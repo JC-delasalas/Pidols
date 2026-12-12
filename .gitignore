@@ -7,3 +7,8 @@ next-env.d.ts
 .vercel
 .env*
 !.env.example
+
+# Android signing keys never go in the repo
+*.keystore
+*.jks
+KEYSTORE-PASSWORD*

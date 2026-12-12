@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "ph.pidols.app",
+      "sha256_cert_fingerprints": [
+        "23:4E:5C:C4:C6:1D:C0:9A:F8:41:F7:C5:FB:3E:2D:F8:F0:39:69:C5:FF:4E:5A:5A:1C:13:0B:F4:5F:11:E4:4D"
+      ]
+    }
+  }
+]
