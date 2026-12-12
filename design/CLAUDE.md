@@ -89,7 +89,8 @@ The cover photo is one bakery scene with the full main logo (the mascot), art-di
 
 - **On the website and in the apps**, use the `BrandBanner` organism. It loads one scene per screen with `<picture>` (`banner-desktop.webp` 3:1 at 1024 px and up, `banner-tablet.webp` 2:1 at 600–1023 px, `banner-mobile.webp` 4:5 under 600 px), places the mascot through the `Logo` atom and sets the headline ("Mainit pa.") as live text with the `Display` atom. On phones the bread (`banner-mobile-front.webp`) is laid over the mascot so he stands behind the counter. Rebuild it as one component in code with the same layers and percentages (see its README); don't flatten it into one image.
 - **For fixed images** (link previews, social covers, stories, print), use the ready-made files in `assets/banners/`: `pidols-banner-og-image.jpg` for `og:image`, plus Facebook, X, LinkedIn, story and website sizes, each with a `-logo-only` twin.
-- Never crop the mascot to a head shot, recolour it or put words on the food or on him. To change the scene or a size, edit `tools/banners/specs.json` and run `tools/banners/compose.py`.
+- Never crop the mascot to a head shot, recolour it or put words on the food or on him. To change the scene or a size, edit `tools/banners/specs.json` and run `tools/banners/compose.py`. That script only redraws images: if you move the mascot or the words in a website size (`web-desktop`, `web-tablet`, `web-mobile`), change the same percentages in the `ph-cover` rules in `design-system/source/components-src/bundle.css` and in the BrandBanner README's layout table, then rebuild the bundle, so the live component keeps the same layers and percentages as the images.
+- Keep the headline short ("Mainit pa."). Headlines over 12 characters step down in size and wrap to two lines so they still end above the food.
 
 ## Payment logos
 

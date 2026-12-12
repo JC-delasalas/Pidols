@@ -177,7 +177,7 @@ export function BrandBanner({ images = {}, mascotSrc, mascotAlt = "Pidol, the Pi
         {images.mobileFront && (fixed ? (layout === 'mobile' && <img className="ph-cover__front" src={images.mobileFront} alt="" />)
           : <picture className="ph-cover__front"><source media="(max-width: 599px)" srcSet={images.mobileFront} /><img src={BANNER_BLANK} alt="" /></picture>)}
         <div className="ph-cover__copy">
-          <Display className="ph-cover__title" level="m" tone="ink" lines={[headline]} animate={motion} />
+          <Display className={cx('ph-cover__title', headline.length > 12 && 'ph-cover__title--long')} level="m" tone="ink" lines={[headline]} animate={motion} />
           {sub && <p className="ph-cover__sub">{sub}</p>}
         </div>
       </div>

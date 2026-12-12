@@ -955,8 +955,10 @@ a.ph-btn { text-decoration: none; }
 .ph-cover__mascot { position: absolute; z-index: 1; width: auto; filter: drop-shadow(1.4cqw .5cqw 1.1cqw rgba(60, 28, 10, .42)); transform-origin: 50% 100%; }
 .ph-cover__front { z-index: 2; pointer-events: none; }
 .ph-cover__copy { position: absolute; z-index: 3; display: grid; gap: .9cqw; }
-.ph-cover__title.ph-display { line-height: .95; padding: 0; white-space: nowrap; color: var(--cocoa-950, #24120c); }
-.ph-cover__sub { margin: 0; font-size: max(13px, 1.7cqw); line-height: 1.45; color: var(--cocoa-800, #46281e); font-weight: 500; text-wrap: pretty; max-width: 34ch; }
+.ph-cover__title.ph-display { font-size: calc(var(--cover-fs) * var(--cover-scale, 1)); line-height: .95; padding: 0; color: var(--cocoa-950); text-wrap: balance; overflow-wrap: anywhere; }
+/* Longer headlines (over 12 characters) step down so two lines still end above the food */
+.ph-cover__title--long { --cover-scale: .62; }
+.ph-cover__sub { margin: 0; font-size: max(13px, 1.7cqw); line-height: 1.45; color: var(--cocoa-800); font-weight: 500; text-wrap: pretty; max-width: 34ch; }
 .ph-cover--motion .ph-cover__mascot { animation: ph-cover-rise 1100ms 150ms var(--ease-rise) both; }
 .ph-cover--motion .ph-cover__scene { animation: ph-cover-settle 1600ms var(--ease-rise) both; }
 @keyframes ph-cover-rise { from { opacity: 0; transform: translateY(18%); } to { opacity: 1; transform: none; } }
@@ -965,32 +967,32 @@ a.ph-btn { text-decoration: none; }
 .ph-cover--desktop .ph-cover__frame { aspect-ratio: 3 / 1; }
 .ph-cover--desktop .ph-cover__mascot { height: 97%; left: 3.5%; bottom: 0%; }
 .ph-cover--desktop .ph-cover__copy { left: 62%; top: 7%; width: 36%; }
-.ph-cover--desktop .ph-cover__title { font-size: 6.333cqw; }
+.ph-cover--desktop .ph-cover__title { --cover-fs: 6.333cqw; }
 .ph-cover--desktop .ph-cover__sub { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .ph-cover--desktop .ph-cover__front { display: none; }
 .ph-cover--tablet .ph-cover__frame { aspect-ratio: 2 / 1; }
 .ph-cover--tablet .ph-cover__mascot { height: 90%; left: 2%; bottom: 0%; }
 .ph-cover--tablet .ph-cover__copy { left: 52%; top: 3.5%; width: 40%; }
-.ph-cover--tablet .ph-cover__title { font-size: 6.500cqw; }
+.ph-cover--tablet .ph-cover__title { --cover-fs: 6.500cqw; }
 .ph-cover--tablet .ph-cover__sub { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: normal; }
 .ph-cover--tablet .ph-cover__front { display: none; }
 .ph-cover--mobile .ph-cover__frame { aspect-ratio: 4 / 5; }
 .ph-cover--mobile .ph-cover__mascot { height: 46%; left: 3%; bottom: 34%; }
 .ph-cover--mobile .ph-cover__copy { left: 52%; top: 27%; width: 46%; }
-.ph-cover--mobile .ph-cover__title { font-size: 8.600cqw; }
+.ph-cover--mobile .ph-cover__title { --cover-fs: 8.600cqw; }
 .ph-cover--mobile .ph-cover__sub { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .ph-cover--mobile .ph-cover__front { display: block; }
 .ph-cover--auto .ph-cover__frame { aspect-ratio: 3 / 1; }
 .ph-cover--auto .ph-cover__mascot { height: 97%; left: 3.5%; bottom: 0%; }
 .ph-cover--auto .ph-cover__copy { left: 62%; top: 7%; width: 36%; }
-.ph-cover--auto .ph-cover__title { font-size: 6.333cqw; }
+.ph-cover--auto .ph-cover__title { --cover-fs: 6.333cqw; }
 .ph-cover--auto .ph-cover__sub { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .ph-cover--auto .ph-cover__front { display: none; }
 @media (max-width: 1023px) {
 .ph-cover--auto .ph-cover__frame { aspect-ratio: 2 / 1; }
 .ph-cover--auto .ph-cover__mascot { height: 90%; left: 2%; bottom: 0%; }
 .ph-cover--auto .ph-cover__copy { left: 52%; top: 3.5%; width: 40%; }
-.ph-cover--auto .ph-cover__title { font-size: 6.500cqw; }
+.ph-cover--auto .ph-cover__title { --cover-fs: 6.500cqw; }
 .ph-cover--auto .ph-cover__sub { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: normal; }
 .ph-cover--auto .ph-cover__front { display: none; }
 }
@@ -998,7 +1000,7 @@ a.ph-btn { text-decoration: none; }
 .ph-cover--auto .ph-cover__frame { aspect-ratio: 4 / 5; }
 .ph-cover--auto .ph-cover__mascot { height: 46%; left: 3%; bottom: 34%; }
 .ph-cover--auto .ph-cover__copy { left: 52%; top: 27%; width: 46%; }
-.ph-cover--auto .ph-cover__title { font-size: 8.600cqw; }
+.ph-cover--auto .ph-cover__title { --cover-fs: 8.600cqw; }
 .ph-cover--auto .ph-cover__sub { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .ph-cover--auto .ph-cover__front { display: block; }
 }

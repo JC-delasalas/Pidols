@@ -20,6 +20,8 @@ The brand cover: one bakery scene, art-directed for every screen, with the full 
 | Tablet, 600 to 1023px | 2:1 | 90% tall, in front on the left | Headline and `sub`, top right |
 | Phone, under 600px | 4:5 | 46% tall, behind the bread, apron wordmark fully visible | Headline to the right of his hat. `sub` for screen readers only. |
 
+Headlines over 12 characters ("Fresh from the oven") step down to 62% and wrap to two lines, so they still end above the food on every screen. Keep it short: "Mainit pa." fills the wall best.
+
 `layout="auto"` (default) picks by screen width. `layout="desktop" | "tablet" | "mobile"` fixes one, for previews and fixed-size placements. Type scales with the banner's own width (container units), so it holds at 360px and at 2560px.
 
 ## States
@@ -39,6 +41,7 @@ The brand cover: one bakery scene, art-directed for every screen, with the full 
 
 - ✅ Keep the words on the bare wall: the layouts above are measured so they never sit on food or on Pidol
 - ✅ Use the layers from Assets › Banners together: each crop matches its mascot position
+- ✅ If the banner tool moves the mascot or words for a website size, change the same percentages in the `ph-cover` CSS and rebuild
 - ❌ Swap in a different photo without re-cutting the phone front layer
 - ❌ Put buttons inside it: the call to action goes under it or in the header
 - ❌ Crop, recolour or shrink the mascot below the phone layout's 46%

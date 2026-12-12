@@ -57,7 +57,7 @@ def place_mascot(canvas, h, x, bottom, behind_mask=None, shadow=True):
 
 
 def ensure_fonts():
-    if os.path.exists(F + 'Fraunces-Display.ttf'):
+    if all(os.path.exists(F + n) for n in ('Fraunces-Display.ttf', 'Jakarta-Med.ttf')):
         return
     from fontTools.ttLib import TTFont
     from fontTools.varLib import instancer
